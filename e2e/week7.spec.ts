@@ -324,6 +324,12 @@ test('실습 7-4: 짝이 나의 규칙서로 인코딩하고, 두 사람의 표�
     dialog.getByRole('button', { name: '검토 꾸러미 만들기' }),
   );
   expect(request.name).toBe('검토꾸러미_견본가_발언3스승_가람.json');
+  const packed = page.getByRole('list', { name: '꾸러미에 담은 것' });
+  await expect(packed).toContainText('✓ 발언 3 스승');
+  await expect(packed).toContainText('✓ 스키마 표 (범주 3개)');
+  await expect(packed).toContainText('✓ 규칙서 (규칙서_1판.md)');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   const text = request.bytes.toString();
   for (const secret of ['나만의 메모', '<seg', 'ana=', 'annotations'])
     expect(text).not.toContain(secret);
@@ -333,6 +339,9 @@ test('실습 7-4: 짝이 나의 규칙서로 인코딩하고, 두 사람의 표�
   await other.getByLabel('TEI 파일 열기').setInputFiles(upload(request));
   await expect(other.locator('.doc-name')).toContainText('가람의 부탁: 발언 3 스승');
   await expect(other.locator('.reader .tag, .reader .chip, .reader .memo')).toHaveCount(0);
+  await expect(other.locator('.review-guide')).toContainText(
+    '규칙서(규칙서_1판.md)가 함께 왔습니다',
+  );
   await expect(panelOf(other)).toContainText('앞말을 되돌려 묻는 구절');
   await mark(other, '어제 본 것을', '질문');
   await mark(other, '어제 본 것을', '받는 방식', { subtype: '되물음' });
@@ -390,14 +399,89 @@ test('실습 7-4: 짝이 나의 규칙서로 인코딩하고, 두 사람의 표�
   await context.close();
 });
 
+test('규칙서를 열지 않았으면 함께 담을지 묻고, 두 답이 모두 된다', async ({ page }) => {
+  await openStart(page);
+  await button(page, '견본 대화로 연습하기').click();
+  await mark(page, '어제 본 것을', '받는 방식');
+  const review = page.getByRole('dialog', { name: '동료 검토' });
+  const ask = page.getByRole('dialog', { name: '규칙서도 함께 담을까요?' });
+  const done = page.getByRole('dialog', { name: '검토 꾸러미를 만들었습니다' });
+  const guideOf = (f: { bytes: Buffer }) =>
+    (JSON.parse(f.bytes.toString()) as { guide?: { name: string; text: string } }).guide;
+
+  // Esc는 물음만 거두고, 파일 고르는 창을 그냥 닫아도 물음은 남는다
+  await button(page, '동료 검토').click();
+  await button(page, '검토 꾸러미 만들기').click();
+  await expect(ask).toContainText('규칙서가 아직 담기지 않았어요');
+  await page
+    .getByLabel('함께 담을 규칙서')
+    .evaluate((el) => el.dispatchEvent(new Event('cancel', { bubbles: true })));
+  await expect(ask).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(ask).toHaveCount(0);
+  await expect(review).toBeVisible();
+
+  // 없이 만든다. 자판만으로도 된다
+  await button(page, '검토 꾸러미 만들기').press('Enter');
+  await expect(ask).toBeVisible();
+  const [d] = await Promise.all([
+    page.waitForEvent('download'),
+    button(page, '규칙서 없이 만들기').press('Enter'),
+  ]);
+  const without = { name: d.suggestedFilename(), bytes: readFileSync(await d.path()) };
+  expect(guideOf(without)).toBeUndefined();
+  await expect(done).toContainText('규칙서 없음');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
+  // 열어서 함께 담는다
+  await button(page, '동료 검토').click();
+  await button(page, '검토 꾸러미 만들기').click();
+  const [picker] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    button(page, '규칙서 열어서 함께 담기').click(),
+  ]);
+  const [w] = await Promise.all([
+    page.waitForEvent('download'),
+    picker.setFiles({
+      name: '규칙서_1판.md',
+      mimeType: 'text/markdown',
+      buffer: Buffer.from('# 규칙서 1판\n\n나의 기준'),
+    }),
+  ]);
+  const withBook = { name: w.suggestedFilename(), bytes: readFileSync(await w.path()) };
+  expect(guideOf(withBook)).toEqual({ name: '규칙서_1판.md', text: '# 규칙서 1판\n\n나의 기준' });
+  await expect(done).toContainText('✓ 규칙서 (규칙서_1판.md)');
+  await button(page, '닫기').click();
+
+  // 짝의 화면은 규칙서가 왔는지 말해 준다
+  await button(page, '동료 검토').click();
+  await page.getByLabel('검토 꾸러미 열기').setInputFiles(upload(without));
+  await expect(page.locator('.review-guide')).toContainText('이 꾸러미에는 규칙서가 없습니다');
+  await expect(page.getByText('규칙서 없이 왔습니다')).toBeInViewport();
+  await expect(page.getByRole('tab', { name: '짝의 범주' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await button(page, '나의 문서로').click();
+  await button(page, '동료 검토').click();
+  await page.getByLabel('검토 꾸러미 열기').setInputFiles(upload(withBook));
+  await expect(page.locator('.review-guide')).toContainText(
+    '규칙서(규칙서_1판.md)가 함께 왔습니다',
+  );
+  await expect(panelOf(page)).toContainText('나의 기준');
+});
+
 test('짝의 결과를 새로 연 브라우저에서 받아도, 문서를 열면 견주기가 시작된다', async ({ page }) => {
   await openStart(page);
   await button(page, '견본 대화로 연습하기').click();
   await mark(page, '어제 본 것을', '받는 방식');
   const mine = await save(page);
   await button(page, '동료 검토').click();
-  const request = await downloaded(page, button(page, '검토 꾸러미 만들기'));
-  await page.getByRole('button', { name: '동료 검토' }).click();
+  await button(page, '검토 꾸러미 만들기').click();
+  const request = await downloaded(page, button(page, '규칙서 없이 만들기'));
+  await button(page, '닫기').click();
+  await button(page, '동료 검토').click();
   await page.getByLabel('검토 꾸러미 열기').setInputFiles(upload(request));
   await expect(page.locator('.doc-name')).toContainText('짝의 부탁');
   await mark(page, '어제 본 것을', '받는 방식');
@@ -477,5 +561,44 @@ test('프로젝트 폴더: 04_규칙서의 표와 규칙서를 함께 열고 제
   const { text } = decodeText(new Uint8Array(await stored()));
   expect(text).toContain('질문 / 답변,');
   expect(text).not.toContain('진술,,');
+
+  // 규칙서를 폴더를 연 뒤에 만들었어도, 꾸러미를 만들 때 가장 뒤의 판을 찾아 권한다
+  const rules = (remove: boolean) =>
+    page.evaluate(async (remove) => {
+      const top = await navigator.storage.getDirectory();
+      const project = await top.getDirectoryHandle('내프로젝트');
+      const dir = await project.getDirectoryHandle('04_규칙서');
+      for (const n of [1, 2, 10]) {
+        const name = `규칙서_${n}판.md`;
+        if (remove) await dir.removeEntry(name).catch(() => undefined);
+        else {
+          const w = await (await dir.getFileHandle(name, { create: true })).createWritable();
+          await w.write(`# 규칙서 ${n}판`);
+          await w.close();
+        }
+      }
+    }, remove);
+  await rules(true);
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('./');
+  await page.evaluate(() => {
+    const top = navigator.storage.getDirectory();
+    Object.assign(window, {
+      showDirectoryPicker: async () => (await top).getDirectoryHandle('내프로젝트'),
+    });
+  });
+  await button(page, /^프로젝트 폴더 열기/).click();
+  await button(page, '대화.xml').click();
+  await rules(false);
+  await button(page, '더 보기').click();
+  await page.getByLabel(/동료 검토/).check();
+  await page.keyboard.press('Escape');
+  await button(page, '동료 검토').click();
+  await button(page, '검토 꾸러미 만들기').click();
+  const made = await downloaded(page, button(page, '규칙서_10판.md 함께 담기'));
+  expect((JSON.parse(made.bytes.toString()) as { guide: unknown }).guide).toEqual({
+    name: '규칙서_10판.md',
+    text: '# 규칙서 10판',
+  });
   await page.context().close();
 });

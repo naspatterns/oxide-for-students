@@ -82,7 +82,7 @@ import {
 import { MappingTable } from './MappingTable.tsx';
 import { Questions } from './Questions.tsx';
 import { CompareScreen, type CompareData } from './CompareScreen.tsx';
-import { ReviewDialog } from './ReviewDialog.tsx';
+import { ReviewDialog, type Packed } from './ReviewDialog.tsx';
 import { ReviewScreen } from './ReviewScreen.tsx';
 import { RulebookButtons, type RulebookFile } from './Rulebook.tsx';
 import { SchemaPage } from './SchemaPage.tsx';
@@ -258,12 +258,15 @@ export function App() {
           : `대응표에서 범주 ${r.table.rows.length}개를 옮겨 왔습니다. 나의 물음에 필요하지 않은 것은 빼세요.`,
     });
   };
-  const openRulebook = (file: OpenedFile) => {
+  const keepRulebook = (file: OpenedFile) => {
     turnSchemaOn();
     setSchema((s) => ({
       ...s,
       rulebook: { name: file.name, text: file.text, handle: file.handle },
     }));
+  };
+  const openRulebook = (file: OpenedFile) => {
+    keepRulebook(file);
     setSaid({ words: `${file.name}을(를) 열어 두었습니다.` });
   };
 
@@ -331,10 +334,24 @@ export function App() {
       });
     }
   };
-  const makeBundle = async (key: number) => {
-    if (!open) return;
-    const fresh = schema.rulebook?.handle ? await readRulebook(schema.rulebook.handle) : undefined;
-    const book = fresh ?? schema.rulebook;
+  /** 프로젝트 폴더를 열어 두었으면 04_규칙서에서 가장 뒤의 판을 찾는다. */
+  const findRulebook = async (): Promise<FolderFile | undefined> => {
+    if (!folder) return undefined;
+    const now = await scanFolder(folder.handle).catch(() => folder);
+    const rules = now.files.filter((f) => f.folder === FOLDERS.rules);
+    const latest = latestRulebook(rules.map((f) => f.name));
+    return rules.find((f) => f.name === latest);
+  };
+  const makeBundle = async (
+    key: number,
+    chosen?: Promise<OpenedFile>,
+  ): Promise<Packed | undefined> => {
+    if (!open) return undefined;
+    const opened = await chosen;
+    if (opened) keepRulebook(opened);
+    const fresh =
+      !opened && schema.rulebook?.handle ? await readRulebook(schema.rulebook.handle) : undefined;
+    const book = opened ?? fresh ?? schema.rulebook;
     const made = makeRequest(open.doc, {
       key,
       schemaTable: tableToCsv(schema.table),
@@ -343,7 +360,7 @@ export function App() {
       id: crypto.randomUUID(),
       now: new Date().toISOString(),
     });
-    if (!made) return;
+    if (!made) return undefined;
     const text = writeBundle(made.bundle);
     addSent({ id: made.bundle.id, request: text, mine: made.mine });
     const name = [
@@ -356,10 +373,13 @@ export function App() {
       .filter(Boolean)
       .join('_');
     download(`${name}.json`, text, 'application/json');
-    setReviewDialog(false);
-    setSaid({
-      words: `${name}.json을 내려받았습니다. 나의 표시는 들어 있지 않습니다. 이 파일을 짝에게 보내세요.`,
-    });
+    setSaid(undefined);
+    return {
+      file: `${name}.json`,
+      unit: targetUnit(made.bundle)?.label ?? '',
+      categories: usableRows(schema.table).length,
+      rulebook: made.bundle.guide?.name,
+    };
   };
 
   const openText = (file: OpenedFile): boolean => {
@@ -1005,7 +1025,13 @@ export function App() {
           rulebook={schema.rulebook}
           nickname={nickname}
           onNickname={changeNickname}
-          onMake={(key) => void makeBundle(key)}
+          onMake={(key, book) =>
+            makeBundle(key, book).catch(() => {
+              fail();
+              return undefined;
+            })
+          }
+          onFindRulebook={findRulebook}
           onOpen={openFile}
           onRulebook={rulebookActions.onOpen}
           onClose={() => setReviewDialog(false)}

@@ -3,11 +3,21 @@ import { useState } from 'react';
 
 import { marksOf, unitList } from '../core/schema-table/marks.ts';
 import { usableRows, type SchemaTable } from '../core/schema-table/table.ts';
+import { readFile, type OpenedFile } from '../platform/files.ts';
+import { readFolderFile, type FolderFile } from '../platform/folder.ts';
 import { findElement, type XmlDocument } from '../core/xml/tree.ts';
 import { Dialog } from './Dialog.tsx';
 import { FileButton } from './FileButton.tsx';
 import type { RulebookFile } from './Rulebook.tsx';
 import { short } from './shorten.ts';
+
+/** 만든 꾸러미에 담긴 것. */
+export interface Packed {
+  readonly file: string;
+  readonly unit: string;
+  readonly categories: number;
+  readonly rulebook: string | undefined;
+}
 
 interface Props {
   readonly doc: XmlDocument;
@@ -15,7 +25,9 @@ interface Props {
   readonly rulebook: RulebookFile | undefined;
   readonly nickname: string;
   readonly onNickname: (name: string) => void;
-  readonly onMake: (unitKey: number) => void;
+  /** book은 지금 열어 함께 담을 규칙서. */
+  readonly onMake: (unitKey: number, book?: Promise<OpenedFile>) => Promise<Packed | undefined>;
+  readonly onFindRulebook: () => Promise<FolderFile | undefined>;
   readonly onOpen: (file: File) => void;
   readonly onRulebook: (file: File) => void;
   readonly onClose: () => void;
@@ -32,8 +44,35 @@ export function ReviewDialog(props: Props) {
   // 표시가 있는 첫 단위를 미리 골라 둔다. 표시의 수는 나에게만 보인다.
   const [key, setKey] = useState(() => (units.find((u) => count(u.key) > 0) ?? units[0])?.key);
   const rows = usableRows(table).length;
-  return (
-    <Dialog title="동료 검토" onClose={props.onClose}>
+  /** 규칙서 없이 만들려 할 때의 물음. found는 프로젝트 폴더에서 찾은 규칙서. */
+  const [asking, setAsking] = useState<{ readonly found: FolderFile | undefined }>();
+  const [packed, setPacked] = useState<Packed>();
+  const make = async (book?: Promise<OpenedFile>) => {
+    if (key === undefined) return;
+    const made = await props.onMake(key, book);
+    if (made) setPacked(made);
+  };
+  const start = async () => {
+    if (rulebook) await make();
+    else setAsking({ found: await props.onFindRulebook() });
+  };
+
+  if (packed) {
+    return (
+      <Dialog key="packed" title="검토 꾸러미를 만들었습니다" onClose={props.onClose}>
+        <p>
+          <b>{packed.file}</b>을 내려받았습니다. 이 파일을 짝에게 보내세요.
+        </p>
+        <ul className="packing" aria-label="꾸러미에 담은 것">
+          <li>✓ {packed.unit} (나의 표시는 뺐습니다)</li>
+          <li>✓ 스키마 표 (범주 {packed.categories}개)</li>
+          <li>{packed.rulebook ? `✓ 규칙서 (${packed.rulebook})` : '규칙서 없음'}</li>
+        </ul>
+      </Dialog>
+    );
+  }
+  const review = (
+    <Dialog key="review" title="동료 검토" onClose={props.onClose}>
       <section className="review-start">
         <h3>1. 짝에게 부탁하기</h3>
         <p className="hint">
@@ -96,9 +135,7 @@ export function ReviewDialog(props: Props) {
           type="button"
           className="primary"
           disabled={rows === 0 || key === undefined}
-          onClick={() => {
-            if (key !== undefined) props.onMake(key);
-          }}
+          onClick={() => void start()}
         >
           검토 꾸러미 만들기
         </button>
@@ -119,5 +156,40 @@ export function ReviewDialog(props: Props) {
       </section>
       <p className="hint">세 가지 모두 파일을 이 창에 끌어다 놓아도 됩니다.</p>
     </Dialog>
+  );
+  if (!asking) return review;
+  const { found } = asking;
+  return (
+    <>
+      {review}
+      <Dialog key="ask" title="규칙서도 함께 담을까요?" onClose={() => setAsking(undefined)}>
+        <p>
+          규칙서가 아직 담기지 않았어요. 짝은 규칙서를 보고 표시하므로, 함께 담으면 나의 기준이 잘
+          전해지는지 알 수 있습니다.
+        </p>
+        <div className="step-actions">
+          {found && (
+            <button
+              type="button"
+              className="primary"
+              onClick={() => void make(readFolderFile(found))}
+            >
+              {found.name} 함께 담기
+            </button>
+          )}
+          <FileButton
+            className={found ? undefined : 'primary'}
+            accept=".md,.txt"
+            label="함께 담을 규칙서"
+            onFile={(file) => void make(readFile(file))}
+          >
+            {found ? '다른 규칙서 고르기' : '규칙서 열어서 함께 담기'}
+          </FileButton>
+          <button type="button" onClick={() => void make()}>
+            규칙서 없이 만들기
+          </button>
+        </div>
+      </Dialog>
+    </>
   );
 }

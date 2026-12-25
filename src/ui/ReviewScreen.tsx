@@ -73,7 +73,7 @@ function Review({
   const here = units.find((u) => u.id === target?.id)?.key;
   const count = marksOf(doc).length;
 
-  const [panel, setPanel] = useState<'tags' | 'rules'>(bundle.guide ? 'rules' : 'tags');
+  const [panel, setPanel] = useState<'tags' | 'rules'>('rules');
   const [selected, setSelected] = useState<number>();
   const [picked, setPicked] = useState<Picking>();
   const { aiming, aim, hit, cancel } = useAim(doc);
@@ -130,7 +130,11 @@ function Review({
             {bundle.from ? `${bundle.from}의 부탁: ` : '짝의 부탁: '}
             {target?.label}
           </b>
-          <small>{bundle.document.title} · 나의 문서와는 따로 열렸습니다</small>
+          <small>
+            {bundle.document.title} ·{' '}
+            {bundle.guide ? '규칙서와 함께 왔습니다' : '규칙서 없이 왔습니다'} · 나의 문서와는 따로
+            열렸습니다
+          </small>
         </div>
         <button
           type="button"
@@ -162,8 +166,10 @@ function Review({
         {aiming && <AimBar units={unitList(doc)} onPick={hit} onCancel={cancel} />}
         {!aiming && (
           <p className="ask review-guide">
-            규칙서에 적힌 것만 보고 <b>{target?.label}</b>에 표시해 주세요. 흐린 단위는 읽기만 하는
-            앞뒤 맥락입니다.
+            {bundle.guide
+              ? `규칙서(${bundle.guide.name})가 함께 왔습니다. 규칙서에 적힌 것만 보고 `
+              : '이 꾸러미에는 규칙서가 없습니다. 오른쪽에 있는 범주의 정의만 보고 '}
+            <b>{target?.label}</b>에 표시해 주세요. 흐린 단위는 읽기만 하는 앞뒤 맥락입니다.
           </p>
         )}
         <Reader
@@ -189,7 +195,7 @@ function Review({
         <nav role="tablist" aria-label="옆 칸">
           {(
             [
-              ['rules', '짝의 규칙서'],
+              ['rules', bundle.guide ? '짝의 규칙서' : '짝의 범주'],
               ['tags', '태그'],
             ] as const
           ).map(([key, label]) => (
@@ -216,7 +222,7 @@ function Review({
             decisions={false}
           />
         ) : (
-          <section className="panel-body" aria-label="짝의 규칙서">
+          <section className="panel-body" aria-label={bundle.guide ? '짝의 규칙서' : '짝의 범주'}>
             <h3>짝의 범주</h3>
             <dl className="definitions">
               {table.rows.map((r) => (
@@ -232,9 +238,7 @@ function Review({
             {bundle.guide ? (
               <RulebookText text={bundle.guide.text} />
             ) : (
-              <p className="hint">
-                꾸러미에 규칙서가 들어 있지 않습니다. 정의만 보고 표시해 보세요.
-              </p>
+              <p className="hint">규칙서는 함께 오지 않았습니다.</p>
             )}
           </section>
         )}

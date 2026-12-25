@@ -20,6 +20,8 @@ export function Dialog({ title, children, onClose, wide }: Props) {
       className={wide ? 'dialog wide' : 'dialog'}
       aria-label={title}
       onCancel={(e) => {
+        // 파일 고르는 창을 그냥 닫아도 cancel이 올라온다. 그때는 이 창을 닫지 않는다.
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onClose?.();
       }}

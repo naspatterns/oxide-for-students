@@ -22,7 +22,7 @@ import {
 } from '../core/review/bundle.ts';
 import { fingerprint, type Round } from '../core/proposals/proposal.ts';
 import type { Proposer } from '../core/proposals/provenance.ts';
-import { RECORD_NAMES, recordCsv } from '../core/proposals/record.ts';
+import { mergeRounds, readRecord, RECORD_NAMES, recordCsv } from '../core/proposals/record.ts';
 import { makeOpenRequest, roundFromResponse } from '../core/review/open.ts';
 import type { Section } from '../core/sections/sections.ts';
 import { latestRulebook, rulebookTemplate } from '../core/rulebook/rulebook.ts';
@@ -689,11 +689,51 @@ export function App() {
       words: `${names}을(를) 내려받았습니다. 다운로드 폴더에서 찾아 프로젝트 폴더의 ${FOLDERS.data} 폴더로 옮겨 두세요.`,
     });
   };
+  /** 다른 컴퓨터에서 정하던 것을 이어 하거나, 지난 판정을 요청문의 예시로 다시 쓸 때. */
+  const openRecord = async (file: File) => {
+    if (!open) return;
+    const { text } = await readFile(file);
+    const all = readRecord(text, 'ai', open.doc);
+    // 기록 파일 하나에 여러 글의 것이 함께 있을 수 있다. 이 글의 것만 가져온다.
+    const mine = all?.filter((r) => r.proposals.some((p) => p.range)) ?? [];
+    const rounds = mergeRounds(
+      mine.map((r) => ({ ...r, id: crypto.randomUUID() })),
+      open.rounds,
+    );
+    const added = rounds.length - open.rounds.length;
+    if (added > 0) dispatch({ type: 'edit', doc: open.doc, rounds });
+    setSaid({
+      words: !all
+        ? '판정 기록이 아닌 파일입니다. “AI판정기록.csv”를 골라 주세요.'
+        : added > 0
+          ? `판정 기록에서 ${added}차례의 제안을 가져왔습니다.`
+          : '이 글에 새로 가져올 기록이 없습니다.',
+    });
+  };
+  /** 붙여 넣은 답의 사본. 있던 파일은 덮지 않고 번호를 붙인다. */
+  const keepAnswer = async (section: string, answer: string) => {
+    const base = `AI제안_${nameFrom(section) || '구획'}`;
+    if (folder) {
+      for (let n = 1; n < 100; n++) {
+        const name = n === 1 ? `${base}.md` : `${base}_${n}.md`;
+        const made = await createInFolder(folder, FOLDERS.annotations, name, answer).catch(
+          () => undefined,
+        );
+        if (made) {
+          setFolder(await scanFolder(folder.handle));
+          return;
+        }
+        if (made === undefined) break;
+      }
+    }
+    download(`${base}.md`, answer, 'text/markdown');
+  };
   const saveRecord = async (by: Proposer) => {
     if (!open) return;
     const name = RECORD_NAMES[by];
     const mine = open.rounds.filter((r) => r.by === by);
-    const old = folder && (await readData(folder, name).catch(() => undefined));
+    // 읽지 못하면 여기서 멈춘다. 모르고 덮으면 다른 글의 기록이 사라진다.
+    const old = folder && (await readData(folder, name));
     await saveData([{ name, text: recordCsv(mine, old), type: 'text/csv' }]);
   };
 
@@ -1096,6 +1136,8 @@ export function App() {
           rounds={open.rounds}
           freshRound={freshRound}
           onRecord={(by) => void saveRecord(by).catch(fail)}
+          onOpenRecord={(file) => void openRecord(file).catch(fail)}
+          onKeepAnswer={(section, answer) => void keepAnswer(section, answer).catch(fail)}
           onUndo={() => dispatch({ type: 'undo' })}
           onRedo={() => dispatch({ type: 'redo' })}
           onSave={(xml) => void save(xml)}

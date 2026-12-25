@@ -31,12 +31,26 @@ import { StructurePanel } from './StructurePanel.tsx';
 import { TagMenu } from './TagMenu.tsx';
 import { TagPanel } from './TagPanel.tsx';
 import { useAim, type Picking } from './useAim.ts';
-import { linesById, isOpen, openCount, placeOf, type Round } from '../core/proposals/proposal.ts';
+import {
+  fingerprint,
+  linesById,
+  isOpen,
+  openCount,
+  placeOf,
+  type Round,
+} from '../core/proposals/proposal.ts';
 import { dropUnusedProposers, type Proposer } from '../core/proposals/provenance.ts';
-import { recordsOf } from '../core/records/records.ts';
+import { recordsOf, tableLine } from '../core/records/records.ts';
 import type { Hit } from '../core/search/search.ts';
 import { sectionsOf } from '../core/sections/sections.ts';
 import type { Overlay, Picked } from './Reader.tsx';
+import { byHand, SUMMARY_HEAD, summaryLine } from '../core/proposals/record.ts';
+import { copyText } from '../platform/files.ts';
+import { PROPOSAL_PRACTICE } from '../practice/index.ts';
+import { FacePage } from './FacePage.tsx';
+import { FileButton } from './FileButton.tsx';
+import { PromptPage } from './PromptPage.tsx';
+import { TakeDialog } from './TakeDialog.tsx';
 import { trimRange } from '../core/tei/tagging.ts';
 import { FindPanel } from './FindPanel.tsx';
 import { EMPTY_FIND, hitId } from './findState.ts';
@@ -69,6 +83,9 @@ interface Props {
   /** 방금 가져온 묶음. 열리면 그 카드부터 보인다. */
   readonly freshRound: string | undefined;
   readonly onRecord: (by: Proposer) => void;
+  /** 판정 기록 파일을 다시 연다. */
+  readonly onOpenRecord: (file: File) => void;
+  readonly onKeepAnswer: (section: string, answer: string) => void;
   readonly onUndo: () => void;
   readonly onRedo: () => void;
   readonly onSave: (xml: string) => void;
@@ -80,8 +97,16 @@ interface Props {
 }
 type Panel = 'tags' | 'structure' | 'sections' | 'find' | 'proposals' | 'rules' | 'header' | 'code';
 /** 본문 자리에 놓이는 화면. */
-type Work = 'text' | 'tally';
+type Work = 'text' | 'tally' | 'prompt' | 'face';
 type Menu = 'tags' | 'structure';
+
+/** 연습 문서이면 미리 받아 둔 AI의 답. 채팅 AI 없이도 끝까지 해 볼 수 있다. */
+const practiceAnswer = (doc: XmlDocument): string | undefined => {
+  const practice = parseXml(PROPOSAL_PRACTICE.text.text);
+  return practice && fingerprint(practice) === fingerprint(doc)
+    ? PROPOSAL_PRACTICE.answer.text
+    : undefined;
+};
 
 export function Editor(props: Props) {
   const { doc, settings, schema } = props;
@@ -103,6 +128,7 @@ export function Editor(props: Props) {
     ? straysOf(doc, table).filter((s) => !schema?.kept.includes(s.id)).length
     : 0;
   const [work, setWork] = useState<Work>('text');
+  const [taking, setTaking] = useState(false);
   const [finding, setFinding] = useState(EMPTY_FIND);
   const [hits, setHits] = useState<readonly Hit[]>([]);
   const [roundId, setRoundId] = useState(props.freshRound);
@@ -193,6 +219,27 @@ export function Editor(props: Props) {
     setPicked(undefined);
     cancel();
     window.getSelection()?.removeAllRanges();
+  };
+
+  /** 작업일지의 "인공지능 사용 기록"에 붙일 한 줄. */
+  const copyUse = (r: Round, head: boolean) => {
+    const line = summaryLine(r, r.restored ? undefined : byHand(r, records));
+    const top = [tableLine(SUMMARY_HEAD), tableLine(SUMMARY_HEAD.map(() => '---'))];
+    void copyText([...(head ? top : []), line].join('\n')).then((ok) =>
+      props.onSay(
+        ok
+          ? '사용 기록을 복사했습니다. 작업일지에 붙여 넣으세요.'
+          : `복사하지 못했습니다. 이 줄을 옮겨 적어 주세요: ${line}`,
+      ),
+    );
+  };
+  const takeRound = (next: Round, words: string) => {
+    onEdit(doc, [...rounds, next]);
+    setTaking(false);
+    setRoundId(next.id);
+    setCard(undefined);
+    show('proposals');
+    props.onSay(words);
   };
 
   /** 고쳐서 받아들이는 중에 본문에서 다시 고른 구간. */
@@ -313,6 +360,40 @@ export function Editor(props: Props) {
             onSay={props.onSay}
           />
         )}
+        {!onlyOutline && work === 'prompt' && (
+          <PromptPage
+            doc={doc}
+            table={fullTable}
+            rulebook={schema?.rulebook?.text ?? ''}
+            rounds={rounds}
+            onBack={() => setWork('text')}
+            onTake={() => setTaking(true)}
+            onSay={props.onSay}
+          />
+        )}
+        {!onlyOutline && work === 'face' && round && (
+          <FacePage
+            doc={doc}
+            table={fullTable}
+            rounds={rounds}
+            round={round}
+            onRound={setRoundId}
+            onCard={(id) => {
+              setPanel('proposals');
+              setCard(id);
+            }}
+            onMine={(m) => {
+              const hit = records.find(
+                (r) => r.lineId === m.source && r.quote === m.quote && r.mark.element === m.element,
+              );
+              setWork('text');
+              if (hit) setSelected(hit.mark.key);
+              else props.onSay('이 표시는 그 뒤에 바뀌었거나 떼어졌습니다.');
+            }}
+            onBack={() => setWork('text')}
+            onSay={props.onSay}
+          />
+        )}
         {onlyOutline ? (
           <section className="outline-page" aria-label="개요만 보기">
             <header>
@@ -370,7 +451,7 @@ export function Editor(props: Props) {
                     ['find', '찾기'],
                   ] as const)
                 : []),
-              ...(rounds.length > 0
+              ...(settings.proposals || rounds.length > 0
                 ? ([['proposals', left > 0 ? `제안 ${left}` : '제안']] as const)
                 : []),
               ...(schema ? ([['rules', '규칙서']] as const) : []),
@@ -476,11 +557,64 @@ export function Editor(props: Props) {
             onFixing={setFixing}
             onEdit={onEdit}
             onSay={props.onSay}
-            empty={<p className="hint">아직 가져온 제안이 없습니다.</p>}
+            empty={
+              <p className="hint">
+                아직 가져온 제안이 없습니다. 요청문을 만들어 채팅 AI에 붙여 넣고, 돌아온 답을
+                가져오세요. 이 앱이 AI를 부르지는 않습니다.
+              </p>
+            }
+            tools={
+              settings.proposals && (
+                <div className="proposal-tools">
+                  <button
+                    type="button"
+                    aria-pressed={work === 'prompt'}
+                    onClick={() => setWork('prompt')}
+                  >
+                    요청문 만들기
+                  </button>
+                  <button type="button" onClick={() => setTaking(true)}>
+                    제안 가져오기
+                  </button>
+                  {round?.by === 'ai' && (
+                    <button
+                      type="button"
+                      aria-pressed={work === 'face'}
+                      onClick={() => setWork('face')}
+                    >
+                      견주어 보기
+                    </button>
+                  )}
+                  <FileButton
+                    accept=".csv"
+                    label="판정 기록 다시 열기"
+                    className="quiet"
+                    onFile={props.onOpenRecord}
+                  >
+                    판정 기록 다시 열기
+                  </FileButton>
+                </div>
+              )
+            }
             actions={(r) => (
-              <button type="button" onClick={() => props.onRecord(r.by)}>
-                판정 기록 저장
-              </button>
+              <>
+                <button type="button" onClick={() => props.onRecord(r.by)}>
+                  판정 기록 저장
+                </button>
+                {r.by === 'ai' && (
+                  <>
+                    <button type="button" onClick={() => copyUse(r, false)}>
+                      사용 기록 한 줄 복사
+                    </button>
+                    <button type="button" className="quiet" onClick={() => copyUse(r, true)}>
+                      표의 머리까지 복사
+                    </button>
+                    {!r.restored && (
+                      <p className="hint">가져온 뒤 손으로 더한 표시 {byHand(r, records)}건</p>
+                    )}
+                  </>
+                )}
+              </>
             )}
           />
         )}
@@ -662,6 +796,18 @@ export function Editor(props: Props) {
             <label className="check">
               <input
                 type="checkbox"
+                checked={settings.proposals}
+                onChange={(e) => {
+                  props.onSettings({ ...settings, proposals: e.target.checked });
+                  setPanel(e.target.checked ? 'proposals' : 'tags');
+                  setWork('text');
+                }}
+              />
+              AI의 제안 (요청문을 만들고, 답을 가져와 하나씩 정합니다)
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
                 checked={settings.tagLabels}
                 onChange={(e) => props.onSettings({ ...settings, tagLabels: e.target.checked })}
               />
@@ -677,6 +823,18 @@ export function Editor(props: Props) {
             </label>
           </div>
         </Dialog>
+      )}
+      {taking && (
+        <TakeDialog
+          doc={doc}
+          table={fullTable}
+          rounds={rounds}
+          sample={practiceAnswer(doc)}
+          onRound={takeRound}
+          onKeepAnswer={props.onKeepAnswer}
+          onSay={props.onSay}
+          onClose={() => setTaking(false)}
+        />
       )}
     </div>
   );

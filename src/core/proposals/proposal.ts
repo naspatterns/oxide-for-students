@@ -56,7 +56,7 @@ export interface Proposal {
   readonly reason: string;
   /** 고치자고 하는, 이미 있는 표시의 자리. */
   readonly about?: Range & { readonly element: string; readonly category: string };
-  readonly aside?: Aside;
+  readonly aside?: Aside | undefined;
   /** 곁에 적어 둘 말. 예: "3번 문단에 같은 글이 있습니다." */
   readonly hint?: string;
   readonly decision?: Decision | undefined;
@@ -77,6 +77,8 @@ export interface Round {
   readonly proposals: readonly Proposal[];
   /** 가져올 때 이 구획에 있던 나의 표시(AI에서 비롯된 것은 뺀다). */
   readonly mine: readonly SharedMark[];
+  /** 판정 기록 파일에서 다시 연 것. 가져올 때의 나의 표시를 알지 못한다. */
+  readonly restored?: boolean;
   /** 짝의 총평. */
   readonly review?: {
     readonly agreed: number;

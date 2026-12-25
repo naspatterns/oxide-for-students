@@ -161,3 +161,38 @@ export async function openPractice(page: Page): Promise<void> {
 }
 export const tab = (page: Page, name: string | RegExp) =>
   page.getByRole('tab', { name, exact: typeof name === 'string' });
+
+/** 폴더 열기를 지원하는 브라우저인 듯이, 브라우저 안의 폴더를 "내프로젝트"로 연다. */
+export async function withFolder(
+  page: Page,
+  files: readonly (readonly [folder: string, name: string, body: string])[],
+): Promise<(folder: string) => Promise<Record<string, string>>> {
+  await page.addInitScript((files) => {
+    Object.assign(window, {
+      showDirectoryPicker: async () => {
+        const top = await navigator.storage.getDirectory();
+        const project = await top.getDirectoryHandle('내프로젝트', { create: true });
+        for (const [folder, name, body] of files) {
+          const dir = await project.getDirectoryHandle(folder, { create: true });
+          const w = await (await dir.getFileHandle(name, { create: true })).createWritable();
+          await w.write(body);
+          await w.close();
+        }
+        return project;
+      },
+    });
+  }, files);
+  /** 폴더에 든 파일의 이름과 글. */
+  return (folder) =>
+    page.evaluate(async (folder) => {
+      const top = await navigator.storage.getDirectory();
+      const project = await top.getDirectoryHandle('내프로젝트');
+      const dir = await project.getDirectoryHandle(folder, { create: true });
+      const out: Record<string, string> = {};
+      for await (const file of (
+        dir as unknown as { values(): AsyncIterable<FileSystemFileHandle> }
+      ).values())
+        out[file.name.normalize('NFC')] = await (await file.getFile()).text();
+      return out;
+    }, folder);
+}

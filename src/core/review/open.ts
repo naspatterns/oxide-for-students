@@ -1,4 +1,5 @@
 /** 의견 다는 검토(10주차): 구획 하나를 표시까지 담아 보내고, 짝은 고치지 않고 의견을 돌려준다. */
+import { paragraphsNamed } from '../proposals/paragraphs.ts';
 import { dayOf } from '../base/day.ts';
 import { linesById, placeOf, type Kind, type Proposal, type Round } from '../proposals/proposal.ts';
 import { fingerprint } from '../proposals/proposal.ts';
@@ -195,6 +196,9 @@ export function roundFromResponse(
   // 문서에 번호표가 없던 줄은 제안에서도 놓인 차례로 부른다.
   const ids = new Map([...linesById(doc)].map(([id, u]) => [u.el.key, id]));
   const lines = linesOf(response.units);
+  const numbers = new Map(
+    paragraphsNamed(doc, response.document.section ?? '').map((p) => [p.line.el.key, p.number]),
+  );
   const proposals = (response.annotations ?? []).flatMap((a, i): Proposal[] => {
     const [m] = fromAnnotations([a], lines).marks;
     const opinion = object(object(a).opinion);
@@ -214,7 +218,7 @@ export function roundFromResponse(
     const p: Proposal = {
       id: String(i + 1),
       kind,
-      paragraph: unit.n ?? '',
+      paragraph: numbers.get(unit.el.key) ?? unit.n ?? '',
       source: ids.get(unit.el.key) ?? m.source,
       range,
       quote: m.quote,

@@ -7,13 +7,13 @@ import { locate } from './locate.ts';
 import {
   countOf,
   fingerprint,
-  linesById,
   outcomeOf,
   type Aside,
   type Proposal,
   type Result,
   type Round,
 } from './proposal.ts';
+import { paragraphsNamed, type Paragraph } from './paragraphs.ts';
 import type { Proposer } from './provenance.ts';
 
 export const RECORD_NAMES: Readonly<Record<Proposer, string>> = {
@@ -53,7 +53,7 @@ const rowsOf = (r: Round): string[][] =>
     p.kind,
   ]);
 
-const same = (a: readonly string[][], b: readonly string[][]) =>
+const same = (a: readonly (readonly string[])[], b: readonly (readonly string[])[]) =>
   JSON.stringify(a.map((r) => r.slice(0, 8))) === JSON.stringify(b.map((r) => r.slice(0, 8)));
 
 /**
@@ -62,20 +62,37 @@ const same = (a: readonly string[][], b: readonly string[][]) =>
  */
 export function recordCsv(rounds: readonly Round[], existing?: string): string {
   const [head, ...old] = existing ? parseCsv(existing) : [];
-  const groups: string[][][] = [];
-  if (head?.join() === HEAD.join()) {
-    for (const row of old) {
-      const last = groups.at(-1);
-      if (last?.[0]?.slice(0, 4).join('\u0000') === row.slice(0, 4).join('\u0000')) last.push(row);
-      else groups.push([row]);
-    }
+  const out: (readonly string[])[] = head?.join() === HEAD.join() ? old : [];
+  const taken = new Set<number>();
+  for (const rows of rounds.map(rowsOf)) {
+    if (rows.length === 0) continue;
+    const at = out.findIndex(
+      (_, i) =>
+        rows.every((_, k) => !taken.has(i + k)) && same(rows, out.slice(i, i + rows.length)),
+    );
+    const from = at < 0 ? out.length : at;
+    rows.forEach((row, k) => {
+      out[from + k] = row;
+      taken.add(from + k);
+    });
   }
-  const left = rounds.map(rowsOf);
-  const out = groups.flatMap((g) => {
-    const at = left.findIndex((r) => same(r, g));
-    return at < 0 ? g : (left.splice(at, 1)[0] ?? g);
-  });
-  return formatCsv([HEAD, ...out, ...left.flat()]);
+  return formatCsv([HEAD, ...out]);
+}
+
+/** 같은 구획에 같은 날 같은 방식으로 또 물었으면 차례를 붙인다. 기록에서 두 차례를 가릴 수 있다. */
+export function distinctWay(
+  way: string,
+  round: Pick<Round, 'section' | 'who' | 'date'>,
+  rounds: readonly Round[],
+): string {
+  const taken = new Set(
+    rounds
+      .filter((r) => r.section === round.section && r.who === round.who && r.date === round.date)
+      .map((r) => r.way),
+  );
+  let name = way;
+  for (let n = 2; taken.has(name); n++) name = `${way} (${n})`;
+  return name;
 }
 
 const ASIDES: readonly string[] = [
@@ -96,10 +113,16 @@ export function readRecord(source: string, by: Proposer, doc: XmlDocument): Roun
   const [head, ...rows] = parseCsv(source);
   if (!head || !['구획', '구절', '제안 범주', '결정'].every((h) => head.includes(h))) return null;
   const at = new Map(head.map((h, i) => [h.trim(), i]));
-  const lines = linesById(doc);
   const document = fingerprint(doc);
   const rounds: Round[] = [];
   let last = '';
+  let seen = new Map<string, number>();
+  const known = new Map<string, readonly Paragraph[]>();
+  const paragraphs = (section: string) => {
+    const list = known.get(section) ?? paragraphsNamed(doc, section);
+    known.set(section, list);
+    return list;
+  };
   for (const row of rows) {
     const get = (name: string) => row[at.get(name) ?? -1] ?? '';
     const who = get('서비스와 모델');
@@ -115,18 +138,24 @@ export function readRecord(source: string, by: Proposer, doc: XmlDocument): Roun
         date: get('날짜'),
         proposals: [],
         mine: [],
+        restored: true,
       });
       last = id;
+      seen = new Map();
     }
     const round = rounds.at(-1);
     if (!round) continue;
     const outcome = get('결정');
     const quote = get('구절');
-    const inParagraph = [...lines].filter(([, u]) => (u.n ?? '') === get('문단'));
-    const found = inParagraph.flatMap(([source, u]) => {
-      const range = locate(u.text, quote);
-      return range ? [{ source, range }] : [];
-    })[0];
+    const key = `${get('문단')}/${get('제안 범주')}/${quote}`;
+    const nth = seen.get(key) ?? 0;
+    seen.set(key, nth + 1);
+    const found = paragraphs(get('구획'))
+      .filter((x) => x.number === get('문단'))
+      .flatMap((x) => {
+        const range = locate(x.line.text, quote, nth);
+        return range ? [{ source: x.id, range }] : [];
+      })[0];
     const p: Proposal = {
       id: String(round.proposals.length + 1),
       kind: '빠뜨림',
@@ -193,7 +222,7 @@ export const SUMMARY_HEAD = [
   '찾지 못함',
   '손으로 더함',
 ];
-export const summaryLine = (round: Round, added: number): string =>
+export const summaryLine = (round: Round, added: number | undefined): string =>
   tableLine([
     round.section,
     round.date,
@@ -202,5 +231,5 @@ export const summaryLine = (round: Round, added: number): string =>
     ...['받아들임', '고쳐서 받아들임', '받아들이지 않음', '보류', '본문에서 찾지 못함'].map((o) =>
       String(countOf(round, o)),
     ),
-    String(added),
+    added === undefined ? '' : String(added),
   ]);

@@ -1729,6 +1729,128 @@ td.zero {
   color: #a9b3ad;
 }
 
+/* 요청문 */
+.proposal-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.proposal-tools button,
+.round-actions button {
+  padding-inline: 0.65rem;
+  font-size: 0.92rem;
+}
+.prompt-options {
+  margin-bottom: 0.8rem;
+}
+.prompt-options .field select {
+  max-width: 20rem;
+}
+.usable b {
+  font-size: 1.2rem;
+  color: var(--mint-dark);
+}
+.spans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  padding: 0.5rem 0;
+}
+.spans select {
+  width: auto;
+}
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.prompt-parts > li {
+  margin-bottom: 0.7rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--mint);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.prompt-parts > li.part-3 {
+  border-left-color: var(--violet);
+}
+.prompt-parts > li.part-2,
+.prompt-parts > li.part-5 {
+  border-left-color: var(--amber);
+}
+.prompt-parts h3 {
+  margin: 0 0 0.3rem;
+}
+.prompt-parts h3 small {
+  font-weight: 400;
+  color: var(--soft);
+}
+.prompt-parts pre,
+.ask pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+  font-size: 0.95rem;
+}
+.examples .check {
+  margin: 0;
+  color: inherit;
+}
+.look {
+  color: var(--violet);
+}
+.take-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0 1rem;
+}
+
+/* 견주어 보기 */
+.face-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.8rem;
+}
+.face-group {
+  margin-bottom: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--mint);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.face-group.mine {
+  border-top-color: var(--amber);
+}
+.face-group.theirs {
+  border-top: 4px dashed var(--violet);
+}
+.face-group.near {
+  border-top-color: var(--line);
+}
+.face-group h3 b {
+  font-size: 1.35rem;
+}
+.face-group li button {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.3rem;
+  text-align: left;
+}
+.face-group small {
+  display: block;
+  color: var(--soft);
+}
+.face-page tr[aria-current='true'] {
+  background: var(--mint-soft);
+}
+
 /* 의견 달기 */
 .agreed-form {
   max-width: 44rem;

@@ -55,6 +55,8 @@ interface Props {
   /** 이 묶음에 딸린 단추(기록 꺼내기, 견주어 보기 …). */
   readonly actions?: (round: Round) => ReactNode;
   readonly empty: ReactNode;
+  /** 요청문, 가져오기 …. 늘 위에 놓인다. */
+  readonly tools?: ReactNode;
 }
 const ASIDES: readonly Aside[] = [
   '본문에서 찾지 못함',
@@ -89,12 +91,20 @@ const PROBLEMS = {
 
 export function ProposalPanel(props: Props) {
   const { rounds, round } = props;
-  if (!round) return <section className="panel-body">{props.empty}</section>;
+  if (!round) {
+    return (
+      <section className="panel-body proposals" aria-label="제안">
+        {props.tools}
+        {props.empty}
+      </section>
+    );
+  }
   const cards = round.proposals.filter(isOpen);
   const decided = round.proposals.filter((p) => p.decision);
   const current = cards.find((p) => p.id === props.current) ?? cards[0];
   return (
     <section className="panel-body proposals" aria-label="제안">
+      {props.tools}
       {rounds.length > 1 && (
         <div className="field">
           <label htmlFor="round">어느 제안을 볼까요</label>
@@ -172,6 +182,21 @@ export function ProposalPanel(props: Props) {
                   <small>
                     {p.paragraph && `문단 ${p.paragraph}`} {p.hint}
                   </small>
+                  {a === '스키마 표에 없는 범주' && p.range && (
+                    <button
+                      type="button"
+                      className="quiet"
+                      onClick={() => {
+                        props.onEdit(
+                          props.doc,
+                          replaceRound(rounds, updateProposal(round, p.id, { aside: undefined })),
+                        );
+                        props.onCurrent(p.id);
+                      }}
+                    >
+                      카드로 옮겨 범주 고르기
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -370,6 +395,7 @@ function Card({
               value={category ?? label}
               onChange={(e) => setCategory(e.target.value)}
             >
+              {!choice && <option value={label}>고르세요</option>}
               {choicesOf(table)
                 .filter((c) => c.row.kind === 'values')
                 .map((c) => (

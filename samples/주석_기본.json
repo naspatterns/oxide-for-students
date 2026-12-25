@@ -1,0 +1,386 @@
+{
+  "@context": "http://www.w3.org/ns/anno.jsonld",
+  "id": "urn:example:gijeopgi:page:1",
+  "type": "AnnotationPage",
+  "items": [
+    {
+      "id": "urn:example:gijeopgi:annotation:1",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:12:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "노랑"
+        },
+        {
+          "type": "TextualBody",
+          "purpose": "commenting",
+          "value": "글 전체의 주장",
+          "format": "text/plain",
+          "language": "ko"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 27,
+            "end": 46
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "적는다는 것은 고르는 일이기도 하다",
+            "prefix": " 적는다고들 말한다. 그러나 ",
+            "suffix": ". 하루 동안 겪은 일을 일기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:2",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:13:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "초록"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 48,
+            "end": 77
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "하루 동안 겪은 일을 일기에 모두 옮길 수는 없으므로",
+            "prefix": "것은 고르는 일이기도 하다. ",
+            "suffix": " 우리는 적을 만한 것을 추린"
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:3",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:14:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "노랑"
+        },
+        {
+          "type": "TextualBody",
+          "purpose": "commenting",
+          "value": "핵심 물음",
+          "format": "text/plain",
+          "language": "ko"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 130,
+            "end": 162
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "기록은 기억을 지키는 것인가, 아니면 기억을 바꾸는 것인가",
+            "prefix": " 기억으로 남는다. 그렇다면 ",
+            "suffix": ".\n고대 그리스의 한 대화편에"
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:4",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:15:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "분홍"
+        },
+        {
+          "type": "TextualBody",
+          "purpose": "commenting",
+          "value": "어느 책인지 찾아볼 것",
+          "format": "text/plain",
+          "language": "ko"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 164,
+            "end": 177
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "고대 그리스의 한 대화편",
+            "prefix": "니면 기억을 바꾸는 것인가.\n",
+            "suffix": "에는 문자를 발명한 신이 왕에"
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:5",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:16:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "분홍"
+        },
+        {
+          "type": "TextualBody",
+          "purpose": "commenting",
+          "value": "기억의 약과 무엇이 다른가?",
+          "format": "text/plain",
+          "language": "ko"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 330,
+            "end": 336
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "떠올림의 약",
+            "prefix": " 문자는 기억의 약이 아니라 ",
+            "suffix": "일 뿐이라는 것이다.\n왕의 걱"
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:6",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:17:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "초록"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 368,
+            "end": 394
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "전화번호를 외우지 못하는 것은 휴대전화 때문이고",
+            "prefix": "정은 오늘날에도 되풀이된다. ",
+            "suffix": ", 길을 익히지 못하는 것은 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:7",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:18:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "노랑"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 505,
+            "end": 536
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "기록은 다른 사람의 손에 넘어가 그 사람의 물음에 답한다",
+            "prefix": " 한 사람과 함께 사라지지만 ",
+            "suffix": ". 조선의 사관이 임금의 말을"
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:8",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:19:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "분홍"
+        },
+        {
+          "type": "TextualBody",
+          "purpose": "commenting",
+          "value": "임금의 말을 받아 적던 관리",
+          "format": "text/plain",
+          "language": "ko"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 542,
+            "end": 544
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "사관",
+            "prefix": "람의 물음에 답한다. 조선의 ",
+            "suffix": "이 임금의 말을 받아 적을 때"
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:9",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:20:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "노랑"
+        },
+        {
+          "type": "TextualBody",
+          "purpose": "commenting",
+          "value": "마지막 문장에서 다시 주장",
+          "format": "text/plain",
+          "language": "ko"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 722,
+            "end": 761
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "기록은 과거를 보여 주는 창이면서 적은 사람의 눈을 보여 주는 거울이다",
+            "prefix": "었는지를 함께 읽어야 한다. ",
+            "suffix": ".\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:gijeopgi:annotation:10",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "creator": {
+        "type": "Person",
+        "name": "김○○"
+      },
+      "created": "2027-03-25T10:21:00+09:00",
+      "body": [
+        {
+          "type": "TextualBody",
+          "purpose": "tagging",
+          "value": "분홍"
+        },
+        {
+          "type": "TextualBody",
+          "purpose": "commenting",
+          "value": "비유로 쓰인 말",
+          "format": "text/plain",
+          "language": "ko"
+        }
+      ],
+      "target": {
+        "source": "기준텍스트.txt",
+        "selector": [
+          {
+            "type": "TextPositionSelector",
+            "start": 757,
+            "end": 759
+          },
+          {
+            "type": "TextQuoteSelector",
+            "exact": "거울",
+            "prefix": "적은 사람의 눈을 보여 주는 ",
+            "suffix": "이다.\n"
+          }
+        ]
+      }
+    }
+  ]
+}

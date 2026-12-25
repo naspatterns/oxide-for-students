@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>기억과 기록(연습용)</title>
+        <author>수업 개발진</author>
+      </titleStmt>
+      <publicationStmt>
+        <p>출판하지 않은 개인 연구 자료</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>기억과 기록</title>
+          <author>수업 개발진</author>
+          <date>2026</date>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p xml:id="p1" n="1">사람은 잊지 않으려고 적는다고들 말한다. 그러나 <seg type="주장">적는다는 것은 고르는 일이기도 하다</seg>. 하루 동안 겪은 일을 일기에 모두 옮길 수는 없으므로 우리는 적을 만한 것을 추린다. 그렇게 추려진 것만이 훗날 그날의 기억으로 남는다.</p>
+      <seg type="물음">그렇다면 기록은 기억을 지키는 것인가, 아니면 기억을 바꾸는 것인가.</seg>
+      <p xml:id="p2" n="2">고대 그리스의 한 대화편에는 문자를 발명한 신이 왕에게 그 쓸모를 자랑하는 이야기가 나온다. 신은 문자가 사람을 더 지혜롭게 하고 기억을 더 좋게 하리라고 말한다. 왕의 대답은 뜻밖이다. 문자를 배운 사람은 적어 둔 것을 믿고 스스로 기억하려는 노력을 게을리할 것이니, 문자는 기억의 약이 아니라 <term>떠올림의 약</term>일 뿐이라는 것이다.</p>
+      <p xml:id="p3" n="3">물론 기록이 건네는 말은 고른 말이다. 사관이 적지 않은 것은 우리에게 오지 않는다. 그러므로 기록을 읽는 사람은 적힌 것을 읽는 동시에, 누가 무엇을 위해 이것을 골라 적었는지를 함께 읽어야 한다. 기록은 과거를 보여 주는 창이면서 적은 사람의 눈을 보여 주는 거울이다.</p>
+    </body>
+  </text>
+</TEI>

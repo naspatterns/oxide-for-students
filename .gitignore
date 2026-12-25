@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# 요청문에는 개인 경로가 있어 저장소에 넣지 않는다.
+docs/request/

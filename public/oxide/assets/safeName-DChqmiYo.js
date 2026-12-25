@@ -1,0 +1,1 @@
+function r(t){return t<=31||t>=127&&t<=159||t>=8203&&t<=8207||t>=8234&&t<=8238||t>=8288&&t<=8303||t===65279}function o(t,n){if(typeof t!="string")return n;let e=Array.from(t).filter(i=>!r(i.codePointAt(0))).join("").split(/[\\/]/).pop().trim();return e.length>100&&(e=e.slice(0,100).trim()),e===""||e==="."||e===".."?n:e}export{o as s};

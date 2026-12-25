@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+vendor/oxide/** -text linguist-vendored
+public/oxide/** -text linguist-vendored
+samples/** -text
+tests/schema/*.rng -text linguist-vendored

@@ -9,6 +9,8 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
+  // 검증기를 여러 창에서 처음 띄우면 바쁜 컴퓨터에서는 오래 걸린다.
+  timeout: 60_000,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {

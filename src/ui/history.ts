@@ -12,6 +12,8 @@ export interface OpenDocument {
   /** 마지막으로 저장한(또는 연) 상태. 새로 만든 문서는 null. */
   readonly saved: XmlDocument | null;
   readonly converted: number | undefined;
+  /** 구조를 나누는 연습으로 열었다. */
+  readonly structure?: boolean;
 }
 export type Action =
   | { readonly type: 'open'; readonly document: OpenDocument }

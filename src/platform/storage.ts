@@ -11,11 +11,18 @@ export interface Settings {
   readonly slowViewDone: boolean;
   readonly editCode: boolean;
   readonly tagLabels: boolean;
+  /** 구조 메뉴와 개요 보기. 학생이 켠다. */
+  readonly structure: boolean;
 }
 
 const DRAFTS = 'oxide-for-students:drafts';
 const SETTINGS = 'oxide-for-students:settings';
-const DEFAULTS: Settings = { slowViewDone: false, editCode: false, tagLabels: true };
+const DEFAULTS: Settings = {
+  slowViewDone: false,
+  editCode: false,
+  tagLabels: true,
+  structure: false,
+};
 
 function read(key: string): Record<string, unknown> | null {
   try {
@@ -66,6 +73,7 @@ export function loadSettings(): Settings {
     slowViewDone: flag('slowViewDone'),
     editCode: flag('editCode'),
     tagLabels: flag('tagLabels'),
+    structure: flag('structure'),
   };
 }
 export const saveSettings = (settings: Settings): boolean => write(SETTINGS, settings);

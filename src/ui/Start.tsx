@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { canOpenFolder } from '../platform/folder.ts';
 import type { Draft } from '../platform/storage.ts';
+import { STRUCTURE_SAMPLES, type StructureSample } from '../practice/index.ts';
 import { FileButton } from './FileButton.tsx';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
   readonly onSlowView: () => void;
   readonly onPracticeImport: (kind: 'basic' | 'crossing') => void;
   readonly onPracticeError: () => void;
+  readonly onPracticeStructure: (sample: StructureSample) => void;
   readonly onResume: (draft: Draft) => void;
   readonly onForget: (draft: Draft) => void;
 }
@@ -94,6 +96,15 @@ export function Start(props: Props) {
             <span>고칠 곳이 한 군데 있는 파일을 엽니다</span>
           </li>
         </ul>
+        <h2>견본 네 편으로 글의 구조 나누기</h2>
+        <div className="samples">
+          {STRUCTURE_SAMPLES.map((s) => (
+            <button type="button" key={s.name} onClick={() => props.onPracticeStructure(s)}>
+              견본 {s.name}
+            </button>
+          ))}
+          <span>견본을 열면 구조 메뉴와 개요 보기가 함께 켜집니다</span>
+        </div>
       </section>
       <p className="promise">파일은 이 컴퓨터에만 있습니다. 어디로도 올리지 않습니다.</p>
       <p className="about">

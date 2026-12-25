@@ -2,7 +2,18 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { elementLabel, isInlineTag } from '../core/tei/elements.ts';
 import type { Range } from '../core/tei/tagging.ts';
-import { fullText, plainText, unitsOf, type Unit } from '../core/tei/units.ts';
+import {
+  fullText,
+  isFootnote,
+  plainText,
+  textElement,
+  unitsOf,
+  type Unit,
+} from '../core/tei/units.ts';
+import { nameOf } from '../core/structure/outline.ts';
+import { peopleOf, type Person } from '../core/structure/people.ts';
+import { structuralUnit } from '../core/structure/unit.ts';
+import { isBlockContainer } from '../core/xml/blocks.ts';
 import { getAttr, isElement, type XmlDocument, type XmlElement } from '../core/xml/tree.ts';
 
 export interface Picked extends Range {
@@ -18,7 +29,11 @@ interface Props {
   readonly onPick: (ranges: readonly Picked[], at: DOMRect) => void;
 }
 
-const UNIT_CLASS: Readonly<Record<string, string>> = { head: 'unit head', p: 'unit' };
+const UNIT_CLASS: Readonly<Record<string, string>> = {
+  head: 'unit head',
+  p: 'unit',
+  speaker: 'unit speaker',
+};
 
 /** 경계의 자리를 본문의 순번으로 바꾼다. 메모 단추([data-skip])의 글자는 세지 않는다. */
 function lengthBefore(unit: Element, container: Node, offset: number): number {
@@ -83,21 +98,58 @@ export function Reader(props: Props) {
 
   return (
     <div ref={ref} className={props.labels ? 'reader' : 'reader no-labels'}>
-      {unitsOf(doc).map((unit) => (
-        <UnitView key={unit.el.key} unit={unit} {...props} />
-      ))}
+      <Blocks parent={textElement(doc)} people={peopleOf(doc)} {...props} />
     </div>
   );
 }
 
+/** 단위는 이름표를 단 테두리로 묶어 보인다. 글 전체와 임시 묶음은 드러내지 않는다. */
+function Blocks({
+  parent,
+  number,
+  ...props
+}: Props & { parent: XmlElement | undefined; people: readonly Person[]; number?: string }) {
+  return parent?.children.map((el) => {
+    if (!isElement(el)) return null;
+    if (!isBlockContainer(el) || el.children.length === 0) {
+      const notes = [...walk(el)].filter((x) => x !== el && isFootnote(x));
+      return [el, ...notes].map((x) => (
+        <UnitView
+          key={x.key}
+          // 묶음의 이름표에 이미 적힌 번호는 되풀이하지 않는다.
+          unit={{ el: x, n: getAttr(x, 'n') === number ? undefined : getAttr(x, 'n'), text: '' }}
+          {...props}
+        />
+      ));
+    }
+    if (!structuralUnit(props.doc, el.key)) {
+      return <Blocks key={el.key} parent={el} {...props} {...(number ? { number } : {})} />;
+    }
+    const { label, detail } = nameOf(el, props.people);
+    const n = getAttr(el, 'n');
+    const on = props.selected === el.key ? ' selected' : '';
+    const wrong = props.problems.has(el.key) ? ' problem' : '';
+    return (
+      <section key={el.key} className={`group${on}${wrong}`} data-key={el.key}>
+        <button type="button" className="group-name" onClick={() => props.onSelect(el.key)}>
+          {label} {n} {el.name === 'sp' && detail && <b>{detail}</b>}
+        </button>
+        <Blocks parent={el} {...props} {...(n ? { number: n } : {})} />
+      </section>
+    );
+  });
+}
+
 function UnitView({ unit, ...props }: Props & { unit: Unit }) {
   const { el, n } = unit;
-  const loose = isInlineTag(el.name);
+  const footnote = isFootnote(el);
+  const loose = isInlineTag(el.name) && el.name !== 'quote' && !footnote;
   const known = UNIT_CLASS[el.name];
-  const name = elementLabel(el.name) ?? '';
+  const name = nameOf(el, []).label;
   const classes = [
     known ?? 'unit other',
     loose ? 'loose' : '',
+    footnote ? 'footnote' : '',
     props.problems.has(el.key) ? 'problem' : '',
     props.selected === el.key ? 'selected' : '',
   ];
@@ -177,6 +229,7 @@ function Tag({ el, base, ...props }: InlineProps) {
 
 function Memo({ el, ...props }: InlineProps) {
   const words = fullText(el);
+  const footnote = isFootnote(el);
   const target = getAttr(el, 'target');
   const find = (): number => {
     const hit = [...unitsOf(props.doc)].flatMap((u) => [...walk(u.el)]);
@@ -185,11 +238,11 @@ function Memo({ el, ...props }: InlineProps) {
   return (
     <button
       type="button"
-      className="memo"
+      className={footnote ? 'memo footnote-mark' : 'memo'}
       data-skip=""
       data-key={el.key}
       title={words}
-      aria-label={`메모: ${words}`}
+      aria-label={`${footnote ? '각주' : '메모'}: ${words}`}
       onClick={(e) => {
         e.stopPropagation();
         props.onSelect(find());

@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { genreInUse, type Genre } from '../core/structure/kinds.ts';
+import { outlineOf } from '../core/structure/outline.ts';
+import { structuralUnit } from '../core/structure/unit.ts';
 import { readHeader } from '../core/tei/header.ts';
 import { unitContaining } from '../core/tei/units.ts';
 import { lineOfNode } from '../core/validation/explain.ts';
@@ -11,8 +14,11 @@ import { CardLink } from './CardLink.tsx';
 import { CodeView } from './CodeView.tsx';
 import { Dialog } from './Dialog.tsx';
 import { HeaderForm } from './HeaderForm.tsx';
+import { Outline } from './Outline.tsx';
 import { Reader, type Picked } from './Reader.tsx';
 import { StatusBar } from './StatusBar.tsx';
+import { StructureMenu } from './StructureMenu.tsx';
+import { StructurePanel } from './StructurePanel.tsx';
 import { TagMenu } from './TagMenu.tsx';
 import { TagPanel } from './TagPanel.tsx';
 import { useValidation } from './useValidation.ts';
@@ -25,6 +31,8 @@ interface Props {
   readonly canRedo: boolean;
   /** 방금 주석을 옮긴 수. 유효함이 확인되면 크게 알려 준다. */
   readonly converted: number | undefined;
+  /** 구조를 나누는 연습으로 연 문서. */
+  readonly startWithStructure: boolean;
   readonly settings: Settings;
   readonly onSettings: (s: Settings) => void;
   readonly onEdit: (doc: XmlDocument) => void;
@@ -37,15 +45,23 @@ interface Props {
   readonly onCard: (n: number) => void;
   readonly onSay: (words: string) => void;
 }
-type Panel = 'tags' | 'header' | 'code';
+type Panel = 'tags' | 'structure' | 'header' | 'code';
+type Menu = 'tags' | 'structure';
+interface Picking {
+  readonly ranges: readonly Picked[];
+  readonly at: DOMRect;
+  readonly menu: Menu;
+}
 
 export function Editor(props: Props) {
   const { doc, onEdit, settings } = props;
   const { serialized, checked } = useValidation(doc);
-  const [panel, setPanel] = useState<Panel>('tags');
+  const [panel, setPanel] = useState<Panel>(props.startWithStructure ? 'structure' : 'tags');
   const [codeOpened, setCodeOpened] = useState(false);
   const [selected, setSelected] = useState<number>();
-  const [picked, setPicked] = useState<{ ranges: readonly Picked[]; at: DOMRect }>();
+  const [picked, setPicked] = useState<Picking>();
+  const [genre, setGenre] = useState<Genre | undefined>(() => genreInUse(doc));
+  const [onlyOutline, setOnlyOutline] = useState(false);
   const [more, setMore] = useState(false);
   const [welcome, setWelcome] = useState(props.converted !== undefined);
 
@@ -60,6 +76,24 @@ export function Editor(props: Props) {
     setHadErrors(false);
     setMended(true);
   }
+
+  /** 고른 것이 무엇인지에 따라 옆 칸을 맞춘다. 코드 보기는 그대로 둔다. */
+  const select = (key: number | undefined, inside = doc) => {
+    setPicked(undefined);
+    setSelected(key);
+    if (key === undefined) return;
+    const unit = settings.structure && structuralUnit(inside, key) !== undefined;
+    setPanel((p) => (p === 'code' ? p : unit ? 'structure' : 'tags'));
+  };
+  const finish = (next: XmlDocument, key: number) => {
+    window.getSelection()?.removeAllRanges();
+    onEdit(next);
+    select(key, next);
+  };
+  const closeMenu = () => {
+    setPicked(undefined);
+    window.getSelection()?.removeAllRanges();
+  };
 
   const show = (next: Panel) => {
     setPanel(next);
@@ -77,12 +111,12 @@ export function Editor(props: Props) {
     const key = nodeAt(serialized.spans, offset);
     const path = key === undefined ? [] : pathTo(doc.root, key);
     const el = path.findLast((n) => isElement(n));
-    if (el && unitContaining(doc, el.key)) setSelected(el.key);
+    if (el && (unitContaining(doc, el.key) || structuralUnit(doc, el.key))) setSelected(el.key);
   };
   const title = readHeader(doc).title;
 
   return (
-    <div className={`editor panel-${panel}`}>
+    <div className={`editor panel-${panel}${onlyOutline ? ' only-outline' : ''}`}>
       <header className="topbar" data-keep-pick="">
         <button type="button" className="quiet" onClick={props.onHome}>
           처음으로
@@ -137,22 +171,34 @@ export function Editor(props: Props) {
             </button>
           </aside>
         )}
-        <Reader
-          doc={doc}
-          selected={selected}
-          picked={picked?.ranges ?? []}
-          problems={new Set(errorKeys)}
-          labels={settings.tagLabels}
-          onSelect={(key) => {
-            setPicked(undefined);
-            setSelected(key);
-            if (panel === 'header') setPanel('tags');
-          }}
-          onPick={(ranges, at) => {
-            setSelected(undefined);
-            setPicked({ ranges, at });
-          }}
-        />
+        {onlyOutline ? (
+          <section className="outline-page" aria-label="개요만 보기">
+            <header>
+              <h2>개요만 보기</h2>
+              <button type="button" onClick={() => setOnlyOutline(false)}>
+                본문 다시 보기
+              </button>
+            </header>
+            <p className="hint">
+              본문을 가렸습니다. 나무의 모양만으로 어떤 갈래의 글인지 짐작해 보세요.
+            </p>
+            <Outline nodes={outlineOf(doc)} excerpts={false} />
+          </section>
+        ) : (
+          <Reader
+            doc={doc}
+            selected={selected}
+            picked={picked?.ranges ?? []}
+            problems={new Set(errorKeys)}
+            labels={settings.tagLabels}
+            onSelect={select}
+            onPick={(ranges, at) => {
+              setSelected(undefined);
+              const menu = settings.structure && panel === 'structure' ? 'structure' : 'tags';
+              setPicked({ ranges, at, menu });
+            }}
+          />
+        )}
       </main>
 
       <aside className="side" data-keep-pick="">
@@ -160,6 +206,7 @@ export function Editor(props: Props) {
           {(
             [
               ['tags', '태그'],
+              ...(settings.structure ? ([['structure', '구조']] as const) : []),
               ['header', '헤더 보기'],
               ['code', '코드 보기'],
             ] as const
@@ -177,6 +224,20 @@ export function Editor(props: Props) {
         </nav>
         {panel === 'tags' && (
           <TagPanel doc={doc} selected={selected} onSelect={setSelected} onEdit={change} />
+        )}
+        {panel === 'structure' && (
+          <StructurePanel
+            doc={doc}
+            selected={selected}
+            onSelect={setSelected}
+            onEdit={change}
+            onSay={props.onSay}
+            onMenu={(ranges, at) => setPicked({ ranges, at, menu: 'structure' })}
+            onOnlyOutline={() => {
+              setPicked(undefined);
+              setOnlyOutline(true);
+            }}
+          />
         )}
         {panel === 'header' && <HeaderForm doc={doc} onEdit={onEdit} />}
         {codeOpened && (
@@ -215,23 +276,30 @@ export function Editor(props: Props) {
         }}
       />
 
-      {picked && (
+      {picked?.menu === 'tags' && (
         <TagMenu
           doc={doc}
           picked={picked.ranges}
           at={picked.at}
           onPick={(ranges) => setPicked({ ...picked, ranges })}
-          onClose={() => {
-            setPicked(undefined);
-            window.getSelection()?.removeAllRanges();
-          }}
-          onDone={(next, key) => {
-            window.getSelection()?.removeAllRanges();
-            setPicked(undefined);
-            onEdit(next);
-            setSelected(key);
-            setPanel((p) => (p === 'header' ? 'tags' : p));
-          }}
+          onClose={closeMenu}
+          onDone={finish}
+          onStructure={
+            settings.structure ? () => setPicked({ ...picked, menu: 'structure' }) : undefined
+          }
+        />
+      )}
+      {picked?.menu === 'structure' && (
+        <StructureMenu
+          key={picked.ranges.map((r) => `${r.unitKey}/${r.start}/${r.end}`).join()}
+          doc={doc}
+          picked={picked.ranges}
+          at={picked.at}
+          genre={genre}
+          onGenre={setGenre}
+          onClose={closeMenu}
+          onDone={finish}
+          onTags={() => setPicked({ ...picked, menu: 'tags' })}
         />
       )}
 
@@ -264,6 +332,18 @@ export function Editor(props: Props) {
               ))}
             </p>
             <h3>기능 켜고 끄기</h3>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={settings.structure}
+                onChange={(e) => {
+                  props.onSettings({ ...settings, structure: e.target.checked });
+                  setOnlyOutline(false);
+                  setPanel(e.target.checked ? 'structure' : 'tags');
+                }}
+              />
+              구조 메뉴와 개요 보기 (글을 발언, 절, 조목 같은 단위로 묶습니다)
+            </label>
             <label className="check">
               <input
                 type="checkbox"

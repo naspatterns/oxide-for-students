@@ -870,7 +870,8 @@ mark.picked {
 /* 태그 메뉴 */
 .tag-menu {
   position: fixed;
-  z-index: 20;
+  /* 알림보다 위에 놓여 단추가 가리지 않는다. */
+  z-index: 40;
   width: 40rem;
   max-width: calc(100vw - 24px);
   max-height: calc(100vh - 24px);
@@ -918,6 +919,227 @@ mark.picked {
 .used button[aria-pressed='true'] {
   background: var(--mint-soft);
   border-color: var(--mint);
+}
+
+/* 구조: 읽는 화면의 단위 */
+.group {
+  position: relative;
+  margin: 1.7rem 0 1rem;
+  padding: 0.9rem 0 0.1rem 0.7rem;
+  border: 1px solid #c4ddd4;
+  border-left: 3px solid var(--mint);
+  border-radius: 8px;
+}
+.group .group {
+  margin-right: 0.5rem;
+}
+.group.selected {
+  outline: 2px solid var(--mint);
+}
+.group.problem {
+  border-left-color: #e0a43b;
+  background: var(--amber-soft);
+}
+.group-name {
+  position: absolute;
+  top: -0.85rem;
+  left: 0.6rem;
+  padding: 0.05rem 0.6rem;
+  border-color: #a8dccd;
+  border-radius: 99px;
+  background: var(--mint-soft);
+  color: var(--mint-dark);
+  font:
+    0.8rem/1.6 system-ui,
+    sans-serif;
+  user-select: none;
+}
+.unit.speaker {
+  padding-bottom: 0;
+  font-weight: 700;
+  color: var(--mint-dark);
+}
+.unit.footnote {
+  margin-left: 2.6rem;
+  font-size: 0.95rem;
+}
+.memo.footnote-mark {
+  background: #d8e6f5;
+  border-color: #4a7fb5;
+}
+
+/* 구조 메뉴 */
+.menu-buttons {
+  display: flex;
+  flex: none;
+  gap: 0.3rem;
+}
+fieldset {
+  border: 0;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  min-width: 0;
+}
+legend {
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--soft);
+  margin-bottom: 0.2rem;
+}
+.genres label {
+  display: inline-block;
+  margin: 0 0.4rem 0.3rem 0;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid #b9c2bc;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.genres label.on {
+  border-color: var(--mint);
+  background: var(--mint-soft);
+}
+.genres input {
+  margin-right: 0.4rem;
+}
+.genres label:focus-within {
+  outline: 3px solid #55b9a1;
+}
+.line-roles label {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+.field .used {
+  margin: 0.4rem 0 0;
+}
+
+/* 개요 */
+.structure-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.structure-outline {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem 1.1rem;
+}
+.structure-outline h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.structure-outline h3 button {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.outline-summary {
+  font-size: 0.92rem;
+}
+.outline-summary strong {
+  display: block;
+  color: var(--mint-dark);
+}
+.outline ul ul {
+  margin-left: 0.7rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--line);
+}
+.outline-row {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+}
+.outline-row.on {
+  background: var(--mint-soft);
+}
+.outline-toggle {
+  flex: none;
+  width: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.outline-go {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.15rem 0.4rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.outline-label {
+  flex: none;
+  color: var(--soft);
+}
+.outline-unit > .outline-row .outline-label {
+  color: var(--mint-dark);
+  font-weight: 600;
+}
+.outline-rest > .outline-row {
+  color: var(--soft);
+  font-style: italic;
+}
+.outline-words {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--soft);
+  font-family: var(--serif);
+}
+.unit-editor {
+  flex: none;
+  max-height: 60%;
+  overflow: auto;
+  padding: 0.8rem 1.1rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.unit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.editor.only-outline {
+  grid-template-columns: minmax(0, 1fr);
+}
+.only-outline .side {
+  display: none;
+}
+.outline-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+.outline-page header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0;
+}
+.samples span {
+  color: var(--soft);
+}
+.practice ul + h2 {
+  margin-top: 1.4rem;
 }
 
 /* 알림과 창 */
@@ -1030,6 +1252,17 @@ mark.picked {
   color: #fff;
 }
 
+/* 넓은 화면에서는 알림을 본문 쪽에 띄워 옆 패널의 단추를 가리지 않는다. */
+@media (min-width: 60.01rem) {
+  .editor:not(.only-outline) ~ .toast {
+    left: calc((100vw - 25rem) / 2);
+    max-width: min(44rem, calc(100vw - 27rem));
+  }
+  .editor.panel-code:not(.only-outline) ~ .toast {
+    left: 25vw;
+    max-width: calc(50vw - 2rem);
+  }
+}
 @media (max-width: 60rem) {
   .editor,
   .editor.panel-code {

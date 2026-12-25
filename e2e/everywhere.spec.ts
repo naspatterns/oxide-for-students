@@ -73,7 +73,10 @@ test('프로젝트 폴더를 열면 파일을 찾아 주고 03_인코딩에 저�
   await clickTag(page, '적는다는 것은');
   await button(page, '태그 떼기').click();
   await button(page, '저장').click();
-  await expect.poll(async () => changedLines(first, await stored()).added).toBe(1);
+  // 앱이 쓰는 도중에는 읽히지 않으므로 그때는 다시 읽는다
+  await expect
+    .poll(async () => changedLines(first, await stored().catch(() => first)).added)
+    .toBe(1);
   const second = await stored();
   expect(xmllintErrors([first, second])).toEqual([0, 0]);
 
@@ -128,6 +131,8 @@ test('문법이 어긋난 파일도 고쳐서 열 수 있다', async ({ page }) 
   await expect(page.getByRole('article', { name: '고칠 곳' })).toBeVisible({ timeout: 15_000 });
   const code = page.frameLocator('iframe').locator('.cm-content');
   await expect(code).toContainText('<TEI', { timeout: 15_000 });
+  // 글이 먼저 보이고 잠시 뒤에 고칠 수 있게 된다
+  await expect(code).not.toHaveAttribute('aria-readonly', 'true', { timeout: 15_000 });
   const whole = file('연습_오류한건.xml');
   await code.click();
   await page.keyboard.press('ControlOrMeta+a');

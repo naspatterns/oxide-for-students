@@ -1,11 +1,13 @@
 /** [화면 5-4] 구간을 고르면 나타나는 요소 메뉴와 속성·메모 칸. */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { cleanValue, STARTER_ELEMENTS } from '../core/tei/elements.ts';
 import { addTag, removeTag, trimRange, usedTags, type TagSpec } from '../core/tei/tagging.ts';
-import { fullText, plainText } from '../core/tei/units.ts';
+import { fullText, unitText } from '../core/tei/units.ts';
 import { findElement, type XmlDocument, type XmlElement } from '../core/xml/tree.ts';
 import { ElementList, TypeField } from './ElementChooser.tsx';
 import type { Picked } from './Reader.tsx';
+import { MenuFrame } from './MenuFrame.tsx';
+import { short } from './shorten.ts';
 import { TagText } from './TagText.tsx';
 
 interface Props {
@@ -15,12 +17,13 @@ interface Props {
   readonly onPick: (ranges: readonly Picked[]) => void;
   readonly onDone: (doc: XmlDocument, key: number) => void;
   readonly onClose: () => void;
+  /** 구조 기능을 켰을 때만 있다. */
+  readonly onStructure: (() => void) | undefined;
 }
 
 const NAMES = STARTER_ELEMENTS.map((e) => e.name);
-const short = (s: string) => (s.length > 24 ? `${s.slice(0, 24)}…` : s);
 
-export function TagMenu({ doc, picked, at, onPick, onDone, onClose }: Props) {
+export function TagMenu({ doc, picked, at, onPick, onDone, onClose, onStructure }: Props) {
   const [spec, setSpec] = useState<TagSpec>();
   const [memo, setMemo] = useState('');
   const [crossing, setCrossing] = useState<{
@@ -29,31 +32,10 @@ export function TagMenu({ doc, picked, at, onPick, onDone, onClose }: Props) {
     start: number;
     end: number;
   }>();
-  const box = useRef<HTMLDivElement>(null);
-  const [place, setPlace] = useState({ left: 0, top: 0 });
-
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const { width, height } = el.getBoundingClientRect();
-    const left = Math.min(Math.max(12, at.left - 40), window.innerWidth - width - 12);
-    const below = at.bottom + 10;
-    const top =
-      below + height < window.innerHeight - 12
-        ? below
-        : at.top - height - 10 > 12
-          ? at.top - height - 10
-          : Math.max(12, window.innerHeight - height - 12);
-    setPlace({
-      left: Math.max(12, left),
-      top: Math.max(12, Math.min(top, window.innerHeight - height - 12)),
-    });
-  }, [at, spec, crossing, picked.length]);
-
   const words = picked
     .map((p) => {
       const unit = findElement(doc.root, p.unitKey);
-      return unit ? plainText(unit).slice(p.start, p.end).trim() : '';
+      return unit ? unitText(unit).slice(p.start, p.end).trim() : '';
     })
     .join(' / ');
   const used = usedTags(doc, NAMES);
@@ -86,26 +68,13 @@ export function TagMenu({ doc, picked, at, onPick, onDone, onClose }: Props) {
   };
 
   return (
-    <div
-      ref={box}
-      className="tag-menu"
-      role="dialog"
-      aria-label="태그 붙이기"
-      data-keep-pick=""
-      style={place}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') onClose();
-      }}
+    <MenuFrame
+      label="태그 붙이기"
+      at={at}
+      words={words}
+      onClose={onClose}
+      other={onStructure && { label: '구조로 묶기', onClick: onStructure }}
     >
-      <header>
-        <p>
-          고른 구간 <b>“{short(words)}”</b>
-        </p>
-        <button type="button" className="quiet" onClick={onClose}>
-          닫기
-        </button>
-      </header>
-
       {crossing ? (
         <CrossingQuestion
           picked={picked[crossing.index]}
@@ -201,7 +170,7 @@ export function TagMenu({ doc, picked, at, onPick, onDone, onClose }: Props) {
           </div>
         </>
       )}
-    </div>
+    </MenuFrame>
   );
 }
 
@@ -215,7 +184,7 @@ function CrossingQuestion(props: {
 }) {
   const { picked, unit, crossing } = props;
   if (!picked || !unit) return null;
-  const value = plainText(unit);
+  const value = unitText(unit);
   const wide = {
     start: Math.min(picked.start, crossing.start),
     end: Math.max(picked.end, crossing.end),

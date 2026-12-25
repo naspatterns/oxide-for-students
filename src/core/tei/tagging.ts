@@ -18,7 +18,7 @@ import {
   type XmlNode,
 } from '../xml/tree.ts';
 import { cleanValue } from './elements.ts';
-import { plainText } from './units.ts';
+import { plainText, unitsOf, unitText } from './units.ts';
 
 export interface TagSpec {
   readonly element: string;
@@ -117,7 +117,7 @@ function nextId(root: XmlElement, prefix: string): string {
 export function addTag(doc: XmlDocument, request: TagRequest): TagResult {
   const unit = findElement(doc.root, request.unitKey);
   if (!unit) return { ok: false, reason: 'empty' };
-  const range = trimRange(plainText(unit), request);
+  const range = trimRange(unitText(unit), request);
   if (range.start >= range.end) return { ok: false, reason: 'empty' };
   // note를 고르면 구간은 seg로 남기고 나의 말은 바로 뒤의 note에 담는다.
   const name = request.element === 'note' ? 'seg' : request.element;
@@ -144,7 +144,8 @@ export function memoOf(doc: XmlDocument, key: number): XmlElement | undefined {
   return parent.children.find((c): c is XmlElement => memoTargetOf(c) === `#${id}`);
 }
 
-const isReferenced = (root: XmlElement, id: string): boolean =>
+/** 이 번호표를 가리키는 곳이 있는가. */
+export const isReferenced = (root: XmlElement, id: string): boolean =>
   [...descendants(root)].some((el) =>
     el.attrs.some((a) => a.name !== 'xml:id' && a.value.split(/\s+/).includes(`#${id}`)),
   );
@@ -210,8 +211,10 @@ export function usedTags(
   const found = new Map<string, { spec: TagSpec; keys: number[] }>();
   const body = doc.root.children.find((c) => isElement(c, 'text'));
   if (!isElement(body)) return [];
+  // 묶음 바로 아래의 quote(풀이의 대상이 되는 본문)는 구절의 태그가 아니라 구조다.
+  const blocks = new Set(unitsOf(doc).flatMap((u) => (u.el.name === 'quote' ? u.el.key : [])));
   for (const el of descendants(body)) {
-    if (!names.includes(el.name) || el.name === 'note') continue;
+    if (!names.includes(el.name) || el.name === 'note' || blocks.has(el.key)) continue;
     const type = getAttr(el, 'type');
     const id = `${el.name}\u0000${type ?? ''}`;
     const entry = found.get(id) ?? { spec: { element: el.name, type }, keys: [] };

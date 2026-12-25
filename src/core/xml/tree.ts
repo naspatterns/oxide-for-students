@@ -69,8 +69,13 @@ export function element(
   };
 }
 
-export const isElement = (node: XmlNode | undefined, name?: string): node is XmlElement =>
-  node?.kind === 'element' && (name === undefined || node.name === name);
+/** 이름을 확인한 요소. 확인에 실패한 쪽에서도 다른 요소일 수 있음을 타입이 안다. */
+export type Named<N extends string> = XmlElement & { readonly name: N };
+export function isElement(node: XmlNode | undefined): node is XmlElement;
+export function isElement<N extends string>(node: XmlNode | undefined, name: N): node is Named<N>;
+export function isElement(node: XmlNode | undefined, name?: string): boolean {
+  return node?.kind === 'element' && (name === undefined || node.name === name);
+}
 
 export const getAttr = (el: XmlElement, name: string): string | undefined =>
   el.attrs.find((a) => a.name === name)?.value;

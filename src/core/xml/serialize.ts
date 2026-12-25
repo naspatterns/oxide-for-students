@@ -1,5 +1,5 @@
 /** 정해진 한 가지 모양으로 저장한다. 규칙은 docs/형식/TEI_저장모양.md. */
-import { isBlockContainer } from './blocks.ts';
+import { isBlockContainer, isRest } from './blocks.ts';
 import type { Attr, XmlDocument, XmlElement, XmlNode } from './tree.ts';
 
 export interface NodeSpan {
@@ -82,9 +82,11 @@ export function serialize(doc: XmlDocument): Serialized {
     }
     out += '>';
     const openEnd = out.length;
+    // 임시 묶음은 안쪽을 더 들여 쓰지 않는다. 손대지 않은 문단의 줄이 변경 내용에 나타나지 않게 한다.
+    const inner = isRest(el) ? indent : `${indent}  `;
     for (const child of children) {
-      if (block) out += `\n${indent}  `;
-      write(child, `${indent}  `, block);
+      if (block) out += `\n${inner}`;
+      write(child, inner, block);
     }
     if (block) out += `\n${indent}`;
     out += `</${el.name}>`;

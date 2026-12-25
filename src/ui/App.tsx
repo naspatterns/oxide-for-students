@@ -9,7 +9,8 @@ import {
   type Choice,
   type Mapping,
 } from '../core/mapping/mapping.ts';
-import { readHeader } from '../core/tei/header.ts';
+import { EMPTY_HEADER, readHeader } from '../core/tei/header.ts';
+import { createSkeleton } from '../core/tei/skeleton.ts';
 import { parseXml } from '../core/xml/parse.ts';
 import { serialize } from '../core/xml/serialize.ts';
 import type { XmlDocument } from '../core/xml/tree.ts';
@@ -37,7 +38,7 @@ import {
   saveSettings,
   type Settings,
 } from '../platform/storage.ts';
-import { PRACTICE } from '../practice/index.ts';
+import { PRACTICE, type StructureSample } from '../practice/index.ts';
 import { BrokenFile } from './BrokenFile.tsx';
 import { CardDialog } from './Cards.tsx';
 import { CardLink } from './CardLink.tsx';
@@ -123,7 +124,13 @@ export function App() {
   const show = (
     doc: XmlDocument,
     name: string,
-    more: { handle?: FileSystemFileHandle; saved: boolean; converted?: number; id?: string },
+    more: {
+      handle?: FileSystemFileHandle;
+      saved: boolean;
+      converted?: number;
+      id?: string;
+      structure?: boolean;
+    },
   ) => {
     dispatch({
       type: 'open',
@@ -136,6 +143,7 @@ export function App() {
         future: [],
         saved: more.saved ? doc : null,
         converted: more.converted,
+        structure: more.structure ?? false,
       },
     });
     setScreen({ kind: 'editor' });
@@ -183,6 +191,17 @@ export function App() {
       { ...emptyImport(), base: PRACTICE.base, source: PRACTICE.source },
       PRACTICE[kind],
     );
+
+  const practiceStructure = (sample: StructureSample) => {
+    changeSettings({ ...settings, structure: true });
+    const title = `견본 ${sample.name}`;
+    const doc = createSkeleton(parseBaseText(sample.text), {
+      ...EMPTY_HEADER,
+      title,
+      author: '수업 개발진',
+    });
+    show(doc, fileNameFrom(title), { saved: true, structure: true });
+  };
 
   const putFile = (slot: Slot, file: OpenedFile) =>
     setImports((s) =>
@@ -385,6 +404,7 @@ export function App() {
           }}
           onPracticeImport={(kind) => startImport(practice(kind))}
           onPracticeError={() => openText({ ...PRACTICE.broken, encoding: 'utf-8' })}
+          onPracticeStructure={practiceStructure}
           onResume={(draft) => {
             const doc = parseXml(draft.xml);
             if (doc) show(doc, draft.name, { saved: false, id: draft.id });
@@ -512,6 +532,7 @@ export function App() {
           canUndo={open.past.length > 0}
           canRedo={open.future.length > 0}
           converted={open.converted}
+          startWithStructure={open.structure ?? false}
           settings={settings}
           onSettings={changeSettings}
           onEdit={(doc) => dispatch({ type: 'edit', doc })}

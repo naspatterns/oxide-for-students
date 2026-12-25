@@ -83,6 +83,23 @@ export function latestRulebook(names: readonly string[]): string | undefined {
     .sort((a, b) => edition(b) - edition(a) || (a < b ? 1 : -1))[0];
 }
 
+/** 규칙서에서 이 범주를 다룬 대목(제목부터 다음 제목까지). 없으면 빈 글. */
+export function rulesFor(source: string, name: string): string {
+  const lines = source.split('\n');
+  const wanted = name.replace(/\s/g, '');
+  const level = (line: string) => /^(#{1,6})\s/.exec(line)?.[1]?.length ?? 0;
+  const at = lines.findIndex(
+    (l) => wanted !== '' && level(l) > 0 && l.replace(/[\s#]/g, '').includes(wanted),
+  );
+  if (at < 0) return '';
+  const own = level(lines[at] ?? '');
+  const end = lines.findIndex((l, i) => i > at && level(l) > 0 && level(l) <= own);
+  return lines
+    .slice(at, end < 0 ? undefined : end)
+    .join('\n')
+    .trim();
+}
+
 export type RuleBlock =
   | { readonly kind: 'heading'; readonly level: number; readonly text: string }
   | { readonly kind: 'text'; readonly text: string }

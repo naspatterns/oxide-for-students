@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test as base, type Page } from '@playwright/test';
+import { expect, test as base, type Locator, type Page } from '@playwright/test';
 
 /** 어느 화면에서도 스크립트 오류와 바깥으로 나가는 요청이 없어야 한다. */
 export const test = base.extend<{ watch: undefined }>({
@@ -117,3 +117,47 @@ export async function clickTag(page: Page, words: string): Promise<void> {
   });
   await page.mouse.click(at.x, at.y);
 }
+
+/** 단추를 눌러 내려받은 파일. */
+export async function downloaded(
+  page: Page,
+  by: Locator,
+): Promise<{ name: string; bytes: Buffer }> {
+  const [d] = await Promise.all([page.waitForEvent('download'), by.click()]);
+  return { name: d.suggestedFilename(), bytes: readFileSync(await d.path()) };
+}
+export const upload = (f: { name: string; bytes: Buffer }) => ({
+  name: f.name,
+  mimeType: 'application/octet-stream',
+  buffer: f.bytes,
+});
+/** 메뉴에서 범주를 골라 붙인다. */
+export async function mark(page: Page, words: string, category: string, cert?: string) {
+  await drag(page, words);
+  const menu = page.getByRole('dialog', { name: '태그 붙이기' });
+  await menu.getByRole('radio', { name: category, exact: true }).check();
+  if (cert) await menu.getByRole('radio', { name: cert, exact: true }).check();
+  await menu.getByRole('button', { name: /붙이기$/ }).click();
+  await expect(menu).toBeHidden();
+}
+/** 시스템의 클립보드 대신 이 창에 남긴 것을 읽는다. 함께 도는 다른 테스트와 섞이지 않는다. */
+export const watchClipboard = (page: Page) =>
+  page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: (value: string) => {
+          (window as unknown as { copied: string }).copied = value;
+          return Promise.resolve();
+        },
+      },
+    });
+  });
+export const copied = (page: Page) =>
+  page.evaluate(() => (window as unknown as { copied: string }).copied);
+/** 맹자와 순자 견본을 연다. */
+export async function openPractice(page: Page): Promise<void> {
+  await button(page, '맹자와 순자 견본').click();
+  await isValid(page);
+}
+export const tab = (page: Page, name: string | RegExp) =>
+  page.getByRole('tab', { name, exact: typeof name === 'string' });

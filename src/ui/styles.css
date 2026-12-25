@@ -10,6 +10,7 @@
   --amber: #b36b00;
   --amber-ink: #7a4a00;
   --amber-soft: #fff3da;
+  --violet: #6b3fb0;
   --serif: 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', Batang, serif;
   --mono: 'D2Coding', 'SFMono-Regular', Consolas, Menlo, monospace;
   color: var(--ink);
@@ -1498,6 +1499,280 @@ legend {
 .worksheet {
   padding-top: 1.2rem;
   border-top: 1px solid var(--line);
+}
+
+/* 제안: 정하기 전은 보라 점선, 정하면 민트 실선 */
+.overlay {
+  cursor: pointer;
+}
+.overlay.proposal {
+  position: relative;
+  border-bottom: 2px dashed var(--violet);
+  background: #7a4fc012;
+}
+.overlay.proposal.on {
+  background: #7a4fc02e;
+}
+.overlay.proposal[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 0;
+  top: -1.4em;
+  font:
+    600 0.66rem/1.2 system-ui,
+    sans-serif;
+  color: var(--violet);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+/* 있던 표시의 이름표와 겹치지 않게 아래에 적는다 */
+.tag .overlay.proposal::before {
+  top: auto;
+  bottom: -1.3em;
+}
+.no-labels .overlay.proposal::before {
+  content: none;
+}
+.overlay.found {
+  background: #ffe28a80;
+}
+.overlay.found.on {
+  background: #ffd34d;
+  outline: 2px solid var(--amber);
+}
+.side nav {
+  flex-wrap: wrap;
+}
+.side nav button {
+  white-space: nowrap;
+  padding-inline: 0.5rem;
+}
+.proposal-card {
+  margin: 0.6rem 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-left: 3px dashed var(--violet);
+  border-radius: 10px;
+}
+.proposal-card dl {
+  margin: 0 0 0.6rem;
+}
+.proposal-card dl div {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+}
+.proposal-card blockquote {
+  border-left-color: #c9b5ea;
+  font-size: 1.08rem;
+}
+.card-kind {
+  margin: 0;
+  color: var(--violet);
+  font-size: 0.88rem;
+}
+.card-rules {
+  margin-bottom: 0.7rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 0.92rem;
+}
+.card-rules .rulebook h3,
+.card-rules .rulebook h4 {
+  display: none;
+}
+.fixing {
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+.decisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+.decisions button {
+  padding-inline: 0.55rem;
+  font-size: 0.92rem;
+}
+.cards .folded {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.35rem;
+  text-align: left;
+  border-left: 3px dashed var(--violet);
+}
+.left-count b {
+  font-size: 1.2rem;
+}
+.dashed-sample {
+  border-bottom: 2px dashed var(--violet);
+}
+.agreed-box {
+  margin-bottom: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: var(--mint-soft);
+}
+.agreed-box b {
+  font-size: 1.25rem;
+  color: var(--mint-dark);
+}
+.agreed-box p:last-child {
+  margin: 0;
+}
+.aside-group {
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.4rem;
+}
+.aside-group li {
+  padding: 0.25rem 0;
+}
+.round-actions {
+  margin-top: 1rem;
+}
+
+/* 구획, 찾기, 집계 */
+.section-card {
+  margin-bottom: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.section-card header {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+.section-card header input {
+  font-weight: 700;
+}
+.section-card header button {
+  flex: none;
+}
+.section-card p {
+  margin-bottom: 0.3rem;
+}
+.new-section {
+  margin-top: 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.new-section h4 {
+  margin: 0 0 0.5rem;
+}
+.found-count b {
+  font-size: 1.2rem;
+  color: var(--mint-dark);
+}
+.hits {
+  margin: 0.6rem 0;
+}
+.hits li {
+  margin-bottom: 0.35rem;
+}
+.hits li > button:first-child {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-left: 3px solid var(--mint);
+}
+.hits li.unmarked > button:first-child {
+  border-left: 3px dotted var(--amber);
+}
+.hits button[aria-current='true'] {
+  outline: 2px solid var(--mint);
+}
+.hits li > .primary {
+  margin: 0.3rem 0 0.5rem;
+}
+.hits small {
+  display: block;
+  color: var(--soft);
+}
+.hits mark {
+  background: #ffe28a;
+}
+.hits .state {
+  color: var(--amber-ink);
+}
+.hits .state.yes {
+  color: var(--mint-dark);
+}
+.work-page {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+.work-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.work-head h2 {
+  font-size: 1.4rem;
+}
+.big-number {
+  font-size: 2rem;
+  color: var(--mint-dark);
+}
+.wide-table {
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+.wide-table table {
+  background: var(--surface);
+}
+td.zero {
+  color: #a9b3ad;
+}
+
+/* 의견 달기 */
+.agreed-form {
+  max-width: 44rem;
+  margin: 0 auto 1.2rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid #a8dccd;
+  border-radius: 10px;
+  background: var(--mint-soft);
+}
+.agreed-form input {
+  width: 4rem;
+  text-align: center;
+}
+.topbar .nickname {
+  width: 11rem;
+}
+.opinion .side > section {
+  flex: none;
+}
+.opinion .side {
+  overflow: auto;
+}
+.opinion-rules,
+.opinion-form {
+  padding: 1rem 1.1rem;
+}
+.opinion-rules {
+  max-height: 38vh;
+  overflow: auto;
+}
+.opinion-form {
+  border-top: 2px solid var(--line);
+  background: var(--paper);
+}
+.opinions li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.unclear {
+  margin-top: 1rem;
+}
+.review-mode .check {
+  color: inherit;
+  font-size: 1rem;
 }
 
 /* 알림과 창 */

@@ -2,9 +2,11 @@
 import { useState } from 'react';
 
 import { marksOf, unitList } from '../core/schema-table/marks.ts';
+import { sectionsOrWhole, type Section } from '../core/sections/sections.ts';
 import { usableRows, type SchemaTable } from '../core/schema-table/table.ts';
 import { readFile, type OpenedFile } from '../platform/files.ts';
 import { readFolderFile, type FolderFile } from '../platform/folder.ts';
+import { recordsOf } from '../core/records/records.ts';
 import { findElement, type XmlDocument } from '../core/xml/tree.ts';
 import { Dialog } from './Dialog.tsx';
 import { FileButton } from './FileButton.tsx';
@@ -17,6 +19,8 @@ export interface Packed {
   readonly unit: string;
   readonly categories: number;
   readonly rulebook: string | undefined;
+  /** 의견을 받는 꾸러미이면 함께 담은 표시의 수. */
+  readonly marks?: number;
 }
 
 interface Props {
@@ -27,6 +31,11 @@ interface Props {
   readonly onNickname: (name: string) => void;
   /** book은 지금 열어 함께 담을 규칙서. */
   readonly onMake: (unitKey: number, book?: Promise<OpenedFile>) => Promise<Packed | undefined>;
+  /** 구획 하나를 표시까지 담아 의견을 받는다. */
+  readonly onMakeOpen: (
+    section: Section,
+    book?: Promise<OpenedFile>,
+  ) => Promise<Packed | undefined>;
   readonly onFindRulebook: () => Promise<FolderFile | undefined>;
   readonly onOpen: (file: File) => void;
   readonly onRulebook: (file: File) => void;
@@ -37,6 +46,7 @@ export function ReviewDialog(props: Props) {
   const { doc, table, rulebook } = props;
   const units = unitList(doc);
   const marks = marksOf(doc);
+  const records = recordsOf(doc, table);
   const count = (key: number) => {
     const el = findElement(doc.root, key);
     return el ? marksOf(doc, el).length : 0;
@@ -47,9 +57,20 @@ export function ReviewDialog(props: Props) {
   /** 규칙서 없이 만들려 할 때의 물음. found는 프로젝트 폴더에서 찾은 규칙서. */
   const [asking, setAsking] = useState<{ readonly found: FolderFile | undefined }>();
   const [packed, setPacked] = useState<Packed>();
+  const sections = sectionsOrWhole(doc);
+  const [mode, setMode] = useState<'open' | 'blind'>(sections[0]?.key === -1 ? 'blind' : 'open');
+  const [chosen, setChosen] = useState(sections[0]?.name);
+  const section = sections.find((s) => s.name === chosen) ?? sections[0];
+  const inSection = (s: Section) => {
+    const keys = new Set(s.lines.map((u) => u.el.key));
+    return records.filter((r) => keys.has(r.line)).length;
+  };
   const make = async (book?: Promise<OpenedFile>) => {
-    if (key === undefined) return;
-    const made = await props.onMake(key, book);
+    if (mode === 'open' ? !section : key === undefined) return;
+    const made =
+      mode === 'open'
+        ? section && (await props.onMakeOpen(section, book))
+        : key !== undefined && (await props.onMake(key, book));
     if (made) setPacked(made);
   };
   const start = async () => {
@@ -64,7 +85,12 @@ export function ReviewDialog(props: Props) {
           <b>{packed.file}</b>을 내려받았습니다. 이 파일을 짝에게 보내세요.
         </p>
         <ul className="packing" aria-label="꾸러미에 담은 것">
-          <li>✓ {packed.unit} (나의 표시는 뺐습니다)</li>
+          <li>
+            ✓ {packed.unit}{' '}
+            {packed.marks === undefined
+              ? '(나의 표시는 뺐습니다)'
+              : `(나의 표시 ${packed.marks}건과 함께)`}
+          </li>
           <li>✓ 스키마 표 (범주 {packed.categories}개)</li>
           <li>{packed.rulebook ? `✓ 규칙서 (${packed.rulebook})` : '규칙서 없음'}</li>
         </ul>
@@ -75,11 +101,44 @@ export function ReviewDialog(props: Props) {
     <Dialog key="review" title="동료 검토" onClose={props.onClose}>
       <section className="review-start">
         <h3>1. 짝에게 부탁하기</h3>
-        <p className="hint">
-          고른 단위 하나를 나의 표시를 모두 뺀 채로 파일에 담습니다. 앞뒤 몇 단위도 읽을거리로 함께
-          들어갑니다.
-        </p>
-        <div className="field">
+        <fieldset className="review-mode">
+          <legend>어떻게 부탁할까요</legend>
+          <label className="check">
+            <input
+              type="radio"
+              name="review-mode"
+              checked={mode === 'open'}
+              onChange={() => setMode('open')}
+            />
+            의견 받기: 구획 하나를 나의 표시까지 보여 주고 의견을 받습니다
+          </label>
+          <label className="check">
+            <input
+              type="radio"
+              name="review-mode"
+              checked={mode === 'blind'}
+              onChange={() => setMode('blind')}
+            />
+            가리고 견주기: 표시를 뺀 한 단위에 짝이 직접 표시해 봅니다
+          </label>
+        </fieldset>
+        {mode === 'open' && (
+          <div className="field">
+            <label htmlFor="review-section">검토받을 구획</label>
+            <select
+              id="review-section"
+              value={section?.name}
+              onChange={(e) => setChosen(e.target.value)}
+            >
+              {sections.map((s) => (
+                <option key={s.key} value={s.name}>
+                  {`${s.name} (나의 표시 ${inSection(s)}건)`}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+        <div className="field" hidden={mode === 'open'}>
           <label htmlFor="review-unit">검토받을 단위</label>
           <select
             id="review-unit"
@@ -134,7 +193,7 @@ export function ReviewDialog(props: Props) {
         <button
           type="button"
           className="primary"
-          disabled={rows === 0 || key === undefined}
+          disabled={rows === 0 || (mode === 'open' ? !section : key === undefined)}
           onClick={() => void start()}
         >
           검토 꾸러미 만들기
@@ -148,8 +207,10 @@ export function ReviewDialog(props: Props) {
         </FileButton>
       </section>
       <section className="review-start">
-        <h3>3. 두 사람의 표시 견주기</h3>
-        <p className="hint">짝이 돌려준 “검토결과” 파일을 엽니다.</p>
+        <h3>3. 짝의 결과 받기</h3>
+        <p className="hint">
+          짝이 돌려준 “검토결과” 파일을 엽니다. 의견이 담겨 있으면 제안 카드로 나타납니다.
+        </p>
         <FileButton accept=".json" label="검토 결과 가져오기" onFile={props.onOpen}>
           검토 결과 가져오기
         </FileButton>

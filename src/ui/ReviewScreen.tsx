@@ -41,6 +41,7 @@ export function ReviewScreen({ bundle, ...props }: Props) {
       ? {
           id: bundle.id,
           doc,
+          rounds: [],
           name: '',
           handle: undefined,
           past: [],

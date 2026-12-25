@@ -10,6 +10,10 @@ import structureC from '../../samples/구조견본_다.txt?raw';
 import dialogue from '../../samples/연습_대화.xml?raw';
 import schema from '../../samples/스키마표_견본.csv?raw';
 import structureD from '../../samples/구조견본_라.txt?raw';
+import proposalText from '../../samples/연습_맹자순자.xml?raw';
+import proposalTable from '../../samples/스키마표_맹자순자.csv?raw';
+import proposalRules from '../../samples/규칙서_맹자순자.md?raw';
+import proposalAnswer from '../../samples/AI답_맹자순자.txt?raw';
 
 export const PRACTICE = {
   base: { name: '기준텍스트.txt', text: baseText },
@@ -32,4 +36,12 @@ export type StructureSample = (typeof STRUCTURE_SAMPLES)[number];
 export const SCHEMA_PRACTICE = {
   dialogue: { name: '연습_대화.xml', text: dialogue },
   table: { name: '스키마표_견본.csv', text: schema },
+} as const;
+
+/** 10–12주차: 11주차 강의 해설 (7)의 세 문단, 네 범주, 열한 건의 제안. */
+export const PROPOSAL_PRACTICE = {
+  text: { name: '연습_맹자순자.xml', text: proposalText },
+  table: { name: '스키마표_맹자순자.csv', text: proposalTable },
+  rulebook: { name: '규칙서_맹자순자.md', text: proposalRules },
+  answer: { name: 'AI답_맹자순자.txt', text: proposalAnswer },
 } as const;

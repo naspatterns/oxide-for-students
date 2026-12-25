@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
+/** 다른 프로그램이 쓰고 있으면 PW_PORT로 바꾼다. */
+const PORT = Number(process.env.PW_PORT ?? 4173);
 /** 배포될 때처럼 하위 주소에 놓고 검사한다. */
 const BASE = '/oxide-for-students/';
 const channel = process.env.PW_CHANNEL;

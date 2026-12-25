@@ -15,6 +15,7 @@ interface Props {
   readonly onPracticeStructure: (sample: StructureSample) => void;
   readonly onSchema: () => void;
   readonly onPracticeSchema: () => void;
+  readonly onPracticeProposals: () => void;
   /** 하다가 만 동료 검토. */
   readonly reviewing: string | undefined;
   readonly onResumeReview: () => void;
@@ -136,6 +137,15 @@ export function Start(props: Props) {
               오류 한 건 고치기
             </button>
             <span>고칠 곳이 한 군데 있는 파일을 엽니다</span>
+          </li>
+        </ul>
+        <h2>견본 「맹자와 순자」로 제안을 검토하고 데이터 만들기</h2>
+        <ul>
+          <li>
+            <button type="button" onClick={props.onPracticeProposals}>
+              맹자와 순자 견본
+            </button>
+            <span>세 문단과 네 범주, 규칙서, AI의 답 한 벌. 채팅 AI 없이도 해 볼 수 있습니다</span>
           </li>
         </ul>
         <h2>견본 네 편으로 글의 구조 나누기</h2>

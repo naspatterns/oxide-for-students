@@ -6,6 +6,7 @@ export const FOLDERS = {
   annotations: '02_주석',
   encoding: '03_인코딩',
   rules: '04_규칙서',
+  data: '05_데이터',
 } as const;
 
 export interface FolderFile {
@@ -75,6 +76,15 @@ export async function createInFolder(
 ): Promise<FileSystemFileHandle | null> {
   const now = await scanFolder(folder.handle);
   if (now.files.some((f) => f.folder === where && f.name === name)) return null;
+  return writeInside(folder, where, name, content);
+}
+
+async function writeInside(
+  folder: ProjectFolder,
+  where: string,
+  name: string,
+  content: string,
+): Promise<FileSystemFileHandle> {
   let directory: FileSystemDirectoryHandle | undefined;
   for await (const entry of (folder.handle as Entries).values()) {
     if (entry.kind === 'directory' && entry.name.normalize('NFC') === where) {
@@ -85,4 +95,21 @@ export async function createInFolder(
   const handle = await directory.getFileHandle(name, { create: true });
   await writeHandle(handle, content);
   return handle;
+}
+
+/** 05_데이터의 파일은 언제든 다시 꺼내는 것이므로 새로 쓴다. 다른 폴더의 파일은 이 길로 쓰지 않는다. */
+export async function writeData(
+  folder: ProjectFolder,
+  name: string,
+  content: string,
+): Promise<void> {
+  const now = await scanFolder(folder.handle);
+  const known = now.files.find((f) => f.folder === FOLDERS.data && f.name === name);
+  if (known) await writeHandle(known.handle, content);
+  else await writeInside(folder, FOLDERS.data, name, content);
+}
+export async function readData(folder: ProjectFolder, name: string): Promise<string | undefined> {
+  const now = await scanFolder(folder.handle);
+  const known = now.files.find((f) => f.folder === FOLDERS.data && f.name === name);
+  return known && (await readFolderFile(known)).text;
 }

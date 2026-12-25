@@ -9,7 +9,7 @@ const BLOCK_CONTAINERS = new Set(
    sourceDesc respStmt encodingDesc projectDesc editorialDecl samplingDecl classDecl taxonomy
    category profileDesc langUsage textClass revisionDesc listChange text front body back group div
    div1 div2 div3 div4 div5 div6 div7 lg sp list table row listBibl listPerson listPlace listOrg
-   particDesc settingDesc biblStruct monogr analytic imprint bibl standOff`
+   particDesc settingDesc biblStruct monogr analytic imprint bibl standOff spanGrp`
     .split(/\s+/)
     .filter(Boolean),
 );

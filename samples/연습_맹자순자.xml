@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>맹자와 순자</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>출판하지 않은 개인 연구 자료</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>맹자와 순자</title>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div>
+        <p xml:id="p1" n="1">맹자는 사람의 본성이 선하다고 하였다. 우물에 빠지려는 아이를 보면 누구나 깜짝 놀라 달려가는 마음이 그 증거라는 것이다.</p>
+        <p xml:id="p2" n="2">그러나 순자는 이에 동의하지 않았다. 그는 사람이 나면서부터 이익을 좋아하며, 그대로 두면 다툼이 일어난다고 보았다. 『순자』의 「성악」 편에서 그는 "사람의 본성은 악하고, 선한 것은 꾸밈이다"라고 적었다.</p>
+        <p xml:id="p3" n="3">어떤 이는 두 사람의 말이 서로 어긋나지 않는다고 한다. 맹자가 말한 것은 싹이고 순자가 말한 것은 가꾸지 않은 밭이라는 것이다. 나는 이 풀이가 두 선생의 다툼을 너무 쉽게 덮는다고 생각한다.</p>
+      </div>
+    </body>
+  </text>
+</TEI>

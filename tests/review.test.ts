@@ -147,7 +147,7 @@ describe('검토 꾸러미 만들기', () => {
     };
     expect(message(text.slice(0, 400))).toContain('온전하지');
     expect(message('[]')).toContain('아닌 파일');
-    expect(message(text.replace('"version": 1', '"version": 2'))).toContain('새로운 판');
+    expect(message(text.replace('"version": 1', '"version": 3'))).toContain('새로운 판');
     expect(message(text.replace('어제 본', '그제 본'))).toContain('빠져');
     expect(message(JSON.stringify({ ...bundle, units: [] }))).toContain('빠져');
     expect(message(JSON.stringify({ ...bundle, tei: '<TEI' }))).toContain('빠져');

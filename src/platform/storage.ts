@@ -17,6 +17,12 @@ export interface Settings {
   readonly schema: boolean;
   /** 동료 검토. 학생이 켠다. */
   readonly review: boolean;
+  /** 구획과 진척, 찾기, 집계. 학생이 켠다. */
+  readonly work: boolean;
+  /** AI의 제안. 학생이 켠다. */
+  readonly proposals: boolean;
+  /** 전거 표와 데이터 꺼내기. 학생이 켠다. */
+  readonly authority: boolean;
 }
 
 const DRAFTS = 'oxide-for-students:drafts';
@@ -28,6 +34,9 @@ const DEFAULTS: Settings = {
   structure: false,
   schema: false,
   review: false,
+  work: false,
+  proposals: false,
+  authority: false,
 };
 
 function read(key: string): Record<string, unknown> | null {
@@ -82,6 +91,9 @@ export function loadSettings(): Settings {
     structure: flag('structure'),
     schema: flag('schema'),
     review: flag('review'),
+    work: flag('work'),
+    proposals: flag('proposals'),
+    authority: flag('authority'),
   };
 }
 export const saveSettings = (settings: Settings): boolean => write(SETTINGS, settings);
@@ -167,3 +179,46 @@ export function loadAnswers(id: string): Answers {
 }
 export const saveAnswers = (id: string, answers: Answers): boolean =>
   write(ANSWERS, { id, ...answers });
+
+/** 짝의 의견과 AI의 제안, 그리고 내가 정한 것. 문서마다(본문의 지문으로) 모아 둔다. */
+const PROPOSALS = 'oxide-for-students:proposals';
+const KEEP_ROUNDS = 120;
+interface StoredRound {
+  readonly document: string;
+}
+const allRounds = (): StoredRound[] => {
+  const list = read(PROPOSALS)?.list;
+  return Array.isArray(list)
+    ? list.filter(
+        (r: Partial<Record<string, unknown>> | null) =>
+          r && typeof r.document === 'string' && Array.isArray(r.proposals),
+      )
+    : [];
+};
+export const loadRounds = <T extends StoredRound>(document: string): T[] =>
+  allRounds().filter((r) => r.document === document) as T[];
+export const saveRounds = (document: string, rounds: readonly StoredRound[]): boolean =>
+  write(PROPOSALS, {
+    list: [...allRounds().filter((r) => r.document !== document), ...rounds].slice(-KEEP_ROUNDS),
+  });
+
+/** 요청문을 만들고 답을 가져올 때 거듭 적지 않도록 남기는 것. */
+export interface AskMemory {
+  readonly service: string;
+  readonly way: string;
+  readonly section: string;
+  /** 범주의 이름 → 구간의 단위(낱말, 구, 문장). */
+  readonly units: Readonly<Record<string, string>>;
+}
+const ASK = 'oxide-for-students:ask';
+export function loadAsk(): AskMemory {
+  const a = read(ASK);
+  const units = typeof a?.units === 'object' && a.units !== null ? a.units : {};
+  return {
+    service: text(a?.service),
+    way: text(a?.way),
+    section: text(a?.section),
+    units: Object.fromEntries(Object.entries(units).filter(([, v]) => typeof v === 'string')),
+  };
+}
+export const saveAsk = (a: AskMemory): boolean => write(ASK, a);

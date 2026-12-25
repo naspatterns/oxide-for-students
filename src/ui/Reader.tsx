@@ -15,7 +15,7 @@ import { peopleOf, type Person } from '../core/structure/people.ts';
 import { structuralUnit } from '../core/structure/unit.ts';
 import { isBlockContainer } from '../core/xml/blocks.ts';
 import { declaredValues, type AnaValue } from '../core/schema-table/ana.ts';
-import { marksOn, markWords } from '../core/schema-table/marks.ts';
+import { marksOn, markWords, type Mark } from '../core/schema-table/marks.ts';
 import {
   findElement,
   getAttr,
@@ -27,6 +27,15 @@ import { toneKey } from './tones.ts';
 
 export interface Picked extends Range {
   readonly unitKey: number;
+}
+/** 본문 위에 겹쳐 그리는 띠. 문서의 태그가 아니다. */
+export interface Overlay extends Range {
+  readonly unitKey: number;
+  readonly id: string;
+  /** proposal: 정하지 않은 제안(보라 점선) / found: 찾은 말 */
+  readonly look: 'proposal' | 'found';
+  readonly on: boolean;
+  readonly label: string;
 }
 interface Props {
   readonly doc: XmlDocument;
@@ -44,6 +53,10 @@ interface Props {
   readonly only?: number;
   /** 비교 화면의 빛깔. 이름은 toneKey로 짓는다. */
   readonly tones?: ReadonlyMap<string, string>;
+  /** 스키마 표를 쓰면 범주의 이름으로 부른다. type이 없는 태그에만 쓰인다. */
+  readonly nameFor?: (mark: Mark) => string | undefined;
+  readonly overlays?: readonly Overlay[];
+  readonly onOverlay?: (id: string) => void;
 }
 interface Shown extends Props {
   readonly people: readonly Person[];
@@ -118,6 +131,14 @@ export function Reader(props: Props) {
     if (selected === undefined) return;
     ref.current?.querySelector(`[data-key="${selected}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [selected]);
+
+  const lit = props.overlays?.find((o) => o.on)?.id;
+  useEffect(() => {
+    if (lit === undefined) return;
+    ref.current
+      ?.querySelector(`[data-overlay="${CSS.escape(lit)}"]`)
+      ?.scrollIntoView({ block: 'center' });
+  }, [lit]);
 
   const text = textElement(doc);
   const one = text && only !== undefined ? findElement(text, only) : undefined;
@@ -255,7 +276,16 @@ function Inline({ el, base, ...props }: InlineProps) {
   let at = base;
   for (const child of el.children) {
     if (child.kind === 'text') {
-      out.push(...withMark(child.text, at, picked, child.key));
+      out.push(
+        ...withMark(
+          child.text,
+          at,
+          picked,
+          child.key,
+          props.overlays?.filter((o) => o.unitKey === props.unitKey) ?? [],
+          props.onOverlay,
+        ),
+      );
     } else if (child.kind === 'element') {
       const View = child.name === 'note' ? Memo : Tag;
       out.push(<View key={child.key} el={child} base={at} {...props} />);
@@ -265,24 +295,67 @@ function Inline({ el, base, ...props }: InlineProps) {
   return <>{out}</>;
 }
 
-/** 지금 고른 구간을 띠로 보인다(메뉴의 칸을 누르면 브라우저의 선택은 사라지므로). */
-function withMark(value: string, at: number, picked: Picked | undefined, key: number): ReactNode[] {
-  const a = Math.max((picked?.start ?? 0) - at, 0);
-  const b = Math.min((picked?.end ?? 0) - at, value.length);
-  if (!picked || a >= b) return [value];
-  return [
-    value.slice(0, a),
-    <mark key={`m${key}`} className="picked">
-      {value.slice(a, b)}
-    </mark>,
-    value.slice(b),
-  ];
+/** 지금 고른 구간과 겹쳐 그릴 띠를 글자 위에 보인다(메뉴의 칸을 누르면 브라우저의 선택은 사라지므로). */
+function withMark(
+  value: string,
+  at: number,
+  picked: Picked | undefined,
+  key: number,
+  overlays: readonly Overlay[],
+  onOverlay: ((id: string) => void) | undefined,
+): ReactNode[] {
+  const end = at + value.length;
+  const inside = (r: Range) => r.start < end && at < r.end;
+  const layers = overlays.filter(inside);
+  const mine = picked && inside(picked) ? picked : undefined;
+  if (!mine && layers.length === 0) return [value];
+  const cuts = [
+    ...new Set(
+      [at, end, ...[...layers, ...(mine ? [mine] : [])].flatMap((r) => [r.start, r.end])].map((x) =>
+        Math.min(Math.max(x, at), end),
+      ),
+    ),
+  ].sort((a, b) => a - b);
+  return cuts.slice(0, -1).map((from, i) => {
+    const to = cuts[i + 1] ?? end;
+    const covers = (r: Range) => r.start <= from && to <= r.end;
+    const words = value.slice(from - at, to - at);
+    let node: ReactNode =
+      mine && covers(mine) ? (
+        <mark key={`m${key}/${i}`} className="picked">
+          {words}
+        </mark>
+      ) : (
+        words
+      );
+    // 좁은 것이 안쪽에 놓여 먼저 눌린다.
+    for (const o of layers.filter(covers).sort((a, b) => a.end - a.start - (b.end - b.start))) {
+      node = (
+        <span
+          key={`o${key}/${i}/${o.id}`}
+          className={`overlay ${o.look}${o.on ? ' on' : ''}`}
+          data-overlay={o.id}
+          data-label={o.start === from ? o.label : undefined}
+          title={o.label}
+          onClick={(e) => {
+            if (!onOverlay || window.getSelection()?.isCollapsed === false) return;
+            e.stopPropagation();
+            onOverlay(o.id);
+          }}
+        >
+          {node}
+        </span>
+      );
+    }
+    return node;
+  });
 }
 
 function Tag({ el, base, ...props }: InlineProps) {
   const [mark] = marksOn(el, props.declared);
   const unsure = mark?.cert === 'low' ? ' ?' : '';
-  const label = (mark ? markWords(props.doc, mark) : el.name) + unsure;
+  const named = mark && !mark.type && !mark.target ? props.nameFor?.(mark) : undefined;
+  const label = (named ?? (mark ? markWords(props.doc, mark) : el.name)) + unsure;
   const classes = [
     'tag',
     props.selected === el.key ? 'selected' : '',

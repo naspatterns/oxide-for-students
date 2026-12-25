@@ -20,6 +20,11 @@ import {
   writeBundle,
   type Bundle,
 } from '../core/review/bundle.ts';
+import { fingerprint, type Round } from '../core/proposals/proposal.ts';
+import type { Proposer } from '../core/proposals/provenance.ts';
+import { RECORD_NAMES, recordCsv } from '../core/proposals/record.ts';
+import { makeOpenRequest, roundFromResponse } from '../core/review/open.ts';
+import type { Section } from '../core/sections/sections.ts';
 import { latestRulebook, rulebookTemplate } from '../core/rulebook/rulebook.ts';
 import { fromUsedTags, readTable, tableToCsv } from '../core/schema-table/csv.ts';
 import { unitList } from '../core/schema-table/marks.ts';
@@ -43,6 +48,8 @@ import {
 } from '../platform/files.ts';
 import {
   createInFolder,
+  readData,
+  writeData,
   FOLDERS,
   pickFolder,
   readFolderFile,
@@ -52,6 +59,8 @@ import {
 } from '../platform/folder.ts';
 import {
   addSent,
+  loadRounds,
+  saveRounds,
   loadDrafts,
   loadNickname,
   loadReviewing,
@@ -63,7 +72,12 @@ import {
   saveSettings,
   type Settings,
 } from '../platform/storage.ts';
-import { PRACTICE, SCHEMA_PRACTICE, type StructureSample } from '../practice/index.ts';
+import {
+  PRACTICE,
+  PROPOSAL_PRACTICE,
+  SCHEMA_PRACTICE,
+  type StructureSample,
+} from '../practice/index.ts';
 import { BrokenFile } from './BrokenFile.tsx';
 import { CardDialog } from './Cards.tsx';
 import { CardLink } from './CardLink.tsx';
@@ -83,6 +97,7 @@ import { MappingTable } from './MappingTable.tsx';
 import { Questions } from './Questions.tsx';
 import { CompareScreen, type CompareData } from './CompareScreen.tsx';
 import { ReviewDialog, type Packed } from './ReviewDialog.tsx';
+import { OpinionScreen } from './OpinionScreen.tsx';
 import { ReviewScreen } from './ReviewScreen.tsx';
 import { RulebookButtons, type RulebookFile } from './Rulebook.tsx';
 import { SchemaPage } from './SchemaPage.tsx';
@@ -111,13 +126,18 @@ type Screen =
   | { readonly kind: 'broken'; readonly file: OpenedFile }
   | { readonly kind: 'schema' }
   | { readonly kind: 'review'; readonly bundle: Bundle; readonly draft: string | undefined }
+  | { readonly kind: 'opinion'; readonly bundle: Bundle; readonly draft: string | undefined }
   | { readonly kind: 'compare'; readonly data: CompareData }
   | { readonly kind: 'editor' };
 
 const TAG_NAMES = STARTER_ELEMENTS.map((e) => e.name).filter((n) => n !== 'note');
 const reviewName = (request: string): string => {
   const r = readBundle(request);
-  return r.ok ? [r.bundle.from, targetUnit(r.bundle)?.label].filter(Boolean).join(', ') : '';
+  return r.ok
+    ? [r.bundle.from, r.bundle.document.section ?? targetUnit(r.bundle)?.label]
+        .filter(Boolean)
+        .join(', ')
+    : '';
 };
 
 export function App() {
@@ -135,6 +155,7 @@ export function App() {
   const [nickname, setNickname] = useState(loadNickname);
   /** 견줄 문서를 아직 열지 않은 채 받은 짝의 결과. */
   const [pending, setPending] = useState<Bundle>();
+  const [freshRound, setFreshRound] = useState<string>();
   const prepared = useMemo(() => prepare(imports), [imports]);
   const dirty = open !== null && open.doc !== open.saved;
 
@@ -221,6 +242,7 @@ export function App() {
         doc,
         name,
         handle: more.handle,
+        rounds: loadRounds<Round>(fingerprint(doc)),
         past: [],
         future: [],
         saved: more.saved ? doc : null,
@@ -230,6 +252,27 @@ export function App() {
     });
     setScreen({ kind: 'editor' });
   };
+  // 제안과 결정은 문서에 넣지 않고 이 브라우저에 남긴다.
+  const rounds = open?.rounds;
+  const place = open?.doc;
+  const openId = open?.id;
+  const kept = useRef<{ id: string; rounds: readonly Round[] }>(undefined);
+  useEffect(() => {
+    if (!rounds || !place || !openId) return;
+    const before = kept.current;
+    if (before?.id === openId && before.rounds === rounds) return;
+    kept.current = { id: openId, rounds };
+    // 방금 연 문서에 제안이 없으면 적을 것도 없다.
+    if (before?.id !== openId && rounds.length === 0) return;
+    if (saveRounds(fingerprint(place), rounds)) return;
+    window.setTimeout(() => {
+      setSaid({
+        words:
+          '이 브라우저의 보관함이 가득 차 제안의 결정을 남기지 못했습니다. “판정 기록 저장”으로 파일에 남겨 주세요.',
+      });
+    }, 0);
+  }, [rounds, place, openId]);
+
   const changeNickname = (name: string) => {
     setNickname(name);
     saveNickname(name);
@@ -312,6 +355,21 @@ export function App() {
     });
     return true;
   };
+  /** 짝의 의견을 제안 카드로. */
+  const importOpinions = (response: Bundle, to: { doc: XmlDocument; rounds: readonly Round[] }) => {
+    const round = roundFromResponse(response, to.doc, schema.table);
+    if (!round) return false;
+    setPending(undefined);
+    if (!to.rounds.some((r) => r.id === round.id))
+      dispatch({ type: 'edit', doc: to.doc, rounds: [...to.rounds, round] });
+    setFreshRound(round.id);
+    setScreen({ kind: 'editor' });
+    const { review } = round;
+    setSaid({
+      words: `${review ? `규칙서와 일치한 표시가 ${review.total}건 가운데 ${review.agreed}건입니다. ` : ''}의견 ${round.proposals.length}건을 카드로 가져왔습니다.`,
+    });
+    return true;
+  };
   const openBundle = (text: string) => {
     const r = readBundle(text);
     if (!r.ok) {
@@ -323,14 +381,18 @@ export function App() {
     if (r.bundle.kind === 'request') {
       const draft = loadReviewing();
       setScreen({
-        kind: 'review',
+        kind: r.bundle.mode === 'open' ? 'opinion' : 'review',
         bundle: r.bundle,
         draft: draft?.id === r.bundle.id ? draft.xml : undefined,
       });
-    } else if (!compare(r.bundle, open?.doc)) {
+    } else if (
+      r.bundle.mode === 'open'
+        ? !(open && importOpinions(r.bundle, open))
+        : !compare(r.bundle, open?.doc)
+    ) {
       setPending(r.bundle);
       setSaid({
-        words: `짝의 결과를 받았습니다. 검토를 부탁한 문서(${r.bundle.document.title})를 열면 견주기가 시작됩니다.`,
+        words: `짝의 결과를 받았습니다. 검토를 부탁한 문서(${r.bundle.document.title})를 열면 ${r.bundle.mode === 'open' ? '의견이 카드로 나타납니다' : '견주기가 시작됩니다'}.`,
       });
     }
   };
@@ -342,20 +404,52 @@ export function App() {
     const latest = latestRulebook(rules.map((f) => f.name));
     return rules.find((f) => f.name === latest);
   };
-  const makeBundle = async (
-    key: number,
-    chosen?: Promise<OpenedFile>,
-  ): Promise<Packed | undefined> => {
-    if (!open) return undefined;
+  const guideFor = async (chosen?: Promise<OpenedFile>): Promise<RulebookFile | undefined> => {
     const opened = await chosen;
     if (opened) keepRulebook(opened);
     const fresh =
       !opened && schema.rulebook?.handle ? await readRulebook(schema.rulebook.handle) : undefined;
     const book = opened ?? fresh ?? schema.rulebook;
+    return book && { name: book.name, text: book.text };
+  };
+  const makeOpenBundle = async (
+    section: Section,
+    chosen?: Promise<OpenedFile>,
+  ): Promise<Packed | undefined> => {
+    if (!open) return undefined;
+    const made = makeOpenRequest(open.doc, {
+      section,
+      schemaTable: tableToCsv(schema.table),
+      guide: await guideFor(chosen),
+      from: nickname.trim(),
+      id: crypto.randomUUID(),
+      now: new Date().toISOString(),
+    });
+    if (!made) return undefined;
+    const name = ['검토꾸러미', made.document.title, section.name, nickname]
+      .map(nameFrom)
+      .filter(Boolean)
+      .join('_');
+    download(`${name}.json`, writeBundle(made), 'application/json');
+    setSaid(undefined);
+    return {
+      file: `${name}.json`,
+      unit: section.name,
+      categories: usableRows(schema.table).length,
+      rulebook: made.guide?.name,
+      marks: made.annotations?.length ?? 0,
+    };
+  };
+  const makeBundle = async (
+    key: number,
+    chosen?: Promise<OpenedFile>,
+  ): Promise<Packed | undefined> => {
+    if (!open) return undefined;
+    const book = await guideFor(chosen);
     const made = makeRequest(open.doc, {
       key,
       schemaTable: tableToCsv(schema.table),
-      guide: book && { name: book.name, text: book.text },
+      guide: book,
       from: nickname.trim(),
       id: crypto.randomUUID(),
       now: new Date().toISOString(),
@@ -394,7 +488,9 @@ export function App() {
     const doc = parseXml(file.text);
     if (doc) {
       show(doc, file.name, { saved: true, ...(file.handle ? { handle: file.handle } : {}) });
-      if (pending) compare(pending, doc);
+      if (pending?.mode === 'open')
+        importOpinions(pending, { doc, rounds: loadRounds<Round>(fingerprint(doc)) });
+      else if (pending) compare(pending, doc);
       return true;
     }
     setScreen({ kind: 'broken', file });
@@ -570,6 +666,35 @@ export function App() {
       }
     }
     await saveAs(xml);
+  };
+
+  /** 05_데이터에 둘 파일. 폴더를 열었으면 그 자리에, 아니면 내려받는다. */
+  const saveData = async (files: readonly { name: string; text: string; type: string }[]) => {
+    const names = files.map((f) => f.name).join(', ');
+    if (folder) {
+      try {
+        for (const f of files) await writeData(folder, f.name, f.text);
+        setSaid({ words: `${folder.name}/${FOLDERS.data}에 ${names}을(를) 저장했습니다.` });
+        return;
+      } catch {
+        // 엑셀에서 열어 두었거나 쓰기를 허락받지 못했다. 내려받기로 이어 간다.
+      }
+    }
+    for (const [i, f] of files.entries()) {
+      // 한꺼번에 내려받으면 뒤의 것을 막는 브라우저가 있어 사이를 둔다.
+      if (i > 0) await new Promise((r) => setTimeout(r, 250));
+      download(f.name, f.text, f.type);
+    }
+    setSaid({
+      words: `${names}을(를) 내려받았습니다. 다운로드 폴더에서 찾아 프로젝트 폴더의 ${FOLDERS.data} 폴더로 옮겨 두세요.`,
+    });
+  };
+  const saveRecord = async (by: Proposer) => {
+    if (!open) return;
+    const name = RECORD_NAMES[by];
+    const mine = open.rounds.filter((r) => r.by === by);
+    const old = folder && (await readData(folder, name).catch(() => undefined));
+    await saveData([{ name, text: recordCsv(mine, old), type: 'text/csv' }]);
   };
 
   const tableSaved = (name: string, handle: FileSystemFileHandle | undefined, words: string) => {
@@ -764,6 +889,38 @@ export function App() {
     }
     show(doc, SCHEMA_PRACTICE.dialogue.name, { saved: true });
   };
+  /** 10–12주차의 견본: 세 문단, 네 범주, 규칙서, AI의 답. */
+  const practiceProposals = () => {
+    const { text, table, rulebook } = PROPOSAL_PRACTICE;
+    const doc = parseXml(text.text);
+    const read = readTable(table.text);
+    if (!doc || !read.ok) return;
+    changeSettings({
+      ...settings,
+      schema: true,
+      review: true,
+      work: true,
+      proposals: true,
+      authority: true,
+    });
+    if (isUnsaved(schema)) {
+      setSaid({
+        words:
+          '저장하지 않은 스키마 표가 있어 견본 표로 바꾸지 않았습니다. 견본의 범주(인물, 서명, 인용, 주장)로 연습하려면 나의 표를 먼저 저장하고 다시 눌러 주세요.',
+      });
+    } else {
+      setSchema((s) => ({
+        ...s,
+        table: read.table,
+        name: table.name,
+        handle: undefined,
+        saved: true,
+        past: [...s.past, s.table],
+        rulebook: { ...rulebook },
+      }));
+    }
+    show(doc, text.name, { saved: true });
+  };
   const rulebookActions = {
     onOpen: (file: File) => void readFile(file).then(openRulebook, fail),
     onTemplate: () => void makeRulebook(),
@@ -795,6 +952,7 @@ export function App() {
             setScreen({ kind: 'schema' });
           }}
           onPracticeSchema={practiceSchema}
+          onPracticeProposals={practiceProposals}
           reviewing={reviewing ? reviewName(reviewing.request) : undefined}
           onResumeReview={() => {
             if (reviewing) openBundle(reviewing.request);
@@ -934,7 +1092,10 @@ export function App() {
           onSchemaPage={() => setScreen({ kind: 'schema' })}
           onReview={() => setReviewDialog(true)}
           rulebookActions={rulebookActions}
-          onEdit={(doc) => dispatch({ type: 'edit', doc })}
+          onEdit={(doc, rounds) => dispatch({ type: 'edit', doc, rounds })}
+          rounds={open.rounds}
+          freshRound={freshRound}
+          onRecord={(by) => void saveRecord(by).catch(fail)}
           onUndo={() => dispatch({ type: 'undo' })}
           onRedo={() => dispatch({ type: 'redo' })}
           onSave={(xml) => void save(xml)}
@@ -1009,6 +1170,18 @@ export function App() {
           onSay={(words) => setSaid({ words })}
         />
       )}
+      {screen.kind === 'opinion' && (
+        <OpinionScreen
+          key={screen.bundle.id}
+          bundle={screen.bundle}
+          draft={screen.draft}
+          nickname={nickname}
+          onNickname={changeNickname}
+          backLabel={open ? '나의 문서로' : '처음으로'}
+          onBack={back}
+          onSay={(words) => setSaid({ words })}
+        />
+      )}
       {screen.kind === 'compare' && (
         <CompareScreen
           key={screen.data.request.id}
@@ -1027,6 +1200,12 @@ export function App() {
           onNickname={changeNickname}
           onMake={(key, book) =>
             makeBundle(key, book).catch(() => {
+              fail();
+              return undefined;
+            })
+          }
+          onMakeOpen={(section, book) =>
+            makeOpenBundle(section, book).catch(() => {
               fail();
               return undefined;
             })

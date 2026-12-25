@@ -28,7 +28,9 @@ import { idsIn, freeId } from '../structure/ids.ts';
 import { sharedMarks, toAnnotations, type Lines } from './annotations.ts';
 
 export const FORMAT = 'oxide-for-students/review';
-export const VERSION = 1;
+/** 이 앱이 읽을 수 있는 가장 높은 판. 표시를 가린 꾸러미는 1, 의견을 다는 꾸러미는 2로 적는다. */
+export const VERSION = 2;
+const BLIND = 1;
 
 export interface BundleLine {
   readonly id: string;
@@ -47,19 +49,28 @@ export interface Bundle {
   readonly version: number;
   readonly id: string;
   readonly kind: 'request' | 'response';
-  /** blind: 부탁한 이의 표시를 가렸다. (10주차의 열린 검토는 open으로 더한다) */
-  readonly mode: 'blind';
+  /** blind: 부탁한 이의 표시를 가렸다. / open: 표시를 보이고 의견을 받는다. */
+  readonly mode: 'blind' | 'open';
   readonly created: string;
   /** 이름이나 별명. 비워도 된다. */
   readonly from: string;
-  readonly document: { readonly title: string };
+  readonly document: { readonly title: string; readonly section?: string };
   readonly units: readonly BundleUnit[];
   /** 표시를 뺀 대목만 담은 TEI. 부탁할 때만 있다. */
   readonly tei?: string;
   readonly schemaTable?: string;
   readonly guide?: { readonly name: string; readonly text: string };
-  /** W3C 웹 주석. 돌려줄 때만 있다. */
+  /** W3C 웹 주석. 표시(가린 꾸러미의 결과, 열린 꾸러미의 부탁)나 의견(열린 꾸러미의 결과). */
   readonly annotations?: readonly unknown[];
+  /** 의견을 단 짝의 총평. */
+  readonly review?: Assessment;
+}
+export interface Assessment {
+  /** 규칙서와 일치한 표시. */
+  readonly agreed: number;
+  readonly total: number;
+  /** 규칙서만으로 판단할 수 없었던 구절. */
+  readonly unclear: string;
 }
 
 /** 앞의 세 단위와 뒤의 한 단위. 어느 대목을 고르든 같아서 내 표시에 관해 아무것도 알려 주지 않는다. */
@@ -104,7 +115,7 @@ export function strip(el: XmlElement, lines: ReadonlySet<number>): XmlElement {
   };
 }
 
-const linesIn = (doc: XmlDocument, unit: XmlElement): BundleLine[] =>
+export const linesIn = (doc: XmlDocument, unit: XmlElement): BundleLine[] =>
   unitsOf(doc).flatMap((u) =>
     findElement(unit, u.el.key) ? [{ id: getAttr(u.el, 'xml:id') ?? '', text: u.text }] : [],
   );
@@ -160,7 +171,7 @@ export function makeRequest(doc: XmlDocument, options: RequestOptions): MadeRequ
     mine,
     bundle: {
       format: FORMAT,
-      version: VERSION,
+      version: BLIND,
       id: options.id,
       kind: 'request',
       mode: 'blind',
@@ -174,9 +185,9 @@ export function makeRequest(doc: XmlDocument, options: RequestOptions): MadeRequ
     },
   };
 }
-const noType = (el: XmlElement) => el.attrs.filter((a) => a.name !== 'type');
+export const noType = (el: XmlElement) => el.attrs.filter((a) => a.name !== 'type');
 
-function smallDocument(
+export function smallDocument(
   full: XmlDocument,
   title: string,
   parts: readonly XmlElement[],
@@ -274,22 +285,37 @@ export function readBundle(text: string): BundleFile {
   }
   const kind = b.kind === 'response' ? 'response' : b.kind === 'request' ? 'request' : undefined;
   if (!kind || !text_(b.id) || !units.some((u) => u.role === 'target')) return no(broken);
+  const mode = b.mode === 'open' ? 'open' : 'blind';
+  const about = b.document as { title?: unknown; section?: unknown } | undefined;
+  const review = b.review as Partial<Record<keyof Assessment, unknown>> | undefined;
   const guide = b.guide as Partial<NonNullable<Bundle['guide']>> | undefined;
   const bundle: Bundle = {
     format: FORMAT,
     version: b.version,
     id: text_(b.id),
     kind,
-    mode: 'blind',
+    mode,
     created: text_(b.created),
     from: text_(b.from),
-    document: { title: text_((b.document as { title?: unknown } | undefined)?.title) },
+    document: {
+      title: text_(about?.title),
+      ...(text_(about?.section) ? { section: text_(about?.section) } : {}),
+    },
     units,
     ...(kind === 'request' ? { tei: text_(b.tei), schemaTable: text_(b.schemaTable) } : {}),
     ...(guide && text_(guide.text)
       ? { guide: { name: text_(guide.name), text: text_(guide.text) } }
       : {}),
-    ...(kind === 'response'
+    ...(mode === 'open' && review
+      ? {
+          review: {
+            agreed: Number(review.agreed) || 0,
+            total: Number(review.total) || 0,
+            unclear: text_(review.unclear),
+          },
+        }
+      : {}),
+    ...(kind === 'response' || mode === 'open'
       ? { annotations: Array.isArray(b.annotations) ? (b.annotations as unknown[]) : [] }
       : {}),
   };

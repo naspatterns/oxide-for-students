@@ -31,6 +31,18 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// 같은 주소의 다른 앱이나 브라우저가 우리 파일을 지웠으면, 인터넷이 될 때 다시 채운다.
+self.addEventListener('message', (event) => {
+  if (event.data !== 'refill') return;
+  event.waitUntil(
+    caches.open(CACHE).then(async (cache) => {
+      const have = new Set((await cache.keys()).map((r) => r.url));
+      const missing = FILES.filter((f) => !have.has(new URL(f, self.location.href).href));
+      if (missing.length > 0) await cache.addAll(missing).catch(() => undefined);
+    }),
+  );
+});
+
 const cached = async (request) => {
   const cache = await caches.open(CACHE);
   return cache.match(request, { ignoreSearch: true, ignoreVary: true });

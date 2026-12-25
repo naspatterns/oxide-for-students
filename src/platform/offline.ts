@@ -2,8 +2,11 @@
 export function registerOffline(): void {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      // 오프라인 기능이 없어도 앱은 그대로 돌아간다.
-    });
+    navigator.serviceWorker.register('./sw.js').then(
+      (registration) => registration.active?.postMessage('refill'),
+      () => {
+        // 오프라인 기능이 없어도 앱은 그대로 돌아간다.
+      },
+    );
   });
 }

@@ -223,11 +223,8 @@ export function App() {
   };
   const toMapping = () => {
     setImports((s) => ({ ...s, step: 'mapping' }));
-    // 대응표를 처음 채울 때 한 번만 거친다.
-    const first = prepared.anchored.find((a) => a.status !== 'missing');
-    if (!settings.slowViewDone && first) {
-      setScreen({ kind: 'slow', annotationId: first.annotation.id, from: 'gate' });
-    }
+    // 대응표를 처음 채울 때 한 번만 거친다. 어느 주석을 따라가 볼지는 학생이 고른다.
+    if (!settings.slowViewDone) setScreen({ kind: 'slow', annotationId: undefined, from: 'gate' });
   };
   const slowDone = (annotationId: string, choice: Choice) => {
     changeSettings({ ...settings, slowViewDone: true });
@@ -483,12 +480,11 @@ export function App() {
           doneLabel={screen.from === 'start' ? '마치기' : '대응표로 가기'}
           onDone={slowDone}
           onCard={setCard}
-          {...(screen.from === 'gate'
-            ? {}
-            : {
-                onClose: () =>
-                  setScreen(screen.from === 'start' ? { kind: 'start' } : { kind: 'import' }),
-              })}
+          closeLabel={screen.from === 'gate' ? '파일 불러오기로 돌아가기' : '그만 보기'}
+          onClose={() => {
+            if (screen.from === 'gate') setImports((s) => ({ ...s, step: 'files' }));
+            setScreen(screen.from === 'start' ? { kind: 'start' } : { kind: 'import' });
+          }}
         />
       )}
       {screen.kind === 'broken' && (

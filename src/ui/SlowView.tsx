@@ -27,7 +27,8 @@ interface Props {
   readonly choices: Readonly<Record<string, Choice | undefined>>;
   readonly doneLabel: string;
   readonly onDone: (annotationId: string, choice: Choice) => void;
-  readonly onClose?: () => void;
+  readonly closeLabel: string;
+  readonly onClose: () => void;
   readonly onCard: (n: number) => void;
 }
 
@@ -66,13 +67,11 @@ export function SlowView(props: Props) {
             </li>
           ))}
         </ul>
-        {props.onClose && (
-          <footer className="step-actions">
-            <button type="button" className="quiet" onClick={props.onClose}>
-              그만 보기
-            </button>
-          </footer>
-        )}
+        <footer className="step-actions">
+          <button type="button" className="quiet" onClick={props.onClose}>
+            {props.closeLabel}
+          </button>
+        </footer>
       </main>
     );
   }
@@ -132,11 +131,9 @@ export function SlowView(props: Props) {
             {props.doneLabel}
           </button>
         )}
-        {props.onClose && (
-          <button type="button" className="quiet" onClick={props.onClose}>
-            그만 보기
-          </button>
-        )}
+        <button type="button" className="quiet" onClick={props.onClose}>
+          {props.closeLabel}
+        </button>
       </footer>
     </main>
   );

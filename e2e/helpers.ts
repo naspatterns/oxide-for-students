@@ -89,8 +89,9 @@ export async function drag(page: Page, from: string, to = from): Promise<void> {
   await page.mouse.up();
 }
 
-/** 천천히 보기를 끝까지 넘긴다. */
+/** 천천히 보기: 첫 주석을 골라 끝까지 넘긴다. */
 export async function slowView(page: Page, type: string, done: string): Promise<void> {
+  await page.locator('.pick-one button').first().click();
   for (let i = 0; i < 3; i++) await button(page, /^다음/).click();
   await page.getByRole('radio', { name: /seg/ }).check();
   await page.getByLabel(/type의 값/).fill(type);

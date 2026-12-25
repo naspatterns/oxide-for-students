@@ -92,6 +92,17 @@ test('인터넷이 끊겨도 처음부터 저장까지 된다', async ({ page, c
   await withoutPickers(page);
   await page.goto('./');
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  // 같은 주소를 쓰는 다른 앱이 우리 파일을 지워도, 다시 열면 채워진다.
+  await page.evaluate(async () => {
+    for (const key of await caches.keys()) await caches.delete(key);
+  });
+  await page.reload();
+  const count = () =>
+    page.evaluate(async () => {
+      const [key] = await caches.keys();
+      return key ? (await (await caches.open(key)).keys()).length : 0;
+    });
+  await expect.poll(count).toBeGreaterThan(40);
   await context.setOffline(true);
   await page.reload();
   await button(page, '오류 한 건 고치기').click();

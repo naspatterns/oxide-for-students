@@ -34,5 +34,5 @@ export function parseCsv(source: string): string[][] {
 const quote = (cell: string) => (/[",\r\n]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell);
 
 /** 엑셀이 한글을 바로 알아보도록 BOM을 붙이고 CRLF로 줄을 나눈다. */
-export const formatCsv = (rows: readonly (readonly string[])[]): string =>
-  '\uFEFF' + rows.map((r) => r.map(quote).join(',') + '\r\n').join('');
+export const formatCsv = (rows: readonly (readonly string[])[], bom = true): string =>
+  (bom ? '\uFEFF' : '') + rows.map((r) => r.map(quote).join(',') + '\r\n').join('');

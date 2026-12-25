@@ -17,7 +17,7 @@ import {
   type XmlElement,
   type XmlNode,
 } from '../xml/tree.ts';
-import { cleanValue } from './elements.ts';
+import { canLink, cleanValue } from './elements.ts';
 import { plainText, unitsOf, unitText } from './units.ts';
 
 export interface TagSpec {
@@ -203,7 +203,15 @@ export function changeTag(doc: XmlDocument, key: number, spec: TagSpec): XmlDocu
   return withRoot(
     doc,
     updateElement(doc.root, key, (el) =>
-      withAttr({ ...el, name: spec.element }, 'type', cleanValue(spec.type ?? '') || undefined),
+      withAttr(
+        {
+          ...el,
+          name: spec.element,
+          attrs: canLink(spec.element) ? el.attrs : el.attrs.filter((a) => a.name !== 'ref'),
+        },
+        'type',
+        cleanValue(spec.type ?? '') || undefined,
+      ),
     ),
   );
 }

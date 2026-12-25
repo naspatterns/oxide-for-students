@@ -2044,3 +2044,151 @@ td.zero {
     border-top: 1px solid var(--line);
   }
 }
+
+/* 전거 표와 데이터 꺼내기 */
+.names-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.8rem 0;
+}
+.names-page .field select,
+.names-tools select {
+  width: auto;
+  max-width: 100%;
+}
+.names,
+.entries,
+.places {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.names > li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom-width: 0;
+}
+.names > li:last-child {
+  border-bottom-width: 1px;
+}
+.name-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+}
+.name-row label {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+.name-row label input {
+  margin-right: 0.6rem;
+}
+.name-row small,
+.entries small,
+.places small,
+.link-field small {
+  color: var(--soft);
+}
+.places li {
+  padding: 0.5rem 0.7rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.place {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--serif);
+}
+.place mark {
+  background: var(--mint-soft);
+  color: inherit;
+  font-weight: 700;
+}
+.place small {
+  display: block;
+  font-family: system-ui, sans-serif;
+}
+.link-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.4rem 0;
+  font-size: 0.92rem;
+}
+.side > .link-field {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.link-field select {
+  width: auto;
+  max-width: 100%;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.6rem;
+  border-radius: 1rem;
+  background: var(--mint-soft);
+  color: var(--mint-dark);
+}
+.chip button {
+  border: 0;
+  background: none;
+  padding: 0.1rem 0.6rem;
+  color: inherit;
+}
+.entries button {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  text-align: left;
+}
+.entries small {
+  display: block;
+}
+.entries code {
+  margin-left: 0.3rem;
+  color: var(--mint-dark);
+}
+.entry-form small {
+  color: var(--soft);
+}
+.entry-form .primary {
+  margin-bottom: 1.2rem;
+}
+.tour {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.export-files li {
+  margin-bottom: 0.3rem;
+}
+.units {
+  margin: 0.8rem 0;
+}
+.preview {
+  font-family: system-ui, sans-serif;
+  font-size: 0.88rem;
+}
+.preview th,
+.preview td:not(:nth-child(7)) {
+  white-space: nowrap;
+}

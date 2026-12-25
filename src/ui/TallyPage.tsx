@@ -1,4 +1,4 @@
-/** [화면 10-3] 집계: 구획과 범주의 표. 12주차에는 대상별 횟수가 더해진다. */
+/** [화면 10-3] 집계: 구획과 범주의 표. 전거 표를 켰으면 대상별 횟수도. */
 import { useState, type ReactNode } from 'react';
 import { tally, tableLine, type MarkRecord } from '../core/records/records.ts';
 import type { SchemaTable } from '../core/schema-table/table.ts';

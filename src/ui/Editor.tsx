@@ -57,6 +57,12 @@ import { EMPTY_FIND, hitId } from './findState.ts';
 import { ProposalPanel, type Fixing } from './ProposalPanel.tsx';
 import { SectionsPanel } from './SectionsPanel.tsx';
 import { TallyPage } from './TallyPage.tsx';
+import { entriesOf } from '../core/authority/authority.ts';
+import { AuthorityPanel, type Writing } from './AuthorityPanel.tsx';
+import { ExportPage, type DataFile } from './ExportPage.tsx';
+import { LinkField } from './LinkField.tsx';
+import { NamesPage } from './NamesPage.tsx';
+import { TargetCounts } from './TargetCounts.tsx';
 import { useValidation } from './useValidation.ts';
 
 interface Props {
@@ -85,6 +91,8 @@ interface Props {
   readonly onRecord: (by: Proposer) => void;
   /** 판정 기록 파일을 다시 연다. */
   readonly onOpenRecord: (file: File) => void;
+  /** 05_데이터에 둘 표를 저장한다. */
+  readonly onData: (files: readonly DataFile[]) => void;
   readonly onKeepAnswer: (section: string, answer: string) => void;
   readonly onUndo: () => void;
   readonly onRedo: () => void;
@@ -95,9 +103,18 @@ interface Props {
   readonly onCard: (n: number) => void;
   readonly onSay: (words: string) => void;
 }
-type Panel = 'tags' | 'structure' | 'sections' | 'find' | 'proposals' | 'rules' | 'header' | 'code';
+type Panel =
+  | 'tags'
+  | 'structure'
+  | 'sections'
+  | 'find'
+  | 'proposals'
+  | 'authority'
+  | 'rules'
+  | 'header'
+  | 'code';
 /** 본문 자리에 놓이는 화면. */
-type Work = 'text' | 'tally' | 'prompt' | 'face';
+type Work = 'text' | 'tally' | 'prompt' | 'face' | 'names' | 'export';
 type Menu = 'tags' | 'structure';
 
 /** 연습 문서이면 미리 받아 둔 AI의 답. 채팅 AI 없이도 끝까지 해 볼 수 있다. */
@@ -147,6 +164,19 @@ export function Editor(props: Props) {
   const left = rounds.reduce((n, r) => n + openCount(r), 0);
   const fullTable = schema?.table ?? EMPTY_TABLE;
   const records = useMemo(() => recordsOf(doc, fullTable), [doc, fullTable]);
+  const entries = useMemo(() => entriesOf(doc), [doc]);
+  const [writing, setWriting] = useState<Writing>();
+  const [namesCategory, setNamesCategory] = useState<string>();
+  /** 이름 모아 보기에서 고른 자리들을 본문에서 차례로 본다. */
+  const [tour, setTour] = useState<{ readonly keys: readonly number[]; readonly at: number }>();
+  const step = (keys: readonly number[], at: number) => {
+    setTour({ keys, at });
+    setSelected(keys[at]);
+    setPanel('tags');
+    setWork('text');
+  };
+  const chosenRecord =
+    selected === undefined ? undefined : records.find((r) => r.mark.key === selected && r.quote);
   /** 정하지 않은 제안과 찾은 말을 본문 위에 겹쳐 보인다. */
   const overlays = useMemo((): Overlay[] => {
     if (panel === 'find') {
@@ -260,7 +290,8 @@ export function Editor(props: Props) {
   const show = (next: Panel) => {
     setPanel(next);
     setFixing(undefined);
-    if (next !== 'code' && next !== 'header') setWork('text');
+    if (next === 'authority') setWork('names');
+    else if (next !== 'code' && next !== 'header') setWork('text');
     if (next === 'code') setCodeOpened(true);
   };
   const change = (next: XmlDocument, said?: string) => {
@@ -303,9 +334,14 @@ export function Editor(props: Props) {
             스키마 표
           </button>
         )}
-        {settings.work && (
+        {(settings.work || settings.authority) && (
           <button type="button" aria-pressed={work === 'tally'} onClick={() => setWork('tally')}>
             집계
+          </button>
+        )}
+        {settings.authority && (
+          <button type="button" aria-pressed={work === 'export'} onClick={() => setWork('export')}>
+            데이터 꺼내기
           </button>
         )}
         {settings.review && (
@@ -358,7 +394,65 @@ export function Editor(props: Props) {
             sections={sectionsOf(doc)}
             onBack={() => setWork('text')}
             onSay={props.onSay}
+            {...(settings.authority && {
+              targets: (skipLow: boolean) => (
+                <TargetCounts
+                  records={records}
+                  entries={entries}
+                  skipLow={skipLow}
+                  onSay={props.onSay}
+                />
+              ),
+            })}
           />
+        )}
+        {!onlyOutline && work === 'names' && (
+          <NamesPage
+            doc={doc}
+            records={records}
+            entries={entries}
+            category={namesCategory}
+            onCategory={setNamesCategory}
+            onNew={(draft) => {
+              setPanel('authority');
+              setWriting({ draft });
+            }}
+            onTour={step}
+            onEdit={change}
+            onBack={() => setWork('text')}
+            onSay={props.onSay}
+          />
+        )}
+        {!onlyOutline && work === 'export' && (
+          <ExportPage
+            source={{ title, records, entries, sections: sectionsOf(doc) }}
+            onData={props.onData}
+            onBack={() => setWork('text')}
+          />
+        )}
+        {!onlyOutline && work === 'text' && tour && tour.keys[tour.at] === selected && (
+          <nav className="tour" aria-label="자리를 차례로 보기">
+            <b>
+              {tour.keys.length}건 가운데 {tour.at + 1}번째
+            </b>
+            <button
+              type="button"
+              disabled={tour.at === 0}
+              onClick={() => step(tour.keys, tour.at - 1)}
+            >
+              이전 자리
+            </button>
+            <button
+              type="button"
+              disabled={tour.at === tour.keys.length - 1}
+              onClick={() => step(tour.keys, tour.at + 1)}
+            >
+              다음 자리
+            </button>
+            <button type="button" className="quiet" onClick={() => show('authority')}>
+              이름 목록으로
+            </button>
+          </nav>
         )}
         {!onlyOutline && work === 'prompt' && (
           <PromptPage
@@ -454,6 +548,7 @@ export function Editor(props: Props) {
               ...(settings.proposals || rounds.length > 0
                 ? ([['proposals', left > 0 ? `제안 ${left}` : '제안']] as const)
                 : []),
+              ...(settings.authority ? ([['authority', '전거']] as const) : []),
               ...(schema ? ([['rules', '규칙서']] as const) : []),
               ['header', '헤더 보기'],
               ['code', '코드 보기'],
@@ -507,6 +602,19 @@ export function Editor(props: Props) {
             )}
             <TagPanel doc={doc} selected={selected} onSelect={setSelected} onEdit={change} />
           </>
+        )}
+        {panel === 'tags' && settings.authority && chosenRecord && (
+          <LinkField doc={doc} entries={entries} record={chosenRecord} onEdit={change} />
+        )}
+        {panel === 'authority' && (
+          <AuthorityPanel
+            doc={doc}
+            records={records}
+            entries={entries}
+            writing={writing}
+            onWriting={setWriting}
+            onEdit={change}
+          />
         )}
         {panel === 'sections' && (
           <SectionsPanel
@@ -804,6 +912,18 @@ export function Editor(props: Props) {
                 }}
               />
               AI의 제안 (요청문을 만들고, 답을 가져와 하나씩 정합니다)
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={settings.authority}
+                onChange={(e) => {
+                  props.onSettings({ ...settings, authority: e.target.checked });
+                  setPanel(e.target.checked ? 'authority' : 'tags');
+                  setWork(e.target.checked ? 'names' : 'text');
+                }}
+              />
+              전거 표와 데이터 꺼내기 (같은 대상의 여러 이름을 묶고, 표시를 표로 꺼냅니다)
             </label>
             <label className="check">
               <input

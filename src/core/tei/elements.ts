@@ -122,3 +122,7 @@ export const isInlineTag = (name: string): boolean => elementInfo(name) !== unde
  */
 export const cleanValue = (value: string): string =>
   value.normalize('NFC').replace(/[\s\p{C}\p{Z}]+/gu, '');
+
+/** ref로 전거 항목을 가리킬 수 있는 요소. 나머지에는 식별자를 적을 자리가 TEI에 없다. */
+const REFERABLE = new Set(['persName', 'placeName', 'orgName', 'title', 'term', 'rs', 'date']);
+export const canLink = (name: string): boolean => REFERABLE.has(name);

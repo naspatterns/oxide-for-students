@@ -5,7 +5,14 @@ import { divisionKind } from '../structure/kinds.ts';
 import { structuralUnit } from '../structure/unit.ts';
 import { isDivision } from '../structure/blocks.ts';
 import { peopleOf } from '../structure/people.ts';
-import { cleanValue, elementLabel, isInlineTag, isUnitElement, usesAna } from '../tei/elements.ts';
+import {
+  canLink,
+  cleanValue,
+  elementLabel,
+  isInlineTag,
+  isUnitElement,
+  usesAna,
+} from '../tei/elements.ts';
 import { addTag, removeTag, type TagResult } from '../tei/tagging.ts';
 import { isFootnote, plainText, textElement, unitsOf } from '../tei/units.ts';
 import { isRest } from '../xml/blocks.ts';
@@ -231,7 +238,11 @@ export function markSpan(start: XmlDocument, request: SpanRequest): TagResult {
 export function changeSpan(start: XmlDocument, key: number, setting: Setting): XmlDocument {
   const { doc, attrs } = spanAttrs(start, setting);
   const root = updateElement(doc.root, key, (el) =>
-    Object.entries(attrs).reduce((x, [name, value]) => withAttr(x, name, value), {
+    Object.entries({
+      ...attrs,
+      // ref를 쓸 수 없는 요소로 바뀌면 전거와의 연결도 풀린다.
+      ...(canLink(setting.element) ? {} : { ref: undefined }),
+    }).reduce((x, [name, value]) => withAttr(x, name, value), {
       ...el,
       name: setting.element,
     }),

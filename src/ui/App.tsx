@@ -1137,6 +1137,7 @@ export function App() {
           freshRound={freshRound}
           onRecord={(by) => void saveRecord(by).catch(fail)}
           onOpenRecord={(file) => void openRecord(file).catch(fail)}
+          onData={(files) => void saveData(files).catch(fail)}
           onKeepAnswer={(section, answer) => void keepAnswer(section, answer).catch(fail)}
           onUndo={() => dispatch({ type: 'undo' })}
           onRedo={() => dispatch({ type: 'redo' })}

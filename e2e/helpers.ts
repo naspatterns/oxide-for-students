@@ -108,7 +108,7 @@ export async function slowView(page: Page, type: string, done: string): Promise<
 }
 
 /** 태그의 첫 글자를 누른다(여러 줄에 걸친 태그의 한가운데는 태그 밖일 수 있다). */
-export async function clickTag(page: Page, words: string): Promise<void> {
+export async function clickTag(page: Page, words: string | RegExp): Promise<void> {
   const tag = page.locator('.reader .tag', { hasText: words }).first();
   await tag.scrollIntoViewIfNeeded();
   const at = await tag.evaluate((el) => {

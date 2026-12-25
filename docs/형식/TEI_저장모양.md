@@ -197,7 +197,7 @@ TEI에서는 `div` 뒤에 `p`가 홀로 올 수 없습니다. 아직 나누지 �
     <span from="#p1" to="#p8">1구획</span>
   </spanGrp>
   <listPerson type="인물">
-    <person xml:id="맹자"><persName type="대표">맹자</persName><persName type="다른이름">두 선생</persName><idno>자유로운 글</idno><note>설명</note></person>
+    <person xml:id="맹자"><persName type="대표">맹자</persName><persName type="다른이름">맹가</persName><idno>자유로운 글</idno><note>설명</note></person>
   </listPerson>
   <listBibl type="저작">
     <bibl xml:id="순자_책">

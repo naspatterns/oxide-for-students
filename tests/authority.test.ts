@@ -212,7 +212,9 @@ describe('전거 항목', () => {
     // 종류를 바꾸면 자리도 옮긴다
     const moved = must(changeEntry(doc, '논자_미상', { ...entriesOf(doc)[2]!, kind: '집단' }));
     expect(xml(moved)).toContain('<listOrg type="집단">');
-    queue.add('고치고 합친 전거', [renamed, merged, moved].map(xml));
+    const gone = removeEntry(doc, '맹자');
+    for (const next of [renamed, merged, moved, gone]) expect(bodyOf(next)).toEqual(bodyOf(doc));
+    queue.add('고치고 합친 전거', [renamed, merged, moved, gone].map(xml));
   });
   it('항목을 없애면 연결만 풀린다', () => {
     const doc = removeEntry(linked(), '맹자');

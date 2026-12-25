@@ -187,6 +187,69 @@ TEI에서는 `div` 뒤에 `p`가 홀로 올 수 없습니다. 아직 나누지 �
 - 한 단위에 여러 범주를 붙이면 빈칸으로 잇습니다. `cert`는 그 단위에 붙은 범주 모두에 걸립니다.
 - 단위의 종류를 바꾸면(발언 → 조목) 범주도 따라갑니다. 단위를 풀면 그 단위의 범주는 없어지고, 그 단위를 가리키던 곳은 첫 줄을 가리킵니다.
 
-## 7. 뒤의 단계에서 정해 둔 것
+## 7. 구획과 전거 표
 
-- 전거 표의 식별자는 `ref`에 적습니다.
+본문 밖의 기록은 `teiHeader`와 `text` 사이의 `standOff`에 둡니다. 쓰는 것이 없으면 `standOff`도 없습니다.
+
+```xml
+<standOff>
+  <spanGrp type="구획">
+    <span from="#p1" to="#p8">1구획</span>
+  </spanGrp>
+  <listPerson type="인물">
+    <person xml:id="맹자"><persName type="대표">맹자</persName><persName type="다른이름">두 선생</persName><idno>자유로운 글</idno><note>설명</note></person>
+  </listPerson>
+  <listBibl type="저작">
+    <bibl xml:id="순자_책">
+      <title type="대표">순자</title>
+    </bibl>
+  </listBibl>
+</standOff>
+```
+
+### 구획
+
+- `from`과 `to`는 구획의 첫 줄과 끝 줄의 번호표입니다. 줄이 발언이나 조목 안에 있으면 그 단위 전체가 구획에 듭니다.
+- 이름은 겹치지 않고 범위도 겹치지 않습니다. 글에 놓인 차례로 적습니다.
+
+### 전거 항목
+
+| 종류             | 묶음(`type`에 종류) | 항목     | 이름        |
+| ---------------- | ------------------- | -------- | ----------- |
+| 인물             | `listPerson`        | `person` | `persName`  |
+| 저작             | `listBibl`          | `bibl`   | `title`     |
+| 장소             | `listPlace`         | `place`  | `placeName` |
+| 집단             | `listOrg`           | `org`    | `orgName`   |
+| 학생이 지은 이름 | `list`              | `item`   | `name`      |
+
+- 이름 하나는 `type="대표"`, 나머지는 `type="다른이름"`입니다. `idno`는 바깥의 식별자, `note`는 설명입니다. 비운 칸은 요소를 만들지 않습니다.
+- 식별자(`xml:id`)는 글자나 `_`로 시작하고 글자, 숫자, `_`, `-`, `.`만 씁니다. 문서 안의 다른 번호표와 겹치지 않습니다.
+- 화자로 이미 적힌 사람이 전거 항목이 되면 헤더의 `person`이 여기로 옮겨 옵니다. 번호표는 그대로입니다.
+
+### 연결
+
+```xml
+<persName ref="#맹자 #순자">두 선생</persName>
+```
+
+- `ref`에는 식별자를 여럿 적을 수 있습니다. 차례는 전거 표의 차례입니다.
+- `ref`를 쓸 수 있는 요소: `persName`, `placeName`, `orgName`, `title`, `term`, `rs`, `date`
+
+## 8. 제안에서 비롯된 표시
+
+```xml
+<titleStmt>
+  <title>…</title>
+  <respStmt xml:id="AI제안">
+    <resp>표시를 제안함(확정은 저자)</resp>
+    <name>서비스와 모델의 이름</name>
+  </respStmt>
+</titleStmt>
+…
+<persName cert="high" resp="#AI제안">맹자</persName>
+```
+
+- `resp`가 `AI제안`으로 시작하는 번호표를 가리키면 AI의 제안에서 비롯된 표시입니다. 서비스가 여럿이면 `AI제안-2`처럼 늘어납니다.
+- 짝의 의견을 받아들인 표시는 `동료제안`을 가리킵니다. 두 곳에서 비롯되었으면 둘 다 적습니다.
+- 아무 표시도 가리키지 않게 된 `respStmt`는 빠집니다.
+- 받아들이지 않은 제안은 문서에 남지 않습니다. [판정 기록](판정기록.md)에 있습니다.

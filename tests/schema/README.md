@@ -1,18 +1,7 @@
-# Official TEI RELAX NG schemas
+# 공식 TEI RELAX NG 스키마
 
-`tei_all.rng` and `tei_lite.rng` are unmodified copies from
-https://tei-c.org/release/xml/tei/custom/schema/relaxng/ (TEI P5; the edition
-is stated in the comment at the top of each file).
+`tei_all.rng`는 https://tei-c.org/release/xml/tei/custom/schema/relaxng/ 에서 받은 것을 고치지 않고 둔 것입니다. 판은 파일 맨 앞의 주석에 있습니다.
 
-They are used by
+테스트가 xmllint로 문서를 검사할 때 기준으로 씁니다. 앱에는 들어가지 않습니다.
 
-- the app itself — the built-in "TEI All" / "TEI Lite" schemas validate
-  against these grammars (lazy-loaded by `SchemaEngine.loadBuiltin`);
-- `tests/accuracy/` — ground-truth schemas for the accuracy harness;
-- `scripts/generateFromOfficialRng.ts` — source of the built-in schemas'
-  child/attribute tables (`src/schema/teiLiteOfficial.ts`,
-  `src/schema/teiAllOfficial.ts`).
-
-License: © TEI Consortium, dual-licensed CC BY 3.0 / BSD 2-Clause (see the
-header of each file). To refresh, download the new files, run
-`npm run generate-official-rng` and `npm run test:run`.
+© TEI Consortium. CC BY 3.0 또는 BSD 2-Clause(파일 맨 앞을 보세요).

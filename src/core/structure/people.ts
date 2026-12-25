@@ -1,6 +1,7 @@
 /** 화자: 발언의 who가 가리키는 사람을 헤더의 particDesc/listPerson에 적는다. */
 import { isReferenced } from '../tei/tagging.ts';
 import { fullText } from '../tei/units.ts';
+import { insertHeaderPart, pruneHeader } from '../tei/headerParts.ts';
 import {
   childElement,
   descendants,
@@ -9,7 +10,6 @@ import {
   getAttr,
   isElement,
   pathTo,
-  replaceNode,
   updateElement,
   withAttr,
   withChildren,
@@ -61,24 +61,7 @@ export function ensurePerson(doc: XmlDocument, value: string): { doc: XmlDocumen
     };
   }
   const partic = element('particDesc', {}, [element('listPerson', {}, [person])]);
-  const header = childElement(doc.root, 'teiHeader');
-  if (!header) return { doc, id };
-  const profile = childElement(header, 'profileDesc');
-  const next = profile
-    ? updateElement(header, profile.key, (el) => add(el, partic))
-    : withChildren(header, insertBeforeRevision(header, element('profileDesc', {}, [partic])));
-  return {
-    id,
-    doc: withRoot(
-      doc,
-      replaceNode(doc.root, header.key, () => [next]),
-    ),
-  };
-}
-
-function insertBeforeRevision(header: XmlElement, el: XmlElement) {
-  const at = header.children.findIndex((c) => isElement(c, 'revisionDesc'));
-  return header.children.toSpliced(at < 0 ? header.children.length : at, 0, el);
+  return { doc: insertHeaderPart(doc, ['profileDesc'], partic), id };
 }
 
 /** 아무 발언도 가리키지 않게 된 사람을 헤더에서 뺀다. 이름 말고 다른 것이 적혀 있으면 둔다. */
@@ -87,15 +70,7 @@ export function dropUnusedPerson(doc: XmlDocument, who: string | undefined): Xml
   if (!id || isReferenced(doc.root, id)) return doc;
   const person = personElements(doc).find((el) => getAttr(el, 'xml:id') === id);
   if (!person || person.children.length !== 1 || !childElement(person, 'persName')) return doc;
-  const path = pathTo(doc.root, person.key).filter((n) => isElement(n));
-  let root = doc.root;
-  for (const el of path.reverse()) {
-    const now = findElement(root, el.key);
-    const empty = now === undefined || now.children.length === 0;
-    if (el !== person && (el.name === 'teiHeader' || !empty)) break;
-    root = replaceNode(root, el.key, () => []);
-  }
-  return withRoot(doc, root);
+  return pruneHeader(doc, person.key);
 }
 
 /** 발언의 화자를 정하거나 바꾼다. 본문의 글자는 그대로다. 빈 이름이면 지정을 푼다. */

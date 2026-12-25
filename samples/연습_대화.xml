@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>견본 가</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>출판하지 않은 개인 연구 자료</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>견본 가</title>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <listPerson>
+          <person xml:id="스승"><persName>스승</persName></person>
+          <person xml:id="제자"><persName>제자</persName></person>
+        </listPerson>
+      </particDesc>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div>
+        <sp xml:id="sp1" n="1" who="#스승">
+          <speaker>스승: </speaker>
+          <p xml:id="p1" n="1">너는 무엇을 안다고 말할 수 있느냐?</p>
+        </sp>
+        <sp xml:id="sp2" n="2" who="#제자">
+          <speaker>제자: </speaker>
+          <p xml:id="p2" n="2">제가 직접 본 것은 안다고 말할 수 있습니다.</p>
+        </sp>
+        <sp xml:id="sp3" n="3" who="#스승">
+          <speaker>스승: </speaker>
+          <p xml:id="p3" n="3">어제 본 것을 오늘도 알고 있다고 하겠느냐?</p>
+        </sp>
+        <sp xml:id="sp4" n="4" who="#제자">
+          <speaker>제자: </speaker>
+          <p xml:id="p4" n="4">기억하고 있는 한 그렇습니다.</p>
+        </sp>
+        <sp xml:id="sp5" n="5" who="#스승">
+          <speaker>스승: </speaker>
+          <p xml:id="p5" n="5">그렇다면 네가 아는 것은 본 것이냐, 기억한 것이냐?</p>
+        </sp>
+      </div>
+    </body>
+  </text>
+</TEI>

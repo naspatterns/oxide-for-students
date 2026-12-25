@@ -40,13 +40,24 @@ export type SaveResult =
   | { readonly how: 'download'; readonly name: string }
   | { readonly how: 'cancelled' };
 
-export async function saveXml(name: string, content: string): Promise<SaveResult> {
+const KINDS = {
+  xml: { description: 'TEI 파일', type: 'application/xml', extension: '.xml' },
+  csv: { description: 'CSV 파일', type: 'text/csv', extension: '.csv' },
+  md: { description: '마크다운 파일', type: 'text/markdown', extension: '.md' },
+} as const;
+
+export async function saveFile(
+  kind: keyof typeof KINDS,
+  name: string,
+  content: string,
+): Promise<SaveResult> {
+  const { description, type, extension } = KINDS[kind];
   const picker = (window as unknown as SavePickerWindow).showSaveFilePicker;
   if (picker) {
     try {
       const handle = await picker.call(window, {
         suggestedName: name,
-        types: [{ description: 'TEI 파일', accept: { 'application/xml': ['.xml'] } }],
+        types: [{ description, accept: { [type]: [extension] } }],
       });
       await writeHandle(handle, content);
       return { how: 'file', name: handle.name.normalize('NFC'), handle };
@@ -55,7 +66,7 @@ export async function saveXml(name: string, content: string): Promise<SaveResult
       // 저장 창을 쓸 수 없으면 내려받기로 이어 간다.
     }
   }
-  download(name, content, 'application/xml');
+  download(name, content, type);
   return { how: 'download', name };
 }
 
@@ -77,10 +88,9 @@ export async function copyText(value: string): Promise<boolean> {
 }
 
 /** 파일 이름에 쓸 수 없는 글자와 빈칸을 뺀다. */
-export const fileNameFrom = (title: string): string =>
-  `${
-    title
-      .normalize('NFC')
-      .replace(/[\\/:*?"<>|\s\p{C}〈〉《》「」『』]+/gu, '')
-      .slice(0, 40) || '인코딩'
-  }.xml`;
+export const nameFrom = (words: string): string =>
+  words
+    .normalize('NFC')
+    .replace(/[\\/:*?"<>|\s\p{C}〈〉《》「」『』]+/gu, '')
+    .slice(0, 40);
+export const fileNameFrom = (title: string): string => `${nameFrom(title) || '인코딩'}.xml`;

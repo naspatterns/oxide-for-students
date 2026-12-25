@@ -24,11 +24,58 @@ export type CheckingLevel = 'full' | 'limited' | 'basic' | 'none';
  */
 export type DiagnosticSource = 'well-formedness' | 'relaxng' | 'schematron' | 'reference' | 'checker';
 /**
- * Validation results in the shape programs see (v0.9.0 API / JSON report),
- * built from the editor's ValidationError list. Shared by the library API
- * (api.ts) and the embedding protocol (src/embed/, v0.10.0).
+ * The kind of a diagnostic. Stable: a code keeps its meaning; new codes can
+ * be added, so treat an unknown one like a missing one.
  */
-export interface Diagnostic {
+export type DiagnosticCode = 'xml-syntax' | 'malformed-tag' | 'orphan-closing-tag' | 'unclosed-tag' | 'unknown-element' | 'wrong-namespace' | 'element-not-allowed' | 'element-not-allowed-yet' | 'root-not-allowed' | 'incomplete-content' | 'element-conflict' | 'too-few-elements' | 'too-many-elements' | 'text-not-allowed' | 'invalid-text' | 'attribute-not-allowed' | 'invalid-attribute-value' | 'missing-attribute' | 'duplicate-id' | 'dangling-idref' | 'dangling-pointer' | 'malformed-uri-escape' | 'multiple-fragments' | 'schematron-assert' | 'schematron-report' | 'too-many-problems' | 'entities-not-expanded' | 'schematron-skipped' | 'schema-not-loaded' | 'file-unreadable';
+/**
+ * Names are written as in the document: with the prefix in scope at that
+ * place (`p`, `tei:p`, `xml:id`), or `{namespace}name` when the document
+ * declares no prefix for that namespace. `*` is any name, `{namespace}*` any
+ * name of a namespace. Lists are complete, never cut off.
+ */
+export interface DiagnosticData {
+    code?: DiagnosticCode;
+    /**
+     * The element the problem is about: the one that is misplaced, incomplete
+     * or carries the attribute; for a text problem the one holding the text.
+     */
+    element?: string;
+    /** The parent of `element`; absent for the document element. */
+    parent?: string;
+    /** For 'element-conflict': the element that excludes `element`. */
+    otherElement?: string;
+    attribute?: string;
+    /** The offending attribute value, text, ID or reference, not shortened. */
+    value?: string;
+    /**
+     * Elements the schema allows at this place ([]: none). At the basic level
+     * (a schema without a grammar): allowed somewhere in the parent.
+     */
+    expectedElements?: readonly string[];
+    /**
+     * Elements that must still come, as far as that is certain. Each entry is
+     * one requirement: one of its names must come. In a sequence only the next
+     * requirement is listed.
+     */
+    missingElements?: readonly (readonly string[])[];
+    /** Attributes the element may have here besides those it already has. */
+    expectedAttributes?: readonly string[];
+    /** Required attributes that are missing; entries as in `missingElements`. */
+    missingAttributes?: readonly (readonly string[])[];
+    /**
+     * The values the schema lists by name ('' = empty); for a list-valued
+     * attribute, the allowed tokens. Absent when it lists none.
+     */
+    allowedValues?: readonly string[];
+    /** The schema also accepts values that are not listed (by a datatype). */
+    allowedValuesOpen?: boolean;
+}
+/**
+ * One problem or note. The fields of `DiagnosticData` (v0.12.0) say as data
+ * what the English `message` says as text; see docs/diagnostics.md.
+ */
+export interface Diagnostic extends DiagnosticData {
     severity: 'error' | 'warning';
     source: DiagnosticSource;
     message: string;
@@ -68,6 +115,16 @@ export interface DocumentResult {
 }
 /** The built-in schemas: the official TEI All and TEI Lite grammars. */
 export type BuiltinSchemaId = 'tei_all' | 'tei_lite';
+export type DiagnosticLocale = 'en' | 'ko';
+/**
+ * The display text of a diagnostic, as the editor shows it. English is the
+ * message itself. Texts that are not the validator's own come back unchanged
+ * in every language: the browser's XML parser errors (code `xml-syntax`) and
+ * the text of Schematron rules.
+ */
+export declare function diagnosticText(diagnostic: {
+    readonly message: string;
+}, locale: DiagnosticLocale): string;
 export type SchemaFileKind = 'rng' | 'rng-old' | 'schematron' | 'rnc' | 'dtd' | 'xsd' | 'odd' | 'tei-document' | 'other-xml' | 'not-xml';
 export type SchemaLoadErrorCode = SchemaFileKind | 'not-well-formed' | 'no-elements' | 'needs-includes' | 'include-error' | 'ambiguous-set';
 /** A schema load failure whose `message` is ready to show to the user. */

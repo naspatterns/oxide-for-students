@@ -52,6 +52,41 @@ export const STARTER_ELEMENTS: readonly ElementInfo[] = [
   },
 ];
 
+/** 스키마 표에서만 더 고를 수 있는, 구절에 붙이는 요소. */
+export const MORE_ELEMENTS: readonly ElementInfo[] = [
+  {
+    name: 'rs',
+    label: '가리키는 말',
+    description: '이름은 아니지만 사람이나 책을 가리키는 말. 예: 그 노인',
+    typeHint: '비워 두어도 됩니다',
+  },
+  {
+    name: 'orgName',
+    label: '단체의 이름',
+    description: '학파, 기관, 모임의 이름',
+    typeHint: '비워 두어도 됩니다',
+  },
+  {
+    name: 'date',
+    label: '때',
+    description: '날짜, 연도, 시기를 나타내는 말',
+    typeHint: '비워 두어도 됩니다',
+  },
+  {
+    name: 'said',
+    label: '전하는 말',
+    description: '글 속에서 누군가 한 말이나 생각',
+    typeHint: '',
+  },
+];
+
+/** 스키마 표에서 범주를 붙일 수 있는 단위. 6주차에 만든 구조에 붙는다. */
+export const UNIT_ELEMENTS: readonly ElementInfo[] = [
+  { name: 'sp', label: '발언', description: '발언 하나 전체', typeHint: '' },
+  { name: 'div', label: '묶음', description: '절, 조목 같은 묶음 하나 전체', typeHint: '' },
+  { name: 'p', label: '문단', description: '문단 하나 전체', typeHint: '' },
+];
+
 const OTHER_LABELS: Readonly<Record<string, string>> = {
   TEI: '문서 전체',
   teiHeader: '헤더',
@@ -65,10 +100,18 @@ const OTHER_LABELS: Readonly<Record<string, string>> = {
 };
 
 export const elementInfo = (name: string): ElementInfo | undefined =>
-  STARTER_ELEMENTS.find((e) => e.name === name);
+  STARTER_ELEMENTS.find((e) => e.name === name) ?? MORE_ELEMENTS.find((e) => e.name === name);
 
 export const elementLabel = (name: string): string | undefined =>
   elementInfo(name)?.label ?? OTHER_LABELS[name];
+
+export const isUnitElement = (name: string): boolean => UNIT_ELEMENTS.some((e) => e.name === name);
+
+/**
+ * 범주를 type이 아니라 ana에 적는 요소. sp, p, said에는 type을 쓸 수 없고,
+ * div의 type에는 이미 구조의 이름(조목)이 적힌다.
+ */
+export const usesAna = (name: string): boolean => isUnitElement(name) || name === 'said';
 
 /** 문단 안에 놓이는, 이 앱이 붙이는 요소인가. */
 export const isInlineTag = (name: string): boolean => elementInfo(name) !== undefined;

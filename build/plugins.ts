@@ -52,7 +52,7 @@ export function licences(root: string): Plugin {
         fileName: 'THIRD-PARTY-NOTICES.txt',
         source: [
           'oXide for Students에 함께 담긴 프로그램',
-          'oXide TEI Editor 0.11.1 (GPL-3.0) https://github.com/naspatterns/oXide_TEI_Editor\n코드 보기(oxide/)와 검증기에 쓴다. 고치지 않고 그대로 담았다.',
+          'oXide TEI Editor 0.12.0 (GPL-3.0) https://github.com/naspatterns/oXide_TEI_Editor\n코드 보기(oxide/)와 검증기에 쓴다. 고치지 않고 그대로 담았다.',
           ...parts,
           read('vendor/oxide/THIRD-PARTY-NOTICES.txt'),
         ].join(`\n\n${'='.repeat(74)}\n\n`),

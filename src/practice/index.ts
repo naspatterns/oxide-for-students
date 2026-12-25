@@ -7,6 +7,8 @@ import broken from '../../samples/연습_오류한건.xml?raw';
 import structureA from '../../samples/구조견본_가.txt?raw';
 import structureB from '../../samples/구조견본_나.txt?raw';
 import structureC from '../../samples/구조견본_다.txt?raw';
+import dialogue from '../../samples/연습_대화.xml?raw';
+import schema from '../../samples/스키마표_견본.csv?raw';
 import structureD from '../../samples/구조견본_라.txt?raw';
 
 export const PRACTICE = {
@@ -25,3 +27,9 @@ export const STRUCTURE_SAMPLES = [
   { name: '라', text: structureD },
 ] as const;
 export type StructureSample = (typeof STRUCTURE_SAMPLES)[number];
+
+/** 7주차: 다섯 발언으로 묶어 둔 견본 가와, 교안 보충자료의 견본 스키마 표. */
+export const SCHEMA_PRACTICE = {
+  dialogue: { name: '연습_대화.xml', text: dialogue },
+  table: { name: '스키마표_견본.csv', text: schema },
+} as const;

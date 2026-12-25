@@ -9,15 +9,35 @@ import {
   type Choice,
   type Mapping,
 } from '../core/mapping/mapping.ts';
+import { fromAnnotations } from '../core/review/annotations.ts';
+import {
+  linesOf,
+  looksLikeBundle,
+  makeRequest,
+  readBundle,
+  targetUnit,
+  withIds,
+  writeBundle,
+  type Bundle,
+} from '../core/review/bundle.ts';
+import { latestRulebook, rulebookTemplate } from '../core/rulebook/rulebook.ts';
+import { fromUsedTags, readTable, tableToCsv } from '../core/schema-table/csv.ts';
+import { unitList } from '../core/schema-table/marks.ts';
+import { usableRows } from '../core/schema-table/table.ts';
+import { STARTER_ELEMENTS } from '../core/tei/elements.ts';
+import { usedTags } from '../core/tei/tagging.ts';
+import { plainText } from '../core/tei/units.ts';
 import { EMPTY_HEADER, readHeader } from '../core/tei/header.ts';
 import { createSkeleton } from '../core/tei/skeleton.ts';
 import { parseXml } from '../core/xml/parse.ts';
 import { serialize } from '../core/xml/serialize.ts';
-import type { XmlDocument } from '../core/xml/tree.ts';
+import { findElement, type XmlDocument } from '../core/xml/tree.ts';
 import {
+  download,
   fileNameFrom,
+  nameFrom,
   readFile,
-  saveXml,
+  saveFile,
   writeHandle,
   type OpenedFile,
 } from '../platform/files.ts';
@@ -31,14 +51,19 @@ import {
   type ProjectFolder,
 } from '../platform/folder.ts';
 import {
+  addSent,
   loadDrafts,
+  loadNickname,
+  loadReviewing,
+  loadSent,
   loadSettings,
   removeDraft,
   saveDraft,
+  saveNickname,
   saveSettings,
   type Settings,
 } from '../platform/storage.ts';
-import { PRACTICE, type StructureSample } from '../practice/index.ts';
+import { PRACTICE, SCHEMA_PRACTICE, type StructureSample } from '../practice/index.ts';
 import { BrokenFile } from './BrokenFile.tsx';
 import { CardDialog } from './Cards.tsx';
 import { CardLink } from './CardLink.tsx';
@@ -56,6 +81,21 @@ import {
 } from './importState.ts';
 import { MappingTable } from './MappingTable.tsx';
 import { Questions } from './Questions.tsx';
+import { CompareScreen, type CompareData } from './CompareScreen.tsx';
+import { ReviewDialog } from './ReviewDialog.tsx';
+import { ReviewScreen } from './ReviewScreen.tsx';
+import { RulebookButtons, type RulebookFile } from './Rulebook.tsx';
+import { SchemaPage } from './SchemaPage.tsx';
+import {
+  changeTable,
+  isUnsaved,
+  loadSchemaState,
+  storeSchemaState,
+  TABLE_NAME,
+  undoTable,
+  type SchemaState,
+} from './schemaState.ts';
+import { StrayList } from './StrayList.tsx';
 import { SlowView } from './SlowView.tsx';
 import { Start } from './Start.tsx';
 
@@ -69,7 +109,16 @@ type Screen =
       readonly from: 'start' | 'gate' | 'mapping';
     }
   | { readonly kind: 'broken'; readonly file: OpenedFile }
+  | { readonly kind: 'schema' }
+  | { readonly kind: 'review'; readonly bundle: Bundle; readonly draft: string | undefined }
+  | { readonly kind: 'compare'; readonly data: CompareData }
   | { readonly kind: 'editor' };
+
+const TAG_NAMES = STARTER_ELEMENTS.map((e) => e.name).filter((n) => n !== 'note');
+const reviewName = (request: string): string => {
+  const r = readBundle(request);
+  return r.ok ? [r.bundle.from, targetUnit(r.bundle)?.label].filter(Boolean).join(', ') : '';
+};
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ kind: 'start' });
@@ -81,6 +130,11 @@ export function App() {
   const [card, setCard] = useState<number>();
   const [said, setSaid] = useState<{ words: string; card?: number }>();
   const [leaving, setLeaving] = useState<() => void>();
+  const [schema, setSchema] = useState<SchemaState>(loadSchemaState);
+  const [reviewDialog, setReviewDialog] = useState(false);
+  const [nickname, setNickname] = useState(loadNickname);
+  /** 견줄 문서를 아직 열지 않은 채 받은 짝의 결과. */
+  const [pending, setPending] = useState<Bundle>();
   const prepared = useMemo(() => prepare(imports), [imports]);
   const dirty = open !== null && open.doc !== open.saved;
 
@@ -89,6 +143,34 @@ export function App() {
     saveSettings(next);
   };
 
+  useEffect(() => {
+    storeSchemaState(schema);
+  }, [schema]);
+  const readRulebook = useCallback(
+    async (handle: FileSystemFileHandle): Promise<RulebookFile | undefined> => {
+      try {
+        const { name, text } = await readFile(await handle.getFile());
+        setSchema((s) =>
+          s.rulebook?.text === text && s.rulebook.name === name
+            ? s
+            : { ...s, rulebook: { name, text, handle } },
+        );
+        return { name, text };
+      } catch {
+        // 파일이 옮겨졌다. 마지막으로 읽은 글을 그대로 쓴다.
+        return undefined;
+      }
+    },
+    [],
+  );
+  // 규칙서는 다른 편집기로 고치므로, 이 창으로 돌아올 때마다 다시 읽는다.
+  const bookHandle = schema.rulebook?.handle;
+  useEffect(() => {
+    if (!bookHandle) return;
+    const refresh = () => void readRulebook(bookHandle);
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
+  }, [bookHandle, readRulebook]);
   // 화면이 바뀌면 맨 위부터 읽는다.
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -148,10 +230,151 @@ export function App() {
     });
     setScreen({ kind: 'editor' });
   };
+  const changeNickname = (name: string) => {
+    setNickname(name);
+    saveNickname(name);
+  };
+  const turnSchemaOn = () => {
+    if (!settings.schema) changeSettings({ ...settings, schema: true });
+  };
+  const openTable = (file: OpenedFile) => {
+    const r = readTable(file.text);
+    if (!r.ok) {
+      setSaid({ words: r.message });
+      return;
+    }
+    turnSchemaOn();
+    setSchema((s) => ({
+      ...changeTable(s, r.table),
+      ...(r.from === 'schema'
+        ? { name: file.name, handle: file.handle, saved: true }
+        : { name: TABLE_NAME, handle: undefined }),
+    }));
+    setScreen({ kind: 'schema' });
+    setSaid({
+      words:
+        r.from === 'schema'
+          ? `${file.name}에서 범주 ${r.table.rows.length}개를 읽었습니다.`
+          : `대응표에서 범주 ${r.table.rows.length}개를 옮겨 왔습니다. 나의 물음에 필요하지 않은 것은 빼세요.`,
+    });
+  };
+  const openRulebook = (file: OpenedFile) => {
+    turnSchemaOn();
+    setSchema((s) => ({
+      ...s,
+      rulebook: { name: file.name, text: file.text, handle: file.handle },
+    }));
+    setSaid({ words: `${file.name}을(를) 열어 두었습니다.` });
+  };
+
+  const compare = (response: Bundle, doc: XmlDocument | undefined): boolean => {
+    const target = targetUnit(response);
+    if (!target) return false;
+    const sent = loadSent().find((s) => s.id === response.id);
+    const original = sent ? readBundle(sent.request) : undefined;
+    // 지금 열린 문서에 같은 대목이 있으면 지금의 표시로, 아니면 보낼 때의 표시로 견준다.
+    const full = doc && withIds(doc);
+    const same = full && unitList(full).find((u) => u.id === target.id);
+    const remade =
+      same &&
+      makeRequest(full, {
+        key: same.key,
+        schemaTable: tableToCsv(schema.table),
+        guide: undefined,
+        from: '',
+        id: response.id,
+        now: response.created,
+      });
+    const lines = (b: Bundle) => JSON.stringify(targetUnit(b)?.lines);
+    const now = remade && lines(remade.bundle) === lines(response) ? remade : undefined;
+    const request = now?.bundle ?? (original?.ok ? original.bundle : undefined);
+    if (!request) return false;
+    const read = (list: readonly unknown[]) => fromAnnotations(list, linesOf(request.units));
+    const theirs = read(response.annotations ?? []);
+    const asked = readTable(request.schemaTable ?? '');
+    const sentTable = original?.ok ? readTable(original.bundle.schemaTable ?? '') : undefined;
+    setPending(undefined);
+    setSaid(undefined);
+    setReviewDialog(false);
+    setScreen({
+      kind: 'compare',
+      data: {
+        request,
+        mine: read(now?.mine ?? sent?.mine ?? []).marks,
+        theirs: theirs.marks,
+        skipped: theirs.skipped,
+        partner: response.from,
+        table: sentTable?.ok ? sentTable.table : asked.ok ? asked.table : schema.table,
+      },
+    });
+    return true;
+  };
+  const openBundle = (text: string) => {
+    const r = readBundle(text);
+    if (!r.ok) {
+      setSaid({ words: r.message });
+      return;
+    }
+    if (!settings.review) changeSettings({ ...settings, review: true });
+    setReviewDialog(false);
+    if (r.bundle.kind === 'request') {
+      const draft = loadReviewing();
+      setScreen({
+        kind: 'review',
+        bundle: r.bundle,
+        draft: draft?.id === r.bundle.id ? draft.xml : undefined,
+      });
+    } else if (!compare(r.bundle, open?.doc)) {
+      setPending(r.bundle);
+      setSaid({
+        words: `짝의 결과를 받았습니다. 검토를 부탁한 문서(${r.bundle.document.title})를 열면 견주기가 시작됩니다.`,
+      });
+    }
+  };
+  const makeBundle = async (key: number) => {
+    if (!open) return;
+    const fresh = schema.rulebook?.handle ? await readRulebook(schema.rulebook.handle) : undefined;
+    const book = fresh ?? schema.rulebook;
+    const made = makeRequest(open.doc, {
+      key,
+      schemaTable: tableToCsv(schema.table),
+      guide: book && { name: book.name, text: book.text },
+      from: nickname.trim(),
+      id: crypto.randomUUID(),
+      now: new Date().toISOString(),
+    });
+    if (!made) return;
+    const text = writeBundle(made.bundle);
+    addSent({ id: made.bundle.id, request: text, mine: made.mine });
+    const name = [
+      '검토꾸러미',
+      made.bundle.document.title,
+      targetUnit(made.bundle)?.label ?? '',
+      nickname,
+    ]
+      .map(nameFrom)
+      .filter(Boolean)
+      .join('_');
+    download(`${name}.json`, text, 'application/json');
+    setReviewDialog(false);
+    setSaid({
+      words: `${name}.json을 내려받았습니다. 나의 표시는 들어 있지 않습니다. 이 파일을 짝에게 보내세요.`,
+    });
+  };
+
   const openText = (file: OpenedFile): boolean => {
+    if (looksLikeBundle(file.text)) {
+      openBundle(file.text);
+      return true;
+    }
+    if (/\.csv$/i.test(file.name)) {
+      openTable(file);
+      return true;
+    }
     const doc = parseXml(file.text);
     if (doc) {
       show(doc, file.name, { saved: true, ...(file.handle ? { handle: file.handle } : {}) });
+      if (pending) compare(pending, doc);
       return true;
     }
     setScreen({ kind: 'broken', file });
@@ -160,19 +383,33 @@ export function App() {
   const fail = () =>
     setSaid({ words: '파일을 읽지 못했습니다. 파일이 옮겨졌거나 열려 있는지 확인해 주세요.' });
   const openFile = (file: File) => void readFile(file).then(openText, fail);
-  const opener = useRef(openFile);
+  /** 끌어다 놓은 파일. 처음 화면이 아니면 짝이 보낸 파일, 스키마 표, 규칙서만 받는다. */
+  const dropped = (file: File) => {
+    if (screen.kind === 'start') openFile(file);
+    else {
+      void readFile(file).then((f) => {
+        if (looksLikeBundle(f.text)) openBundle(f.text);
+        else if (screen.kind === 'schema' && /\.csv$/i.test(f.name)) openTable(f);
+        else if (
+          (screen.kind === 'schema' || (screen.kind === 'editor' && settings.schema)) &&
+          /\.(md|txt)$/i.test(f.name)
+        )
+          openRulebook(f);
+      }, fail);
+    }
+  };
+  const opener = useRef(dropped);
   useEffect(() => {
-    opener.current = openFile;
+    opener.current = dropped;
   });
 
   // 파일을 아무 데나 떨어뜨려도 브라우저가 이 페이지를 떠나지 않게 한다.
-  const atStart = screen.kind === 'start';
   useEffect(() => {
     const over = (e: DragEvent) => e.preventDefault();
     const drop = (e: DragEvent) => {
       e.preventDefault();
       const file = e.dataTransfer?.files[0];
-      if (atStart && file) opener.current(file);
+      if (file) opener.current(file);
     };
     window.addEventListener('dragover', over);
     window.addEventListener('drop', drop);
@@ -180,7 +417,7 @@ export function App() {
       window.removeEventListener('dragover', over);
       window.removeEventListener('drop', drop);
     };
-  }, [atStart]);
+  }, []);
 
   const startImport = (next: ImportState) => {
     setImports(next);
@@ -281,14 +518,14 @@ export function App() {
     if (!open) return;
     const { doc, name } = open;
     if (folder) {
-      const handle = await createInFolder(folder, name, xml).catch(() => null);
+      const handle = await createInFolder(folder, FOLDERS.encoding, name, xml).catch(() => null);
       if (handle) {
         setFolder(await scanFolder(folder.handle));
         saved(doc, name, handle, `${folder.name}/${FOLDERS.encoding}/${name}에 저장했습니다.`);
         return;
       }
     }
-    const result = await saveXml(name, xml);
+    const result = await saveFile('xml', name, xml);
     if (result.how === 'cancelled') return;
     if (result.how === 'file')
       saved(doc, result.name, result.handle, `${result.name}에 저장했습니다.`);
@@ -315,15 +552,88 @@ export function App() {
     await saveAs(xml);
   };
 
-  const latest = useRef({ save, open });
+  const tableSaved = (name: string, handle: FileSystemFileHandle | undefined, words: string) => {
+    setSchema((s) => ({ ...s, name, handle, saved: true }));
+    setSaid({ words });
+  };
+  const saveTable = async () => {
+    const csv = tableToCsv(schema.table);
+    const { name, handle } = schema;
+    if (handle) {
+      try {
+        await writeHandle(handle, csv);
+        tableSaved(name, handle, `${name}에 저장했습니다.`);
+        return;
+      } catch {
+        // 엑셀에서 열어 두었거나 파일이 옮겨졌다. 저장할 곳을 다시 고른다.
+      }
+    }
+    if (folder) {
+      const made = await createInFolder(folder, FOLDERS.rules, TABLE_NAME, csv).catch(() => null);
+      if (made) {
+        setFolder(await scanFolder(folder.handle));
+        tableSaved(
+          TABLE_NAME,
+          made,
+          `${folder.name}/${FOLDERS.rules}/${TABLE_NAME}에 저장했습니다.`,
+        );
+        return;
+      }
+    }
+    const result = await saveFile('csv', TABLE_NAME, csv);
+    if (result.how === 'file')
+      tableSaved(result.name, result.handle, `${result.name}에 저장했습니다.`);
+    else if (result.how === 'download') {
+      tableSaved(
+        TABLE_NAME,
+        undefined,
+        `${TABLE_NAME}을(를) 내려받았습니다. 다운로드 폴더에서 찾아 프로젝트 폴더의 ${FOLDERS.rules} 폴더로 옮겨 두세요.`,
+      );
+    }
+  };
+  const makeRulebook = async () => {
+    const name = '규칙서_1판.md';
+    const text = rulebookTemplate(schema.table);
+    const keep = (handle: FileSystemFileHandle | undefined, words: string) => {
+      setSchema((s) => ({ ...s, rulebook: { name, text, handle } }));
+      setSaid({ words });
+    };
+    if (folder) {
+      const made = await createInFolder(folder, FOLDERS.rules, name, text).catch(() => null);
+      if (made) {
+        setFolder(await scanFolder(folder.handle));
+        keep(
+          made,
+          `${folder.name}/${FOLDERS.rules}/${name}을(를) 만들었습니다. 메모장 같은 편집기로 열어 적으세요.`,
+        );
+        return;
+      }
+    }
+    const result = await saveFile('md', name, text);
+    if (result.how === 'file')
+      keep(result.handle, `${result.name}을(를) 만들었습니다. 메모장 같은 편집기로 열어 적으세요.`);
+    else if (result.how === 'download') {
+      setSaid({
+        words: `${name}을(를) 내려받았습니다. ${FOLDERS.rules} 폴더로 옮겨 적은 다음 “규칙서 열기”로 열어 두세요.`,
+      });
+    }
+  };
+
+  const latest = useRef({ save, open, saveTable, screen: screen.kind });
   useEffect(() => {
-    latest.current = { save, open };
+    latest.current = { save, open, saveTable, screen: screen.kind };
   });
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
-      const { open: now, save: saveNow } = latest.current;
-      if (!now) return;
+      const { open: now, save: saveNow, screen: where } = latest.current;
+      if (where === 'schema' && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        if (e.target instanceof HTMLElement) e.target.blur();
+        window.setTimeout(() => void latest.current.saveTable(), 0);
+        return;
+      }
+      if (!now || where !== 'editor') return;
       const typing =
         e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
       const key = e.key.toLowerCase();
@@ -357,9 +667,34 @@ export function App() {
       if (!picked) return;
       setFolder(picked);
       setScreen({ kind: 'folder' });
+      await openRules(picked);
     } catch {
       setSaid({ words: '폴더를 열지 못했습니다. 파일을 하나씩 열어도 똑같이 할 수 있습니다.' });
     }
+  };
+  /** 폴더에 스키마 표와 규칙서가 있으면 함께 열어 둔다. */
+  const openRules = async (from: ProjectFolder) => {
+    const rules = from.files.filter((f) => f.folder === FOLDERS.rules);
+    const tableFile = rules.find((f) => f.name === TABLE_NAME);
+    const latestBook = latestRulebook(rules.map((f) => f.name));
+    const bookFile = rules.find((f) => f.name === latestBook);
+    if (!tableFile && !bookFile) return;
+    const read = tableFile && readTable((await readFolderFile(tableFile)).text);
+    const book = bookFile && (await readFolderFile(bookFile));
+    turnSchemaOn();
+    if (read && !read.ok) setSaid({ words: `${TABLE_NAME}: ${read.message}` });
+    else if (read && isUnsaved(schema)) {
+      setSaid({
+        words: `저장하지 않은 스키마 표가 남아 있어 폴더의 ${TABLE_NAME}은 열지 않았습니다. 스키마 표 화면의 “CSV 열기”로 열 수 있습니다.`,
+      });
+    }
+    setSchema((s) => ({
+      ...s,
+      ...(read?.ok && !isUnsaved(s)
+        ? { table: read.table, name: TABLE_NAME, handle: tableFile?.handle, saved: true, past: [] }
+        : {}),
+      ...(book ? { rulebook: { name: book.name, text: book.text, handle: book.handle } } : {}),
+    }));
   };
   const importFromFolder = async (from: ProjectFolder) => {
     const find = (where: string, test: (n: string) => boolean) =>
@@ -387,6 +722,36 @@ export function App() {
     if (file) void readFolderFile(file).then((f) => putFile(slot, f), fail);
   };
 
+  const practiceSchema = () => {
+    const doc = parseXml(SCHEMA_PRACTICE.dialogue.text);
+    const read = readTable(SCHEMA_PRACTICE.table.text);
+    if (!doc || !read.ok) return;
+    changeSettings({ ...settings, schema: true, review: true });
+    if (isUnsaved(schema)) {
+      setSaid({
+        words:
+          '저장하지 않은 스키마 표가 있어 견본 표로 바꾸지 않았습니다. 나의 표가 메뉴로 나옵니다.',
+      });
+    } else {
+      setSchema((s) => ({
+        ...s,
+        table: read.table,
+        name: SCHEMA_PRACTICE.table.name,
+        handle: undefined,
+        saved: true,
+        past: [...s.past, s.table],
+      }));
+    }
+    show(doc, SCHEMA_PRACTICE.dialogue.name, { saved: true });
+  };
+  const rulebookActions = {
+    onOpen: (file: File) => void readFile(file).then(openRulebook, fail),
+    onTemplate: () => void makeRulebook(),
+  };
+  const back = () => setScreen(open ? { kind: 'editor' } : { kind: 'start' });
+  const backLabel = open ? '태깅 화면으로' : '처음으로';
+  const reviewing = screen.kind === 'start' ? loadReviewing() : null;
+
   const question = resolve(mappedSpans(imports.mapping, prepared.anchored), imports.answers);
   const sampleBase = useMemo(() => parseBaseText(PRACTICE.base.text), []);
 
@@ -405,6 +770,15 @@ export function App() {
           onPracticeImport={(kind) => startImport(practice(kind))}
           onPracticeError={() => openText({ ...PRACTICE.broken, encoding: 'utf-8' })}
           onPracticeStructure={practiceStructure}
+          onSchema={() => {
+            turnSchemaOn();
+            setScreen({ kind: 'schema' });
+          }}
+          onPracticeSchema={practiceSchema}
+          reviewing={reviewing ? reviewName(reviewing.request) : undefined}
+          onResumeReview={() => {
+            if (reviewing) openBundle(reviewing.request);
+          }}
           onResume={(draft) => {
             const doc = parseXml(draft.xml);
             if (doc) show(doc, draft.name, { saved: false, id: draft.id });
@@ -535,6 +909,11 @@ export function App() {
           startWithStructure={open.structure ?? false}
           settings={settings}
           onSettings={changeSettings}
+          schema={settings.schema ? schema : undefined}
+          onKeep={(kept) => setSchema((s) => ({ ...s, kept }))}
+          onSchemaPage={() => setScreen({ kind: 'schema' })}
+          onReview={() => setReviewDialog(true)}
+          rulebookActions={rulebookActions}
           onEdit={(doc) => dispatch({ type: 'edit', doc })}
           onUndo={() => dispatch({ type: 'undo' })}
           onRedo={() => dispatch({ type: 'redo' })}
@@ -544,6 +923,92 @@ export function App() {
           onHome={goHome}
           onCard={setCard}
           onSay={(words) => setSaid({ words })}
+        />
+      )}
+
+      {screen.kind === 'schema' && (
+        <SchemaPage
+          table={schema.table}
+          name={schema.name}
+          saved={schema.saved}
+          canUndo={schema.past.length > 0}
+          canUseTags={open !== null && usedTags(open.doc, TAG_NAMES).length > 0}
+          backLabel={backLabel}
+          onChange={(table) => setSchema((s) => changeTable(s, table))}
+          onUndo={() => setSchema(undoTable)}
+          onOpen={(file) => void readFile(file).then(openTable, fail)}
+          onFromTags={() => {
+            if (!open) return;
+            const used = usedTags(open.doc, TAG_NAMES).map((u) => {
+              const el = findElement(open.doc.root, u.keys[0] ?? -1);
+              return {
+                element: u.spec.element,
+                type: u.spec.type,
+                example: el ? plainText(el) : '',
+              };
+            });
+            setSchema((s) => changeTable(s, fromUsedTags(used)));
+          }}
+          onSave={() => void saveTable()}
+          onBack={back}
+        >
+          {open && usableRows(schema.table).length > 0 && (
+            <StrayList
+              doc={open.doc}
+              table={schema.table}
+              past={schema.past}
+              kept={schema.kept}
+              onKeep={(kept) => setSchema((s) => ({ ...s, kept }))}
+              onEdit={(doc, words) => {
+                dispatch({ type: 'edit', doc });
+                if (words) setSaid({ words });
+              }}
+              onSelect={back}
+            />
+          )}
+          <section className="rulebook-section">
+            <h2>규칙서</h2>
+            <p className="hint">
+              {schema.rulebook
+                ? `${schema.rulebook.name}을(를) 열어 두었습니다. 태깅 화면의 “규칙서” 칸에서 읽을 수 있습니다.`
+                : '범주마다 언제 표시하고 언제 표시하지 않는지는 규칙서에 적습니다. 양식을 만들면 위의 정의와 예가 옮겨집니다.'}
+            </p>
+            <RulebookButtons file={schema.rulebook} {...rulebookActions} />
+          </section>
+        </SchemaPage>
+      )}
+      {screen.kind === 'review' && (
+        <ReviewScreen
+          key={screen.bundle.id}
+          bundle={screen.bundle}
+          draft={screen.draft}
+          nickname={nickname}
+          onNickname={changeNickname}
+          backLabel={open ? '나의 문서로' : '처음으로'}
+          onBack={back}
+          onSay={(words) => setSaid({ words })}
+        />
+      )}
+      {screen.kind === 'compare' && (
+        <CompareScreen
+          key={screen.data.request.id}
+          data={screen.data}
+          backLabel={open ? '나의 문서로' : '처음으로'}
+          onBack={back}
+          onSay={(words) => setSaid({ words })}
+        />
+      )}
+      {reviewDialog && open && (
+        <ReviewDialog
+          doc={open.doc}
+          table={schema.table}
+          rulebook={schema.rulebook}
+          nickname={nickname}
+          onNickname={changeNickname}
+          onMake={(key) => void makeBundle(key)}
+          onOpen={openFile}
+          onRulebook={rulebookActions.onOpen}
+          onClose={() => setReviewDialog(false)}
         />
       )}
 

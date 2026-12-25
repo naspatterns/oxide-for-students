@@ -14,7 +14,16 @@ import { nameOf } from '../core/structure/outline.ts';
 import { peopleOf, type Person } from '../core/structure/people.ts';
 import { structuralUnit } from '../core/structure/unit.ts';
 import { isBlockContainer } from '../core/xml/blocks.ts';
-import { getAttr, isElement, type XmlDocument, type XmlElement } from '../core/xml/tree.ts';
+import { declaredValues, type AnaValue } from '../core/schema-table/ana.ts';
+import { marksOn, markWords } from '../core/schema-table/marks.ts';
+import {
+  findElement,
+  getAttr,
+  isElement,
+  type XmlDocument,
+  type XmlElement,
+} from '../core/xml/tree.ts';
+import { toneKey } from './tones.ts';
 
 export interface Picked extends Range {
   readonly unitKey: number;
@@ -27,6 +36,20 @@ interface Props {
   readonly labels: boolean;
   readonly onSelect: (key: number | undefined) => void;
   readonly onPick: (ranges: readonly Picked[], at: DOMRect) => void;
+  /** 가리킬 단위를 고르는 중이다. 무엇을 눌러도 그 자리의 번호를 알려 준다. */
+  readonly onAim?: ((key: number) => void) | undefined;
+  /** 읽기만 하는 단위들(동료 검토의 앞뒤 맥락). */
+  readonly locked?: ReadonlySet<number>;
+  /** 이 단위만 보인다(비교 화면). */
+  readonly only?: number;
+  /** 비교 화면의 빛깔. 이름은 toneKey로 짓는다. */
+  readonly tones?: ReadonlyMap<string, string>;
+}
+interface Shown extends Props {
+  readonly people: readonly Person[];
+  readonly declared: ReadonlyMap<string, AnaValue>;
+  /** 맥락 안이다. 고를 수 없다. */
+  readonly still?: boolean;
 }
 
 const UNIT_CLASS: Readonly<Record<string, string>> = {
@@ -66,12 +89,12 @@ function readSelection(root: HTMLElement): { ranges: Picked[]; rect: DOMRect } |
 }
 
 export function Reader(props: Props) {
-  const { doc, selected, onPick } = props;
+  const { doc, selected, onPick, onAim, only } = props;
   const ref = useRef<HTMLDivElement>(null);
   const pick = useRef(onPick);
   useEffect(() => {
-    pick.current = onPick;
-  }, [onPick]);
+    pick.current = onAim ? () => undefined : onPick;
+  }, [onPick, onAim]);
 
   useEffect(() => {
     const later = (event: Event) => {
@@ -96,9 +119,25 @@ export function Reader(props: Props) {
     ref.current?.querySelector(`[data-key="${selected}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [selected]);
 
+  const text = textElement(doc);
+  const one = text && only !== undefined ? findElement(text, only) : undefined;
   return (
-    <div ref={ref} className={props.labels ? 'reader' : 'reader no-labels'}>
-      <Blocks parent={textElement(doc)} people={peopleOf(doc)} {...props} />
+    <div
+      ref={ref}
+      className={`reader${props.labels ? '' : ' no-labels'}${onAim ? ' aiming' : ''}`}
+      onClickCapture={(e) => {
+        if (!onAim) return;
+        e.stopPropagation();
+        const at = e.target instanceof Element && e.target.closest<HTMLElement>('[data-key]');
+        if (at) onAim(Number(at.dataset.key));
+      }}
+    >
+      <Blocks
+        parent={text && one ? { ...text, children: [one] } : text}
+        people={peopleOf(doc)}
+        declared={declaredValues(doc)}
+        {...props}
+      />
     </div>
   );
 }
@@ -108,9 +147,16 @@ function Blocks({
   parent,
   number,
   ...props
-}: Props & { parent: XmlElement | undefined; people: readonly Person[]; number?: string }) {
+}: Shown & { parent: XmlElement | undefined; number?: string }): ReactNode {
   return parent?.children.map((el) => {
     if (!isElement(el)) return null;
+    if (!props.still && props.locked?.has(el.key)) {
+      return (
+        <div key={el.key} className="context">
+          <Blocks parent={{ ...parent, children: [el] }} {...props} still />
+        </div>
+      );
+    }
     if (!isBlockContainer(el) || el.children.length === 0) {
       const notes = [...walk(el)].filter((x) => x !== el && isFootnote(x));
       return [el, ...notes].map((x) => (
@@ -131,8 +177,15 @@ function Blocks({
     const wrong = props.problems.has(el.key) ? ' problem' : '';
     return (
       <section key={el.key} className={`group${on}${wrong}`} data-key={el.key}>
-        <button type="button" className="group-name" onClick={() => props.onSelect(el.key)}>
+        <button
+          type="button"
+          className="group-name"
+          onClick={() => {
+            if (!props.still) props.onSelect(el.key);
+          }}
+        >
           {label} {n} {el.name === 'sp' && detail && <b>{detail}</b>}
+          <Chips el={el} {...props} />
         </button>
         <Blocks parent={el} {...props} {...(n ? { number: n } : {})} />
       </section>
@@ -140,7 +193,26 @@ function Blocks({
   });
 }
 
-function UnitView({ unit, ...props }: Props & { unit: Unit }) {
+/** 단위 전체에 붙은 범주. */
+function Chips({ el, ...props }: Shown & { el: XmlElement }) {
+  const marks = marksOn(el, props.declared);
+  if (marks.length === 0 || marks[0]?.scope !== 'unit') return null;
+  return (
+    <>
+      {marks.map((m) => (
+        <span
+          key={`${m.kind}/${m.type ?? ''}`}
+          className={`chip ${props.tones?.get(toneKey(m)) ?? ''}`}
+        >
+          {markWords(props.doc, m)}
+        </span>
+      ))}
+      {marks[0].cert === 'low' && <span className="chip unsure">확신 낮음</span>}
+    </>
+  );
+}
+
+function UnitView({ unit, ...props }: Shown & { unit: Unit }) {
   const { el, n } = unit;
   const footnote = isFootnote(el);
   const loose = isInlineTag(el.name) && el.name !== 'quote' && !footnote;
@@ -163,14 +235,19 @@ function UnitView({ unit, ...props }: Props & { unit: Unit }) {
           {loose ? `문단 밖에 놓인 ${name}` : name} <code>{el.name}</code>
         </button>
       )}
-      <div className="unit-text" data-unit={el.key}>
+      {el.name === 'p' && (getAttr(el, 'ana') ?? getAttr(el, 'corresp')) !== undefined && (
+        <button type="button" className="unit-name" onClick={() => props.onSelect(el.key)}>
+          <Chips el={el} {...props} />
+        </button>
+      )}
+      <div className="unit-text" data-unit={props.still ? undefined : el.key}>
         <Inline el={el} base={0} unitKey={el.key} {...props} />
       </div>
     </div>
   );
 }
 
-type InlineProps = Props & { el: XmlElement; base: number; unitKey: number };
+type InlineProps = Shown & { el: XmlElement; base: number; unitKey: number };
 
 function Inline({ el, base, ...props }: InlineProps) {
   const picked = props.picked.find((p) => p.unitKey === props.unitKey);
@@ -203,12 +280,14 @@ function withMark(value: string, at: number, picked: Picked | undefined, key: nu
 }
 
 function Tag({ el, base, ...props }: InlineProps) {
-  const type = getAttr(el, 'type');
-  const label = type ?? elementLabel(el.name) ?? el.name;
+  const [mark] = marksOn(el, props.declared);
+  const unsure = mark?.cert === 'low' ? ' ?' : '';
+  const label = (mark ? markWords(props.doc, mark) : el.name) + unsure;
   const classes = [
     'tag',
     props.selected === el.key ? 'selected' : '',
     props.problems.has(el.key) ? 'problem' : '',
+    (mark && props.tones?.get(toneKey(mark))) ?? '',
   ];
   return (
     <span
@@ -216,10 +295,10 @@ function Tag({ el, base, ...props }: InlineProps) {
       data-key={el.key}
       data-element={el.name}
       data-label={label}
-      title={`${elementLabel(el.name) ?? ''} <${el.name}>`}
+      title={`${elementLabel(el.name) ?? ''} <${el.name}>${unsure && ' · 확신 낮음'}`}
       onClick={(e) => {
         e.stopPropagation();
-        if (window.getSelection()?.isCollapsed !== false) props.onSelect(el.key);
+        if (!props.still && window.getSelection()?.isCollapsed !== false) props.onSelect(el.key);
       }}
     >
       <Inline el={el} base={base} {...props} />

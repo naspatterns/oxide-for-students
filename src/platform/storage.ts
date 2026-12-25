@@ -13,6 +13,10 @@ export interface Settings {
   readonly tagLabels: boolean;
   /** 구조 메뉴와 개요 보기. 학생이 켠다. */
   readonly structure: boolean;
+  /** 스키마 표를 태깅 메뉴로 쓴다. 학생이 켠다. */
+  readonly schema: boolean;
+  /** 동료 검토. 학생이 켠다. */
+  readonly review: boolean;
 }
 
 const DRAFTS = 'oxide-for-students:drafts';
@@ -22,6 +26,8 @@ const DEFAULTS: Settings = {
   editCode: false,
   tagLabels: true,
   structure: false,
+  schema: false,
+  review: false,
 };
 
 function read(key: string): Record<string, unknown> | null {
@@ -74,6 +80,90 @@ export function loadSettings(): Settings {
     editCode: flag('editCode'),
     tagLabels: flag('tagLabels'),
     structure: flag('structure'),
+    schema: flag('schema'),
+    review: flag('review'),
   };
 }
 export const saveSettings = (settings: Settings): boolean => write(SETTINGS, settings);
+
+/** 스키마 표와 규칙서. 표는 파일과 같은 글(CSV)로 남긴다. */
+export interface StoredSchema {
+  readonly csv: string;
+  readonly name: string;
+  /** 파일로 저장한 뒤로 고치지 않았다. */
+  readonly saved: boolean;
+  /** 표에 없지만 그대로 두기로 한 이름들. */
+  readonly kept: readonly string[];
+  readonly rulebook?: { readonly name: string; readonly text: string };
+}
+const SCHEMA = 'oxide-for-students:schema';
+const text = (v: unknown): string => (typeof v === 'string' ? v : '');
+
+export function loadSchema(): StoredSchema | null {
+  const s = read(SCHEMA);
+  if (!s) return null;
+  const book = s.rulebook as Partial<Record<string, unknown>> | undefined;
+  return {
+    csv: text(s.csv),
+    name: text(s.name),
+    saved: s.saved === true,
+    kept: Array.isArray(s.kept) ? s.kept.filter((k) => typeof k === 'string') : [],
+    ...(book && text(book.text)
+      ? { rulebook: { name: text(book.name), text: text(book.text) } }
+      : {}),
+  };
+}
+export const saveSchema = (schema: StoredSchema): boolean => write(SCHEMA, schema);
+
+/** 보낸 검토 꾸러미. 짝의 결과가 돌아오면 여기서 짝을 찾는다. */
+export interface Sent {
+  readonly id: string;
+  /** 보낸 꾸러미의 글 그대로. */
+  readonly request: string;
+  /** 보낼 때의 내 표시(웹 주석). */
+  readonly mine: readonly unknown[];
+}
+const SENT = 'oxide-for-students:sent';
+const KEEP_SENT = 10;
+
+export function loadSent(): Sent[] {
+  const list = read(SENT)?.list;
+  if (!Array.isArray(list)) return [];
+  return list.flatMap((s: Partial<Record<keyof Sent, unknown>> | null) =>
+    s && typeof s.id === 'string' && typeof s.request === 'string' && Array.isArray(s.mine)
+      ? [{ id: s.id, request: s.request, mine: s.mine as unknown[] }]
+      : [],
+  );
+}
+export const addSent = (sent: Sent): boolean =>
+  write(SENT, { list: [sent, ...loadSent()].slice(0, KEEP_SENT) });
+
+/** 짝의 부탁으로 하고 있는 검토. 창이 닫혀도 이어서 할 수 있다. */
+export interface Reviewing {
+  readonly id: string;
+  readonly request: string;
+  readonly xml: string;
+}
+const REVIEWING = 'oxide-for-students:reviewing';
+export function loadReviewing(): Reviewing | null {
+  const r = read(REVIEWING);
+  return r && text(r.id) ? { id: text(r.id), request: text(r.request), xml: text(r.xml) } : null;
+}
+export const saveReviewing = (r: Reviewing): boolean => write(REVIEWING, r);
+
+const NICKNAME = 'oxide-for-students:nickname';
+export const loadNickname = (): string => text(read(NICKNAME)?.name);
+export const saveNickname = (name: string): boolean => write(NICKNAME, { name });
+
+/** 비교 화면에서 적은 활동지의 답. 화면을 떠났다가 돌아와도 남는다. */
+export interface Answers {
+  readonly vague: string;
+  readonly added: string;
+}
+const ANSWERS = 'oxide-for-students:answers';
+export function loadAnswers(id: string): Answers {
+  const a = read(ANSWERS);
+  return a?.id === id ? { vague: text(a.vague), added: text(a.added) } : { vague: '', added: '' };
+}
+export const saveAnswers = (id: string, answers: Answers): boolean =>
+  write(ANSWERS, { id, ...answers });

@@ -31,6 +31,8 @@ export interface Range {
 export interface TagRequest extends TagSpec, Range {
   readonly unitKey: number;
   readonly memo?: string;
+  /** type 말고 더 적을 속성(subtype, corresp, cert, ana). */
+  readonly attrs?: Readonly<Record<string, string | undefined>>;
 }
 export type TagResult =
   | { readonly ok: true; readonly doc: XmlDocument; readonly key: number }
@@ -121,7 +123,10 @@ export function addTag(doc: XmlDocument, request: TagRequest): TagResult {
   if (range.start >= range.end) return { ok: false, reason: 'empty' };
   // note를 고르면 구간은 seg로 남기고 나의 말은 바로 뒤의 note에 담는다.
   const name = request.element === 'note' ? 'seg' : request.element;
-  const made = element(name, { type: cleanValue(request.type ?? '') || undefined });
+  const made = element(name, {
+    type: cleanValue(request.type ?? '') || undefined,
+    ...request.attrs,
+  });
   const next = wrap(unit, range, (children) => withChildren(made, children));
   if ('crossing' in next) {
     return { ok: false, reason: 'crossing', other: next.crossing, range: next.range };

@@ -1,17 +1,17 @@
-function ha(e) {
+function Da(e) {
   let t = 3735928559, n = 1103547991;
   for (let i = 0; i < e.length; i++) {
-    const r = e.charCodeAt(i);
-    t = Math.imul(t ^ r, 2654435761), n = Math.imul(n ^ r, 1597334677);
+    const o = e.charCodeAt(i);
+    t = Math.imul(t ^ o, 2654435761), n = Math.imul(n ^ o, 1597334677);
   }
   t = Math.imul(t ^ t >>> 16, 2246822507), t ^= Math.imul(n ^ n >>> 13, 3266489909), n = Math.imul(n ^ n >>> 16, 2246822507), n ^= Math.imul(t ^ t >>> 13, 3266489909);
   const a = 4294967296 * (2097151 & n) + (t >>> 0);
   return `${e.length}:${a.toString(36)}`;
 }
-function ga(e, t = []) {
-  return ha([e, ...t.map((n) => n.text).sort()].join("\0"));
+function Ia(e, t = []) {
+  return Da([e, ...t.map((n) => n.text).sort()].join("\0"));
 }
-const ba = [], xa = [
+const Ra = [], La = [
   "abbr add address anchor att choice cit code corr date del emph expan figure foreign formula gap gi gloss graphic hi ident idno index interp interpGrp lb mentioned milestone name note num orig pb pc ptr q ref reg rs s seg sic soCalled term time title unclear val w",
   "abbr add address anchor att bibl choice cit code corr date del desc eg emph expan figure foreign formula gap gi gloss graphic hi ident idno index interp interpGrp l label lb lg list listBibl mentioned milestone name note num orig pb pc ptr q ref reg rs s seg sic soCalled stage table term time title unclear val w",
   "addrLine anchor figure gap idno index interp interpGrp lb milestone name note pb rs",
@@ -78,7 +78,7 @@ const ba = [], xa = [
   "anchor argument byline docAuthor docDate docEdition docImprint docTitle epigraph figure gap graphic imprimatur index interp interpGrp lb milestone note pb titlePart",
   "author editor funder principal respStmt sponsor title",
   "abbr add anchor choice corr del expan figure gap hi index interp interpGrp lb milestone note orig pb pc q reg seg sic unclear w"
-], ya = {
+], ja = {
   abbr: 0,
   add: 1,
   address: 2,
@@ -219,7 +219,7 @@ const ba = [], xa = [
   unclear: 1,
   val: 3,
   w: 65
-}, wa = ["anchor", "catRef", "lb", "milestone", "pb", "ptr"], va = [], ka = [
+}, Oa = ["anchor", "catRef", "lb", "milestone", "pb", "ptr"], qa = [], Pa = [
   "ana facs corresp next prev rend cert resp source xml:id n xml:lang xml:space generatedBy subtype type",
   "ana facs corresp next prev rend cert resp source xml:id n xml:lang xml:space generatedBy atLeast atMost min max confidence unit quantity extent precision scope evidence instant place hand status cause seq type subtype",
   "ana facs corresp next prev rend cert resp source xml:id n xml:lang xml:space key ref generatedBy subtype type role",
@@ -293,7 +293,7 @@ const ba = [], xa = [
   "ana facs corresp next prev rend cert resp source xml:id n xml:lang xml:space key ref generatedBy when period subtype type level",
   "ana facs corresp next prev rend cert resp source xml:id n xml:lang xml:space generatedBy atLeast atMost min max confidence unit quantity extent precision scope evidence instant reason agent",
   "ana facs corresp next prev rend cert resp source xml:id n xml:lang xml:space generatedBy norm orig lemma lemmaRef pos msd join notation datcat valueDatcat targetDatcat part function type subtype"
-], Ft = {
+], Kt = {
   abbr: 0,
   add: 1,
   address: 2,
@@ -434,12 +434,12 @@ const ba = [], xa = [
   unclear: 71,
   val: 3,
   w: 72
-}, $a = {
+}, za = {
   classCode: "scheme",
   graphic: "url",
   language: "ident",
   milestone: "unit"
-}, Ea = {
+}, Ma = {
   "abbr xml:space": "default preserve",
   "add xml:space": "default preserve",
   "add precision": "high medium low unknown",
@@ -622,7 +622,7 @@ const ba = [], xa = [
   "w xml:space": "default preserve",
   "w join": "no left right both overlap",
   "w part": "Y N I M F"
-}, Sa = {
+}, _a = {
   abbr: "(abbreviation) contains an abbreviation of any sort.",
   add: "(addition) contains letters, words, or phrases inserted in the source text by an author, scribe, or a previous annotator or corrector.",
   address: "(address) contains a postal address, for example of a publisher, an organization, or an individual.",
@@ -763,7 +763,7 @@ const ba = [], xa = [
   unclear: "(unclear) contains a word, phrase, or passage which cannot be transcribed with certainty because it is illegible or inaudible in the source.",
   val: "(value) contains a single attribute value.",
   w: "(word) represents a grammatical (not necessarily orthographic) word."
-}, Ta = [
+}, Ba = [
   { name: "xml:id", documentation: "Unique identifier" },
   { name: "xml:lang", documentation: 'Language code (e.g. "en", "ko")' },
   { name: "n", documentation: "Number or label" },
@@ -778,15 +778,15 @@ const ba = [], xa = [
   { name: "corresp", documentation: "Corresponds to" },
   { name: "ana", documentation: "Analysis or interpretation" }
 ];
-function o(e, t, n, a = []) {
+function r(e, t, n, a = []) {
   return {
     name: e,
     documentation: t,
     children: n,
-    attributes: [...Ta, ...a]
+    attributes: [...Ba, ...a]
   };
 }
-const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData"], Aa = [
+const Xa = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData"], Fa = [
   "titleStmt",
   "editionStmt",
   "extent",
@@ -794,7 +794,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
   "seriesStmt",
   "notesStmt",
   "sourceDesc"
-], Ca = [
+], Ga = [
   "title",
   "author",
   "editor",
@@ -802,7 +802,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
   "principal",
   "sponsor",
   "respStmt"
-], at = [
+], rt = [
   "head",
   "p",
   "ab",
@@ -836,7 +836,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
   "epigraph",
   "floatingText",
   "entry"
-], m = [
+], h = [
   "hi",
   "emph",
   "title",
@@ -893,23 +893,23 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
   "pc",
   "cl",
   "phr"
-], yn = [
+], An = [
   // Root
-  o("TEI", "Root element of a TEI document", ["teiHeader", "text", "facsimile", "standOff"]),
+  r("TEI", "Root element of a TEI document", ["teiHeader", "text", "facsimile", "standOff"]),
   // Header
-  o("teiHeader", "TEI header containing metadata", Na),
-  o("fileDesc", "File description", Aa),
-  o("titleStmt", "Title statement", Ca),
-  o("title", "Title of the work", m, [
+  r("teiHeader", "TEI header containing metadata", Xa),
+  r("fileDesc", "File description", Fa),
+  r("titleStmt", "Title statement", Ga),
+  r("title", "Title of the work", h, [
     { name: "level", values: ["a", "m", "s", "j", "u"], documentation: "Bibliographic level" }
   ]),
-  o("author", "Author of the work", m),
-  o("editor", "Editor of the work", m, [
+  r("author", "Author of the work", h),
+  r("editor", "Editor of the work", h, [
     { name: "role", documentation: "Role of the editor" }
   ]),
-  o("respStmt", "Responsibility statement", ["resp", "name", "persName", "orgName"]),
-  o("resp", "Nature of responsibility", m),
-  o("publicationStmt", "Publication statement", [
+  r("respStmt", "Responsibility statement", ["resp", "name", "persName", "orgName"]),
+  r("resp", "Nature of responsibility", h),
+  r("publicationStmt", "Publication statement", [
     "publisher",
     "distributor",
     "authority",
@@ -920,9 +920,9 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "availability",
     "p"
   ]),
-  o("publisher", "Publisher name", m),
-  o("pubPlace", "Publication place", m),
-  o(
+  r("publisher", "Publisher name", h),
+  r("pubPlace", "Publication place", h),
+  r(
     "availability",
     "Availability statement",
     ["p", "licence"],
@@ -934,13 +934,13 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       }
     ]
   ),
-  o(
+  r(
     "licence",
     "Licence information",
     ["p"],
     [{ name: "target", documentation: "URL of the licence" }]
   ),
-  o("sourceDesc", "Source description", [
+  r("sourceDesc", "Source description", [
     "p",
     "bibl",
     "biblStruct",
@@ -949,7 +949,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "msDesc",
     "listWit"
   ]),
-  o("encodingDesc", "Encoding description", [
+  r("encodingDesc", "Encoding description", [
     "projectDesc",
     "editorialDecl",
     "tagsDecl",
@@ -957,7 +957,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "appInfo",
     "p"
   ]),
-  o("profileDesc", "Profile description", [
+  r("profileDesc", "Profile description", [
     "creation",
     "langUsage",
     "textClass",
@@ -966,46 +966,46 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "particDesc",
     "abstract"
   ]),
-  o("revisionDesc", "Revision description", ["change", "listChange"]),
-  o("change", "A change record", m, [
+  r("revisionDesc", "Revision description", ["change", "listChange"]),
+  r("change", "A change record", h, [
     { name: "when", documentation: "Date of change" },
     { name: "who", documentation: "Person responsible" }
   ]),
-  o("idno", "Identifier", m, [
+  r("idno", "Identifier", h, [
     { name: "type", documentation: "Type of identifier (e.g. ISBN, DOI, URL)" }
   ]),
   // Text structure
-  o("text", "Text body container", ["front", "body", "back", "group"]),
-  o("front", "Front matter", ["titlePage", ...at]),
-  o("body", "Document body", at),
-  o("back", "Back matter", at),
-  o("group", "Group of texts", ["text", "group"]),
-  o("div", "Text division", at, [
+  r("text", "Text body container", ["front", "body", "back", "group"]),
+  r("front", "Front matter", ["titlePage", ...rt]),
+  r("body", "Document body", rt),
+  r("back", "Back matter", rt),
+  r("group", "Group of texts", ["text", "group"]),
+  r("div", "Text division", rt, [
     { name: "type", documentation: "Type (e.g. chapter, section, act, scene)" }
   ]),
-  o("head", "Heading", m),
-  o("p", "Paragraph", m),
-  o("ab", "Anonymous block", m),
-  o("trailer", "Closing formula at end of division", m),
-  o("closer", "Closing group (e.g. at end of letter)", [
+  r("head", "Heading", h),
+  r("p", "Paragraph", h),
+  r("ab", "Anonymous block", h),
+  r("trailer", "Closing formula at end of division", h),
+  r("closer", "Closing group (e.g. at end of letter)", [
     "salute",
     "signed",
     "dateline",
     "p",
-    ...m
+    ...h
   ]),
-  o("opener", "Opening group (e.g. at start of letter)", [
+  r("opener", "Opening group (e.g. at start of letter)", [
     "salute",
     "signed",
     "dateline",
     "p",
-    ...m
+    ...h
   ]),
-  o("salute", "Salutation", m),
-  o("signed", "Signature", m),
-  o("dateline", "Dateline", m),
+  r("salute", "Salutation", h),
+  r("signed", "Signature", h),
+  r("dateline", "Dateline", h),
   // Poetry
-  o(
+  r(
     "lg",
     "Line group (stanza)",
     ["l", "lg", "head", "trailer", "pb", "lb"],
@@ -1015,63 +1015,63 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "met", documentation: "Metre" }
     ]
   ),
-  o("l", "Verse line", m, [
+  r("l", "Verse line", h, [
     { name: "met", documentation: "Metre" },
     { name: "rhyme", documentation: "Rhyme label" },
     { name: "part", values: ["I", "M", "F", "N", "Y"], documentation: "Part of metrical line" }
   ]),
   // Drama
-  o(
+  r(
     "sp",
     "Speech",
     ["speaker", "p", "lg", "l", "ab", "stage", "note"],
     [{ name: "who", documentation: "Speaker identifier" }]
   ),
-  o("speaker", "Speaker name", m),
-  o("stage", "Stage direction", m, [
+  r("speaker", "Speaker name", h),
+  r("stage", "Stage direction", h, [
     { name: "type", documentation: "Type (e.g. entrance, exit, setting, delivery, business)" }
   ]),
-  o("castList", "Cast list", ["castItem", "castGroup", "head"]),
-  o("castItem", "Cast list item", ["role", "roleDesc", "actor"]),
-  o("role", "Role name", m),
-  o("roleDesc", "Role description", m),
+  r("castList", "Cast list", ["castItem", "castGroup", "head"]),
+  r("castItem", "Cast list item", ["role", "roleDesc", "actor"]),
+  r("role", "Role name", h),
+  r("roleDesc", "Role description", h),
   // Highlighting & emphasis
-  o("hi", "Highlighted text", m, [
+  r("hi", "Highlighted text", h, [
     { name: "rend", documentation: "Rendition (e.g. italic, bold, sup, sub)" }
   ]),
-  o("emph", "Emphasized text", m),
+  r("emph", "Emphasized text", h),
   // Names & entities
-  o("name", "Name", m, [
+  r("name", "Name", h, [
     { name: "type", documentation: "Type (e.g. person, place, org)" },
     { name: "ref", documentation: "Reference to authority record" }
   ]),
-  o(
+  r(
     "persName",
     "Personal name",
-    [...m, "forename", "surname", "genName", "roleName", "addName", "nameLink"],
+    [...h, "forename", "surname", "genName", "roleName", "addName", "nameLink"],
     [{ name: "ref", documentation: "Reference to person record" }]
   ),
-  o("forename", "Forename", m),
-  o("surname", "Surname", m),
-  o(
+  r("forename", "Forename", h),
+  r("surname", "Surname", h),
+  r(
     "placeName",
     "Place name",
-    [...m, "settlement", "region", "country", "bloc", "geogName"],
+    [...h, "settlement", "region", "country", "bloc", "geogName"],
     [{ name: "ref", documentation: "Reference to place record" }]
   ),
-  o("settlement", "Settlement name", m),
-  o("region", "Region name", m),
-  o("country", "Country name", m),
-  o("orgName", "Organization name", m, [
+  r("settlement", "Settlement name", h),
+  r("region", "Region name", h),
+  r("country", "Country name", h),
+  r("orgName", "Organization name", h, [
     { name: "ref", documentation: "Reference to org record" }
   ]),
-  o("rs", "Referring string", m, [
+  r("rs", "Referring string", h, [
     { name: "type", documentation: "Type of referent" },
     { name: "ref", documentation: "Reference" },
     { name: "key", documentation: "Key for referent" }
   ]),
   // Dates & numbers
-  o("date", "Date", m, [
+  r("date", "Date", h, [
     { name: "when", documentation: "Normalized date (ISO 8601)" },
     { name: "notBefore", documentation: "Earliest possible date" },
     { name: "notAfter", documentation: "Latest possible date" },
@@ -1079,24 +1079,24 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     { name: "to", documentation: "End of date range" },
     { name: "calendar", documentation: "Calendar system" }
   ]),
-  o("num", "Number", m, [
+  r("num", "Number", h, [
     { name: "value", documentation: "Numeric value" },
     { name: "type", documentation: "Type (cardinal, ordinal, fraction, percentage)" }
   ]),
-  o("measure", "Measurement", m, [
+  r("measure", "Measurement", h, [
     { name: "quantity", documentation: "Numeric quantity" },
     { name: "unit", documentation: "Unit of measurement" },
     { name: "commodity", documentation: "Commodity being measured" }
   ]),
   // Quotation & citation
-  o("q", "Quoted text", m, [
+  r("q", "Quoted text", h, [
     { name: "who", documentation: "Speaker" },
     { name: "type", documentation: "Type (spoken, written, thought)" }
   ]),
-  o("quote", "Block quotation", [...m, "p", "lg", "l"]),
-  o("cit", "Citation (quote + reference)", ["quote", "bibl", "ref", "q"]),
-  o("bibl", "Bibliographic reference", [
-    ...m,
+  r("quote", "Block quotation", [...h, "p", "lg", "l"]),
+  r("cit", "Citation (quote + reference)", ["quote", "bibl", "ref", "q"]),
+  r("bibl", "Bibliographic reference", [
+    ...h,
     "author",
     "editor",
     "title",
@@ -1106,38 +1106,38 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "idno"
   ]),
   // Terms & glosses
-  o("foreign", "Foreign word", m, [
+  r("foreign", "Foreign word", h, [
     { name: "xml:lang", documentation: "Language of the foreign text" }
   ]),
-  o("term", "Technical term", m, [
+  r("term", "Technical term", h, [
     { name: "ref", documentation: "Reference to definition" }
   ]),
-  o("gloss", "Gloss or explanation", m),
-  o("soCalled", "So-called", m),
-  o("mentioned", "Mentioned word", m),
+  r("gloss", "Gloss or explanation", h),
+  r("soCalled", "So-called", h),
+  r("mentioned", "Mentioned word", h),
   // Editorial
-  o("abbr", "Abbreviation", m),
-  o("expan", "Expansion of abbreviation", m),
-  o("choice", "Editorial choice", ["abbr", "expan", "orig", "reg", "sic", "corr", "seg"]),
-  o("orig", "Original form", m),
-  o("reg", "Regularized form", m),
-  o("sic", "Apparent error in source", m),
-  o("corr", "Correction", m),
-  o("add", "Addition", m, [
+  r("abbr", "Abbreviation", h),
+  r("expan", "Expansion of abbreviation", h),
+  r("choice", "Editorial choice", ["abbr", "expan", "orig", "reg", "sic", "corr", "seg"]),
+  r("orig", "Original form", h),
+  r("reg", "Regularized form", h),
+  r("sic", "Apparent error in source", h),
+  r("corr", "Correction", h),
+  r("add", "Addition", h, [
     { name: "place", documentation: "Place of addition (above, below, inline, margin)" }
   ]),
-  o("del", "Deletion", m, [
+  r("del", "Deletion", h, [
     { name: "rend", documentation: "How rendered (strikethrough, overwritten, erased)" }
   ]),
-  o("subst", "Substitution", ["add", "del"]),
-  o("supplied", "Supplied text", m, [
+  r("subst", "Substitution", ["add", "del"]),
+  r("supplied", "Supplied text", h, [
     { name: "reason", documentation: "Reason for supplying (damage, omitted, illegible)" }
   ]),
-  o("unclear", "Unclear text", m, [
+  r("unclear", "Unclear text", h, [
     { name: "reason", documentation: "Reason text is unclear" },
     { name: "cert", values: ["high", "medium", "low"], documentation: "Certainty" }
   ]),
-  o(
+  r(
     "gap",
     "Omission or gap",
     [],
@@ -1149,11 +1149,11 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // References & links
-  o("ref", "Reference or link", m, [
+  r("ref", "Reference or link", h, [
     { name: "target", documentation: "Target URL or pointer" },
     { name: "type", documentation: "Type of reference" }
   ]),
-  o(
+  r(
     "ptr",
     "Pointer",
     [],
@@ -1162,10 +1162,10 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "type", documentation: "Type of pointer" }
     ]
   ),
-  o(
+  r(
     "note",
     "Note or annotation",
-    [...m, "p"],
+    [...h, "p"],
     [
       { name: "place", documentation: "Where the note appears (foot, end, margin, inline)" },
       { name: "type", documentation: "Type of note" },
@@ -1173,18 +1173,18 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "anchored", values: ["true", "false"], documentation: "Whether anchored" }
     ]
   ),
-  o("anchor", "Anchor point", []),
+  r("anchor", "Anchor point", []),
   // Lists
-  o(
+  r(
     "list",
     "List",
     ["item", "head", "label", "pb", "lb"],
     [{ name: "type", documentation: "Type (ordered, bulleted, gloss, simple)" }]
   ),
-  o("item", "List item", [...m, "p", "list"]),
-  o("label", "Label", m),
+  r("item", "List item", [...h, "p", "list"]),
+  r("label", "Label", h),
   // Tables
-  o(
+  r(
     "table",
     "Table",
     ["row", "head"],
@@ -1193,25 +1193,25 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "cols", documentation: "Number of columns" }
     ]
   ),
-  o(
+  r(
     "row",
     "Table row",
     ["cell"],
     [{ name: "role", values: ["label", "data"], documentation: "Role of row" }]
   ),
-  o("cell", "Table cell", m, [
+  r("cell", "Table cell", h, [
     { name: "role", values: ["label", "data"], documentation: "Role of cell" },
     { name: "rows", documentation: "Row span" },
     { name: "cols", documentation: "Column span" }
   ]),
   // Figures & graphics
-  o(
+  r(
     "figure",
     "Figure",
     ["graphic", "head", "figDesc", "p"],
     [{ name: "type", documentation: "Type of figure" }]
   ),
-  o(
+  r(
     "graphic",
     "Graphic",
     [],
@@ -1222,9 +1222,9 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "mimeType", documentation: "MIME type" }
     ]
   ),
-  o("figDesc", "Figure description", m),
+  r("figDesc", "Figure description", h),
   // Milestones
-  o(
+  r(
     "pb",
     "Page break",
     [],
@@ -1233,9 +1233,9 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "facs", documentation: "Facsimile reference" }
     ]
   ),
-  o("lb", "Line break", [], [{ name: "n", documentation: "Line number" }]),
-  o("cb", "Column break", [], [{ name: "n", documentation: "Column number" }]),
-  o(
+  r("lb", "Line break", [], [{ name: "n", documentation: "Line number" }]),
+  r("cb", "Column break", [], [{ name: "n", documentation: "Column number" }]),
+  r(
     "milestone",
     "Milestone",
     [],
@@ -1245,29 +1245,29 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Segments
-  o("seg", "Arbitrary segment", m, [
+  r("seg", "Arbitrary segment", h, [
     { name: "type", documentation: "Type of segment" },
     { name: "function", documentation: "Function" }
   ]),
-  o("fw", "Forme work (header/footer)", m, [
+  r("fw", "Forme work (header/footer)", h, [
     { name: "type", documentation: "Type (header, footer, pageNum, sig, catch)" },
     { name: "place", documentation: "Where it appears" }
   ]),
   // Critical apparatus
-  o("app", "Apparatus entry", ["lem", "rdg", "rdgGrp", "note", "witDetail"]),
-  o("lem", "Lemma (base text reading)", m, [
+  r("app", "Apparatus entry", ["lem", "rdg", "rdgGrp", "note", "witDetail"]),
+  r("lem", "Lemma (base text reading)", h, [
     { name: "wit", documentation: "Witness(es)" }
   ]),
-  o("rdg", "Reading (variant)", m, [
+  r("rdg", "Reading (variant)", h, [
     { name: "wit", documentation: "Witness(es)" },
     { name: "type", documentation: "Type of variant" }
   ]),
-  o("witDetail", "Witness detail", m, [
+  r("witDetail", "Witness detail", h, [
     { name: "wit", documentation: "Witness" },
     { name: "target", documentation: "Target reading" }
   ]),
   // Manuscript description (simplified)
-  o("msDesc", "Manuscript description", [
+  r("msDesc", "Manuscript description", [
     "msIdentifier",
     "head",
     "p",
@@ -1276,7 +1276,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "history",
     "additional"
   ]),
-  o("msIdentifier", "Manuscript identifier", [
+  r("msIdentifier", "Manuscript identifier", [
     "settlement",
     "institution",
     "repository",
@@ -1285,10 +1285,10 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "altIdentifier",
     "msName"
   ])
-], Da = [
+], Ua = [
   // Transcription
-  o("facsimile", "Facsimile", ["surface", "surfaceGrp"]),
-  o(
+  r("facsimile", "Facsimile", ["surface", "surfaceGrp"]),
+  r(
     "surface",
     "Surface",
     ["graphic", "zone"],
@@ -1299,13 +1299,13 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "lry", documentation: "Lower right y" }
     ]
   ),
-  o("zone", "Zone on a surface", ["graphic", "zone"]),
-  o("sourceDoc", "Source document", ["surface", "surfaceGrp"]),
+  r("zone", "Zone on a surface", ["graphic", "zone"]),
+  r("sourceDoc", "Source document", ["surface", "surfaceGrp"]),
   // Corpus
-  o("teiCorpus", "TEI corpus", ["teiHeader", "TEI"]),
-  o("particDesc", "Participant description", ["person", "personGrp", "listPerson", "p"]),
-  o("settingDesc", "Setting description", ["setting", "listPlace", "p"]),
-  o(
+  r("teiCorpus", "TEI corpus", ["teiHeader", "TEI"]),
+  r("particDesc", "Participant description", ["person", "personGrp", "listPerson", "p"]),
+  r("settingDesc", "Setting description", ["setting", "listPlace", "p"]),
+  r(
     "person",
     "Person",
     ["persName", "birth", "death", "age", "sex", "occupation", "residence", "note"],
@@ -1315,9 +1315,9 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "role", documentation: "Role" }
     ]
   ),
-  o("listPerson", "List of persons", ["person", "personGrp", "listPerson", "head"]),
+  r("listPerson", "List of persons", ["person", "personGrp", "listPerson", "head"]),
   // Linking
-  o("standOff", "Stand-off markup", [
+  r("standOff", "Stand-off markup", [
     "listAnnotation",
     "listEvent",
     "listPerson",
@@ -1325,8 +1325,8 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "listOrg",
     "listBibl"
   ]),
-  o("listAnnotation", "List of annotations", ["annotation"]),
-  o(
+  r("listAnnotation", "List of annotations", ["annotation"]),
+  r(
     "annotation",
     "Annotation",
     ["p", "note"],
@@ -1336,8 +1336,8 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Correspondence
-  o("correspDesc", "Correspondence description", ["correspAction", "correspContext", "note"]),
-  o(
+  r("correspDesc", "Correspondence description", ["correspAction", "correspContext", "note"]),
+  r(
     "correspAction",
     "Correspondence action",
     ["persName", "orgName", "placeName", "date", "note"],
@@ -1350,22 +1350,22 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Named entities
-  o("listPlace", "List of places", ["place", "listPlace", "head"]),
-  o(
+  r("listPlace", "List of places", ["place", "listPlace", "head"]),
+  r(
     "place",
     "Place",
     ["placeName", "location", "desc", "note"],
     [{ name: "type", documentation: "Type of place" }]
   ),
-  o("listOrg", "List of organizations", ["org", "listOrg", "head"]),
-  o(
+  r("listOrg", "List of organizations", ["org", "listOrg", "head"]),
+  r(
     "org",
     "Organization",
     ["orgName", "desc", "note"],
     [{ name: "type", documentation: "Type of organization" }]
   ),
-  o("listEvent", "List of events", ["event", "listEvent", "head"]),
-  o(
+  r("listEvent", "List of events", ["event", "listEvent", "head"]),
+  r(
     "event",
     "Event",
     ["label", "desc", "note"],
@@ -1376,14 +1376,14 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Linguistic / analysis
-  o("s", "Sentence", m, [{ name: "type", documentation: "Type of sentence" }]),
-  o("w", "Word", m, [
+  r("s", "Sentence", h, [{ name: "type", documentation: "Type of sentence" }]),
+  r("w", "Word", h, [
     { name: "lemma", documentation: "Lemma form" },
     { name: "pos", documentation: "Part of speech" },
     { name: "type", documentation: "Type of word" }
   ]),
-  o("c", "Character", [], [{ name: "type", documentation: "Type of character" }]),
-  o(
+  r("c", "Character", [], [{ name: "type", documentation: "Type of character" }]),
+  r(
     "pc",
     "Punctuation character",
     [],
@@ -1393,17 +1393,17 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "pre", values: ["true", "false"], documentation: "Precedes its unit" }
     ]
   ),
-  o("cl", "Clause", m, [{ name: "type", documentation: "Type of clause" }]),
-  o("phr", "Phrase", m, [
+  r("cl", "Clause", h, [{ name: "type", documentation: "Type of clause" }]),
+  r("phr", "Phrase", h, [
     { name: "type", documentation: "Type of phrase" },
     { name: "function", documentation: "Grammatical function" }
   ]),
-  o("span", "Span of text with annotation", m, [
+  r("span", "Span of text with annotation", h, [
     { name: "from", documentation: "Start point" },
     { name: "to", documentation: "End point" },
     { name: "type", documentation: "Type of annotation" }
   ]),
-  o(
+  r(
     "interp",
     "Interpretive annotation",
     ["p", "desc"],
@@ -1412,14 +1412,14 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "inst", documentation: "Instance pointer" }
     ]
   ),
-  o(
+  r(
     "interpGrp",
     "Group of interpretations",
     ["interp", "interpGrp"],
     [{ name: "type", documentation: "Type of interpretation group" }]
   ),
   // Transcription (additional)
-  o(
+  r(
     "handShift",
     "Hand shift",
     [],
@@ -1428,17 +1428,17 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "medium", documentation: "Writing medium" }
     ]
   ),
-  o("damage", "Damaged text", m, [
+  r("damage", "Damaged text", h, [
     { name: "type", documentation: "Type of damage" },
     { name: "degree", documentation: "Degree of damage" },
     { name: "agent", documentation: "Cause of damage" }
   ]),
-  o("surplus", "Surplus text", m, [
+  r("surplus", "Surplus text", h, [
     { name: "reason", documentation: "Reason text is surplus" }
   ]),
   // Dictionaries
-  o("entry", "Dictionary entry", ["form", "gramGrp", "sense", "etym", "note", "re"]),
-  o(
+  r("entry", "Dictionary entry", ["form", "gramGrp", "sense", "etym", "note", "re"]),
+  r(
     "form",
     "Form of a word",
     ["orth", "pron", "hyph", "syll", "stress"],
@@ -1450,11 +1450,11 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       }
     ]
   ),
-  o("orth", "Orthographic form", m),
-  o("sense", "Sense of a word", ["def", "cit", "note", "sense", "usg", "xr"]),
-  o("def", "Definition", m),
+  r("orth", "Orthographic form", h),
+  r("sense", "Sense of a word", ["def", "cit", "note", "sense", "usg", "xr"]),
+  r("def", "Definition", h),
   // Title page (for prose template)
-  o("titlePage", "Title page", [
+  r("titlePage", "Title page", [
     "docTitle",
     "byline",
     "docAuthor",
@@ -1464,28 +1464,28 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "epigraph",
     "figure"
   ]),
-  o("docTitle", "Document title on title page", ["titlePart"]),
-  o("titlePart", "Part of a title", m, [
+  r("docTitle", "Document title on title page", ["titlePart"]),
+  r("titlePart", "Part of a title", h, [
     {
       name: "type",
       values: ["main", "sub", "alt", "short", "desc"],
       documentation: "Type of title part"
     }
   ]),
-  o("docAuthor", "Author on title page", m),
-  o("docDate", "Date on title page", m, [
+  r("docAuthor", "Author on title page", h),
+  r("docDate", "Date on title page", h, [
     { name: "when", documentation: "Normalized date" }
   ])
-], Ia = [
+], Wa = [
   // Core manuscript content
-  o("msContents", "Intellectual content of manuscript", [
+  r("msContents", "Intellectual content of manuscript", [
     "summary",
     "msItem",
     "msItemStruct",
     "textLang",
     "p"
   ]),
-  o(
+  r(
     "msItem",
     "Individual work in manuscript",
     [
@@ -1517,7 +1517,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       }
     ]
   ),
-  o("msItemStruct", "Structured description of a manuscript item", [
+  r("msItemStruct", "Structured description of a manuscript item", [
     "locus",
     "author",
     "title",
@@ -1531,37 +1531,37 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "filiation",
     "listBibl"
   ]),
-  o("summary", "Overview of the intellectual content", m),
-  o("incipit", "Opening words of a text", m, [
+  r("summary", "Overview of the intellectual content", h),
+  r("incipit", "Opening words of a text", h, [
     {
       name: "defective",
       values: ["true", "false", "unknown"],
       documentation: "Whether the incipit is defective"
     }
   ]),
-  o("explicit", "Closing words of a text", m, [
+  r("explicit", "Closing words of a text", h, [
     {
       name: "defective",
       values: ["true", "false", "unknown"],
       documentation: "Whether the explicit is defective"
     }
   ]),
-  o("rubric", "Title or heading as given in the manuscript", m),
-  o("finalRubric", "Final title or colophon", m),
-  o("colophon", "Colophon of a manuscript", m),
-  o("filiation", "Information about the manuscript's place in a stemma", m),
-  o("locus", "Reference to a location in a manuscript", m, [
+  r("rubric", "Title or heading as given in the manuscript", h),
+  r("finalRubric", "Final title or colophon", h),
+  r("colophon", "Colophon of a manuscript", h),
+  r("filiation", "Information about the manuscript's place in a stemma", h),
+  r("locus", "Reference to a location in a manuscript", h, [
     { name: "from", documentation: "Starting folio/page" },
     { name: "to", documentation: "Ending folio/page" },
     { name: "scheme", documentation: "Foliation scheme" }
   ]),
-  o("locusGrp", "Group of loci", ["locus"]),
-  o("textLang", "Languages and writing systems of the intellectual content", m, [
+  r("locusGrp", "Group of loci", ["locus"]),
+  r("textLang", "Languages and writing systems of the intellectual content", h, [
     { name: "mainLang", documentation: "Principal language" },
     { name: "otherLangs", documentation: "Other languages" }
   ]),
   // Physical description
-  o("physDesc", "Physical description of the manuscript", [
+  r("physDesc", "Physical description of the manuscript", [
     "p",
     "objectDesc",
     "handDesc",
@@ -1574,23 +1574,23 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "accMat",
     "musicNotation"
   ]),
-  o(
+  r(
     "objectDesc",
     "Description of the physical components",
     ["p", "supportDesc", "layoutDesc"],
     [{ name: "form", documentation: "Form of the object (codex, scroll, etc.)" }]
   ),
-  o(
+  r(
     "supportDesc",
     "Description of the materials",
     ["p", "support", "extent", "foliation", "collation", "condition"],
     [{ name: "material", documentation: "Material (parchment, paper, etc.)" }]
   ),
-  o("support", "Description of the physical support", ["p", "material", "watermark"]),
-  o("material", "Material of the support", m),
-  o("watermark", "Watermark description", m),
-  o("extent", "Size or extent of the manuscript", ["measure", "dimensions", "p"]),
-  o(
+  r("support", "Description of the physical support", ["p", "material", "watermark"]),
+  r("material", "Material of the support", h),
+  r("watermark", "Watermark description", h),
+  r("extent", "Size or extent of the manuscript", ["measure", "dimensions", "p"]),
+  r(
     "dimensions",
     "Dimensions of the object",
     ["height", "width", "depth", "dim"],
@@ -1599,34 +1599,34 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "unit", documentation: "Unit of measurement" }
     ]
   ),
-  o("height", "Height", m, [
+  r("height", "Height", h, [
     { name: "quantity", documentation: "Numeric value" },
     { name: "unit", documentation: "Unit" }
   ]),
-  o("width", "Width", m, [
+  r("width", "Width", h, [
     { name: "quantity", documentation: "Numeric value" },
     { name: "unit", documentation: "Unit" }
   ]),
-  o("depth", "Depth", m, [
+  r("depth", "Depth", h, [
     { name: "quantity", documentation: "Numeric value" },
     { name: "unit", documentation: "Unit" }
   ]),
-  o("dim", "Single dimension", m, [
+  r("dim", "Single dimension", h, [
     { name: "type", documentation: "Type of dimension" }
   ]),
-  o("foliation", "Description of the foliation scheme", m),
-  o("collation", "Description of the quire structure", [
+  r("foliation", "Description of the foliation scheme", h),
+  r("collation", "Description of the quire structure", [
     "p",
     "formula",
     "catchwords",
     "signatures"
   ]),
-  o("formula", "Collation formula", m),
-  o("catchwords", "Description of catchwords", m),
-  o("signatures", "Description of quire signatures", m),
-  o("condition", "Physical condition of the manuscript", ["p"]),
-  o("layoutDesc", "Description of the layout", ["layout", "p", "summary"]),
-  o(
+  r("formula", "Collation formula", h),
+  r("catchwords", "Description of catchwords", h),
+  r("signatures", "Description of quire signatures", h),
+  r("condition", "Physical condition of the manuscript", ["p"]),
+  r("layoutDesc", "Description of the layout", ["layout", "p", "summary"]),
+  r(
     "layout",
     "Description of a single layout scheme",
     ["p"],
@@ -1637,13 +1637,13 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Hand and script description
-  o(
+  r(
     "handDesc",
     "Description of hands used in the manuscript",
     ["handNote", "p", "summary"],
     [{ name: "hands", documentation: "Number of hands" }]
   ),
-  o(
+  r(
     "handNote",
     "Description of a particular hand",
     ["p", "persName", "locus"],
@@ -1654,27 +1654,27 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "scope", values: ["sole", "major", "minor"], documentation: "Extent of the hand" }
     ]
   ),
-  o("scriptDesc", "Description of scripts used", ["scriptNote", "p", "summary"]),
-  o(
+  r("scriptDesc", "Description of scripts used", ["scriptNote", "p", "summary"]),
+  r(
     "scriptNote",
     "Description of a particular script",
     ["p"],
     [{ name: "script", documentation: "Type of script" }]
   ),
-  o("typeDesc", "Description of types used", ["typeNote", "p", "summary"]),
-  o("typeNote", "Description of a particular type", ["p"]),
+  r("typeDesc", "Description of types used", ["typeNote", "p", "summary"]),
+  r("typeNote", "Description of a particular type", ["p"]),
   // Decoration
-  o("decoDesc", "Description of decorative components", ["decoNote", "p", "summary"]),
-  o(
+  r("decoDesc", "Description of decorative components", ["decoNote", "p", "summary"]),
+  r(
     "decoNote",
     "Description of a decorative component",
     ["p", "list"],
     [{ name: "type", documentation: "Type of decoration" }]
   ),
   // Additions and binding
-  o("additions", "Later additions to the manuscript", ["p", "list"]),
-  o("bindingDesc", "Description of the binding", ["binding", "p", "condition", "decoNote"]),
-  o(
+  r("additions", "Later additions to the manuscript", ["p", "list"]),
+  r("bindingDesc", "Description of the binding", ["binding", "p", "condition", "decoNote"]),
+  r(
     "binding",
     "Description of a single binding",
     ["p", "condition", "decoNote"],
@@ -1686,8 +1686,8 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       }
     ]
   ),
-  o("sealDesc", "Description of seals", ["seal", "p", "decoNote"]),
-  o(
+  r("sealDesc", "Description of seals", ["seal", "p", "decoNote"]),
+  r(
     "seal",
     "Description of a single seal",
     ["p", "decoNote"],
@@ -1700,26 +1700,26 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       }
     ]
   ),
-  o("accMat", "Accompanying material", ["p", "list"]),
-  o("musicNotation", "Description of musical notation", ["p", "term"]),
+  r("accMat", "Accompanying material", ["p", "list"]),
+  r("musicNotation", "Description of musical notation", ["p", "term"]),
   // History
-  o("history", "History of the manuscript", [
+  r("history", "History of the manuscript", [
     "p",
     "summary",
     "origin",
     "provenance",
     "acquisition"
   ]),
-  o("origin", "Origin of the manuscript", ["p", "origPlace", "origDate"]),
-  o("origPlace", "Place of origin", m, [
+  r("origin", "Origin of the manuscript", ["p", "origPlace", "origDate"]),
+  r("origPlace", "Place of origin", h, [
     { name: "ref", documentation: "Reference to a place authority" }
   ]),
-  o("origDate", "Date of origin", m, [
+  r("origDate", "Date of origin", h, [
     { name: "when", documentation: "Normalized date" },
     { name: "notBefore", documentation: "Earliest possible date" },
     { name: "notAfter", documentation: "Latest possible date" }
   ]),
-  o(
+  r(
     "provenance",
     "Provenance record",
     ["p"],
@@ -1729,7 +1729,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "notAfter", documentation: "Latest possible date" }
     ]
   ),
-  o(
+  r(
     "acquisition",
     "Acquisition of the manuscript",
     ["p"],
@@ -1740,17 +1740,17 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Additional information
-  o("additional", "Additional information", ["p", "adminInfo", "surrogates", "listBibl"]),
-  o("adminInfo", "Administrative information", [
+  r("additional", "Additional information", ["p", "adminInfo", "surrogates", "listBibl"]),
+  r("adminInfo", "Administrative information", [
     "p",
     "recordHist",
     "availability",
     "custodialHist",
     "note"
   ]),
-  o("recordHist", "Record history", ["p", "source", "change"]),
-  o("custodialHist", "Custodial history", ["custEvent", "p"]),
-  o(
+  r("recordHist", "Record history", ["p", "source", "change"]),
+  r("custodialHist", "Custodial history", ["custEvent", "p"]),
+  r(
     "custEvent",
     "Custodial event",
     ["p"],
@@ -1759,21 +1759,21 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "when", documentation: "Date of event" }
     ]
   ),
-  o("surrogates", "Information about surrogates", ["p", "bibl", "listBibl"]),
+  r("surrogates", "Information about surrogates", ["p", "bibl", "listBibl"]),
   // Identifier extensions
-  o("institution", "Institution holding the manuscript", m),
-  o("repository", "Repository holding the manuscript", m),
-  o("collection", "Collection containing the manuscript", m),
-  o(
+  r("institution", "Institution holding the manuscript", h),
+  r("repository", "Repository holding the manuscript", h),
+  r("collection", "Collection containing the manuscript", h),
+  r(
     "altIdentifier",
     "Alternative identifier",
     ["settlement", "institution", "repository", "collection", "idno", "note"],
     [{ name: "type", documentation: "Type of identifier" }]
   ),
-  o("msName", "Alternative name for the manuscript", m),
+  r("msName", "Alternative name for the manuscript", h),
   // Bibliographic extensions
-  o("listBibl", "List of bibliographic references", ["bibl", "biblStruct", "listBibl", "head"]),
-  o("biblStruct", "Structured bibliographic reference", [
+  r("listBibl", "List of bibliographic references", ["bibl", "biblStruct", "listBibl", "head"]),
+  r("biblStruct", "Structured bibliographic reference", [
     "analytic",
     "monogr",
     "series",
@@ -1781,7 +1781,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "idno",
     "relatedItem"
   ]),
-  o("analytic", "Analytic level (article, chapter)", [
+  r("analytic", "Analytic level (article, chapter)", [
     "author",
     "editor",
     "respStmt",
@@ -1789,7 +1789,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "date",
     "idno"
   ]),
-  o("monogr", "Monographic level (book, journal)", [
+  r("monogr", "Monographic level (book, journal)", [
     "author",
     "editor",
     "respStmt",
@@ -1800,15 +1800,15 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "extent",
     "idno"
   ]),
-  o("series", "Series statement", ["title", "biblScope", "idno", "respStmt", "editor"]),
-  o("imprint", "Publication information", ["publisher", "pubPlace", "date", "biblScope"]),
-  o("biblScope", "Scope of bibliographic reference", m, [
+  r("series", "Series statement", ["title", "biblScope", "idno", "respStmt", "editor"]),
+  r("imprint", "Publication information", ["publisher", "pubPlace", "date", "biblScope"]),
+  r("biblScope", "Scope of bibliographic reference", h, [
     { name: "unit", documentation: "Unit (page, volume, issue)" },
     { name: "from", documentation: "Starting value" },
     { name: "to", documentation: "Ending value" }
   ]),
-  o("edition", "Edition statement", m),
-  o("biblFull", "Full bibliographic description", [
+  r("edition", "Edition statement", h),
+  r("biblFull", "Full bibliographic description", [
     "titleStmt",
     "editionStmt",
     "extent",
@@ -1817,7 +1817,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "notesStmt",
     "sourceDesc"
   ]),
-  o(
+  r(
     "relatedItem",
     "Related item",
     ["bibl", "biblStruct", "biblFull", "p"],
@@ -1826,34 +1826,34 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "target", documentation: "Target of relationship" }
     ]
   )
-], ja = [
+], Va = [
   // Abstract and creation
-  o("abstract", "Summary of the content", ["p", ...m]),
-  o("creation", "Information about creation", [
+  r("abstract", "Summary of the content", ["p", ...h]),
+  r("creation", "Information about creation", [
     "date",
     "placeName",
     "persName",
     "p",
-    ...m
+    ...h
   ]),
   // Language usage
-  o("langUsage", "Languages used in the text", ["language", "p"]),
-  o("language", "Language used", m, [
+  r("langUsage", "Languages used in the text", ["language", "p"]),
+  r("language", "Language used", h, [
     { name: "ident", documentation: "Language code" },
     { name: "usage", documentation: "Approximate percentage" }
   ]),
   // Text classification
-  o("textClass", "Text classification", ["keywords", "classCode", "catRef"]),
-  o(
+  r("textClass", "Text classification", ["keywords", "classCode", "catRef"]),
+  r(
     "keywords",
     "Keywords",
     ["term", "list"],
     [{ name: "scheme", documentation: "Scheme of keywords" }]
   ),
-  o("classCode", "Classification code", m, [
+  r("classCode", "Classification code", h, [
     { name: "scheme", documentation: "Classification scheme" }
   ]),
-  o(
+  r(
     "catRef",
     "Category reference",
     [],
@@ -1862,18 +1862,18 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "scheme", documentation: "Classification scheme" }
     ]
   ),
-  o("taxonomy", "Taxonomy definition", ["category", "taxonomy", "desc", "bibl"]),
-  o(
+  r("taxonomy", "Taxonomy definition", ["category", "taxonomy", "desc", "bibl"]),
+  r(
     "category",
     "Category in a taxonomy",
     ["catDesc", "category"],
     [{ name: "xml:id", documentation: "Category identifier" }]
   ),
-  o("catDesc", "Category description", m),
-  o("classDecl", "Classification declarations", ["taxonomy"]),
+  r("catDesc", "Category description", h),
+  r("classDecl", "Classification declarations", ["taxonomy"]),
   // Tags declaration
-  o("tagsDecl", "Tags declaration", ["rendition", "namespace", "tagUsage"]),
-  o(
+  r("tagsDecl", "Tags declaration", ["rendition", "namespace", "tagUsage"]),
+  r(
     "tagUsage",
     "Usage information for an element",
     [],
@@ -1882,20 +1882,20 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "occurs", documentation: "Number of occurrences" }
     ]
   ),
-  o("rendition", "Rendition information", m, [
+  r("rendition", "Rendition information", h, [
     { name: "xml:id", documentation: "Rendition identifier" },
     { name: "scheme", documentation: "Rendition scheme (css, xslfo)" },
     { name: "scope", documentation: "Scope (selector)" }
   ]),
-  o(
+  r(
     "namespace",
     "Namespace declaration",
     ["tagUsage"],
     [{ name: "name", documentation: "Namespace URI" }]
   ),
   // References declaration
-  o("refsDecl", "References declaration", ["cRefPattern", "refState", "p"]),
-  o(
+  r("refsDecl", "References declaration", ["cRefPattern", "refState", "p"]),
+  r(
     "cRefPattern",
     "Canonical reference pattern",
     ["p"],
@@ -1904,7 +1904,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "replacementPattern", documentation: "Replacement XPath" }
     ]
   ),
-  o(
+  r(
     "refState",
     "Reference state",
     [],
@@ -1915,10 +1915,10 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Project description
-  o("projectDesc", "Project description", ["p"]),
-  o("samplingDecl", "Sampling declaration", ["p"]),
+  r("projectDesc", "Project description", ["p"]),
+  r("samplingDecl", "Sampling declaration", ["p"]),
   // Editorial declaration
-  o("editorialDecl", "Editorial declaration", [
+  r("editorialDecl", "Editorial declaration", [
     "p",
     "correction",
     "normalization",
@@ -1929,7 +1929,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "interpretation",
     "punctuation"
   ]),
-  o(
+  r(
     "correction",
     "Correction principles",
     ["p"],
@@ -1942,7 +1942,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "method", values: ["silent", "markup"], documentation: "Correction method" }
     ]
   ),
-  o(
+  r(
     "normalization",
     "Normalization principles",
     ["p"],
@@ -1951,13 +1951,13 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "source", documentation: "Authority for normalization" }
     ]
   ),
-  o(
+  r(
     "quotation",
     "Quotation handling",
     ["p"],
     [{ name: "marks", values: ["none", "some", "all"], documentation: "Quotation marks handling" }]
   ),
-  o(
+  r(
     "hyphenation",
     "Hyphenation handling",
     ["p"],
@@ -1969,10 +1969,10 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       }
     ]
   ),
-  o("segmentation", "Segmentation principles", ["p"]),
-  o("stdVals", "Standard values", ["p"]),
-  o("interpretation", "Interpretation principles", ["p"]),
-  o(
+  r("segmentation", "Segmentation principles", ["p"]),
+  r("stdVals", "Standard values", ["p"]),
+  r("interpretation", "Interpretation principles", ["p"]),
+  r(
     "punctuation",
     "Punctuation handling",
     ["p"],
@@ -1982,8 +1982,8 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Application info
-  o("appInfo", "Application information", ["application"]),
-  o(
+  r("appInfo", "Application information", ["application"]),
+  r(
     "application",
     "Application used",
     ["label", "p"],
@@ -1994,24 +1994,24 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // XenoData
-  o("xenoData", "Non-TEI metadata", m),
+  r("xenoData", "Non-TEI metadata", h),
   // Statement groups
-  o("editionStmt", "Edition statement", ["edition", "p", "respStmt"]),
-  o("seriesStmt", "Series statement", ["title", "idno", "respStmt", "biblScope", "p"]),
-  o("notesStmt", "Notes statement", ["note", "relatedItem"]),
+  r("editionStmt", "Edition statement", ["edition", "p", "respStmt"]),
+  r("seriesStmt", "Series statement", ["title", "idno", "respStmt", "biblScope", "p"]),
+  r("notesStmt", "Notes statement", ["note", "relatedItem"]),
   // Misc header elements
-  o("funder", "Funding body", m, [
+  r("funder", "Funding body", h, [
     { name: "ref", documentation: "Reference to funder record" }
   ]),
-  o("principal", "Principal researcher", m, [
+  r("principal", "Principal researcher", h, [
     { name: "ref", documentation: "Reference to person record" }
   ]),
-  o("sponsor", "Sponsoring organization", m, [
+  r("sponsor", "Sponsoring organization", h, [
     { name: "ref", documentation: "Reference to org record" }
   ]),
-  o("authority", "Release authority", m),
-  o("distributor", "Distributor", m),
-  o("address", "Postal or electronic address", [
+  r("authority", "Release authority", h),
+  r("distributor", "Distributor", h),
+  r("address", "Postal or electronic address", [
     "addrLine",
     "street",
     "postCode",
@@ -2021,89 +2021,89 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "country",
     "name"
   ]),
-  o("addrLine", "Address line", m),
-  o("street", "Street address", m),
-  o("postCode", "Postal code", m),
-  o("postBox", "Post office box", m)
-], La = [
+  r("addrLine", "Address line", h),
+  r("street", "Street address", h),
+  r("postCode", "Postal code", h),
+  r("postBox", "Post office box", h)
+], Ha = [
   // Person components
-  o(
+  r(
     "birth",
     "Birth information",
-    ["date", "placeName", "p", ...m],
+    ["date", "placeName", "p", ...h],
     [
       { name: "when", documentation: "Date of birth" },
       { name: "notBefore", documentation: "Earliest possible date" },
       { name: "notAfter", documentation: "Latest possible date" }
     ]
   ),
-  o(
+  r(
     "death",
     "Death information",
-    ["date", "placeName", "p", ...m],
+    ["date", "placeName", "p", ...h],
     [
       { name: "when", documentation: "Date of death" },
       { name: "notBefore", documentation: "Earliest possible date" },
       { name: "notAfter", documentation: "Latest possible date" }
     ]
   ),
-  o(
+  r(
     "floruit",
     "Floruit period",
-    ["date", "p", ...m],
+    ["date", "p", ...h],
     [
       { name: "when", documentation: "Floruit date" },
       { name: "notBefore", documentation: "Earliest possible date" },
       { name: "notAfter", documentation: "Latest possible date" }
     ]
   ),
-  o(
+  r(
     "residence",
     "Place of residence",
-    ["placeName", "p", ...m],
+    ["placeName", "p", ...h],
     [
       { name: "from", documentation: "Start of residence" },
       { name: "to", documentation: "End of residence" }
     ]
   ),
-  o(
+  r(
     "affiliation",
     "Organizational affiliation",
-    ["orgName", "p", ...m],
+    ["orgName", "p", ...h],
     [
       { name: "from", documentation: "Start of affiliation" },
       { name: "to", documentation: "End of affiliation" }
     ]
   ),
-  o(
+  r(
     "education",
     "Education information",
-    ["p", ...m],
+    ["p", ...h],
     [
       { name: "from", documentation: "Start date" },
       { name: "to", documentation: "End date" }
     ]
   ),
-  o("faith", "Religious faith", ["p", ...m]),
-  o("langKnowledge", "Language knowledge", ["langKnown", "p"]),
-  o("langKnown", "Known language", m, [
+  r("faith", "Religious faith", ["p", ...h]),
+  r("langKnowledge", "Language knowledge", ["langKnown", "p"]),
+  r("langKnown", "Known language", h, [
     { name: "tag", documentation: "Language tag" },
     { name: "level", documentation: "Proficiency level" }
   ]),
-  o(
+  r(
     "nationality",
     "Nationality",
-    ["p", ...m],
+    ["p", ...h],
     [
       { name: "key", documentation: "Nationality code" },
       { name: "from", documentation: "Start date" },
       { name: "to", documentation: "End date" }
     ]
   ),
-  o(
+  r(
     "occupation",
     "Occupation",
-    ["p", ...m],
+    ["p", ...h],
     [
       { name: "scheme", documentation: "Occupation scheme" },
       { name: "code", documentation: "Occupation code" },
@@ -2111,24 +2111,24 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "to", documentation: "End date" }
     ]
   ),
-  o("sex", "Sex", m, [{ name: "value", documentation: "Sex value" }]),
-  o("age", "Age", m, [{ name: "value", documentation: "Numeric age" }]),
-  o(
+  r("sex", "Sex", h, [{ name: "value", documentation: "Sex value" }]),
+  r("age", "Age", h, [{ name: "value", documentation: "Numeric age" }]),
+  r(
     "socecStatus",
     "Socio-economic status",
-    ["p", ...m],
+    ["p", ...h],
     [
       { name: "scheme", documentation: "Status scheme" },
       { name: "code", documentation: "Status code" }
     ]
   ),
-  o(
+  r(
     "trait",
     "Trait or characteristic",
     ["p", "label", "desc"],
     [{ name: "type", documentation: "Type of trait" }]
   ),
-  o(
+  r(
     "state",
     "State or status",
     ["p", "label", "desc"],
@@ -2139,16 +2139,16 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Person name components
-  o("genName", "Generational component (Jr., III)", m),
-  o("roleName", "Role or position", m, [
+  r("genName", "Generational component (Jr., III)", h),
+  r("roleName", "Role or position", h, [
     { name: "type", documentation: "Type of role" }
   ]),
-  o("addName", "Additional name", m, [
+  r("addName", "Additional name", h, [
     { name: "type", documentation: "Type of additional name" }
   ]),
-  o("nameLink", "Connecting element in a name", m),
+  r("nameLink", "Connecting element in a name", h),
   // Groups
-  o(
+  r(
     "personGrp",
     "Group of persons",
     ["persName", "occupation", "sex", "age", "p"],
@@ -2159,7 +2159,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Place components
-  o("location", "Location of a place", [
+  r("location", "Location of a place", [
     "geo",
     "address",
     "placeName",
@@ -2168,17 +2168,17 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "settlement",
     "p"
   ]),
-  o("geo", "Geographic coordinates", m, [
+  r("geo", "Geographic coordinates", h, [
     { name: "decls", documentation: "Coordinate reference system" }
   ]),
-  o("bloc", "Bloc or supranational grouping", m),
-  o("geogName", "Geographic name", m, [
+  r("bloc", "Bloc or supranational grouping", h),
+  r("geogName", "Geographic name", h, [
     { name: "type", documentation: "Type of geographic feature" }
   ]),
-  o("geogFeat", "Geographic feature", m),
-  o("climate", "Climate description", ["p", "ab"]),
-  o("terrain", "Terrain description", ["p", "ab"]),
-  o(
+  r("geogFeat", "Geographic feature", h),
+  r("climate", "Climate description", ["p", "ab"]),
+  r("terrain", "Terrain description", ["p", "ab"]),
+  r(
     "population",
     "Population information",
     ["p", "ab"],
@@ -2188,7 +2188,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   ),
   // Relations
-  o(
+  r(
     "relation",
     "Relationship between entities",
     [],
@@ -2200,13 +2200,13 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "mutual", documentation: "Mutual participants" }
     ]
   ),
-  o(
+  r(
     "relationGrp",
     "Group of relations",
     ["relation", "relationGrp", "desc"],
     [{ name: "type", documentation: "Type of relation group" }]
   ),
-  o("listRelation", "List of relations", [
+  r("listRelation", "List of relations", [
     "relation",
     "relationGrp",
     "listRelation",
@@ -2214,9 +2214,9 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "desc"
   ]),
   // Event description
-  o("desc", "Description", m),
+  r("desc", "Description", h),
   // Setting
-  o("setting", "Setting description", [
+  r("setting", "Setting description", [
     "p",
     "name",
     "placeName",
@@ -2225,30 +2225,30 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     "locale",
     "activity"
   ]),
-  o("time", "Time reference", m, [{ name: "when", documentation: "Normalized time" }]),
-  o("locale", "Locale description", m),
-  o("activity", "Activity description", m)
-], Ra = [
+  r("time", "Time reference", h, [{ name: "when", documentation: "Normalized time" }]),
+  r("locale", "Locale description", h),
+  r("activity", "Activity description", h)
+], Ya = [
   // Witness list
-  o("listWit", "List of witnesses", ["witness", "listWit", "head"]),
-  o(
+  r("listWit", "List of witnesses", ["witness", "listWit", "head"]),
+  r(
     "witness",
     "Witness description",
-    ["bibl", "biblStruct", "msDesc", "p", ...m],
+    ["bibl", "biblStruct", "msDesc", "p", ...h],
     [{ name: "xml:id", documentation: 'Witness identifier (e.g., "A", "B")' }]
   ),
   // Apparatus extensions
-  o(
+  r(
     "rdgGrp",
     "Group of readings",
     ["rdg", "rdgGrp", "note"],
     [{ name: "type", documentation: "Type of reading group" }]
   ),
-  o("lacunaStart", "Start of lacuna", [], [{ name: "wit", documentation: "Witness(es)" }]),
-  o("lacunaEnd", "End of lacuna", [], [{ name: "wit", documentation: "Witness(es)" }]),
-  o("witStart", "Start of witness reading", [], [{ name: "wit", documentation: "Witness" }]),
-  o("witEnd", "End of witness reading", [], [{ name: "wit", documentation: "Witness" }]),
-  o(
+  r("lacunaStart", "Start of lacuna", [], [{ name: "wit", documentation: "Witness(es)" }]),
+  r("lacunaEnd", "End of lacuna", [], [{ name: "wit", documentation: "Witness(es)" }]),
+  r("witStart", "Start of witness reading", [], [{ name: "wit", documentation: "Witness" }]),
+  r("witEnd", "End of witness reading", [], [{ name: "wit", documentation: "Witness" }]),
+  r(
     "variantEncoding",
     "Variant encoding method",
     [],
@@ -2265,8 +2265,8 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       }
     ]
   )
-], Oa = [
-  o(
+], Ka = [
+  r(
     "link",
     "Association between elements",
     [],
@@ -2275,13 +2275,13 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "type", documentation: "Type of link" }
     ]
   ),
-  o(
+  r(
     "linkGrp",
     "Group of links",
     ["link", "linkGrp"],
     [{ name: "type", documentation: "Type of link group" }]
   ),
-  o(
+  r(
     "join",
     "Join elements",
     [],
@@ -2290,13 +2290,13 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "result", documentation: "Result element type" }
     ]
   ),
-  o(
+  r(
     "joinGrp",
     "Group of joins",
     ["join", "joinGrp"],
     [{ name: "result", documentation: "Result element type" }]
   ),
-  o(
+  r(
     "alt",
     "Alternation",
     [],
@@ -2306,13 +2306,13 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "weights", documentation: "Weights for alternatives" }
     ]
   ),
-  o(
+  r(
     "altGrp",
     "Group of alternations",
     ["alt", "altGrp"],
     [{ name: "mode", values: ["excl", "incl"], documentation: "Exclusion or inclusion" }]
   ),
-  o(
+  r(
     "timeline",
     "Timeline",
     ["when"],
@@ -2321,7 +2321,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "unit", documentation: "Time unit" }
     ]
   ),
-  o(
+  r(
     "when",
     "Point in time",
     [],
@@ -2332,39 +2332,39 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "unit", documentation: "Time unit" }
     ]
   )
-], Pa = [
-  o(
+], Za = [
+  r(
     "spanGrp",
     "Group of spans",
     ["span", "spanGrp"],
     [{ name: "type", documentation: "Type of span group" }]
   )
-], za = [
-  o("surfaceGrp", "Group of surfaces", ["surface", "surfaceGrp"]),
-  o("line", "Line on a surface", m, [
+], Qa = [
+  r("surfaceGrp", "Group of surfaces", ["surface", "surfaceGrp"]),
+  r("line", "Line on a surface", h, [
     { name: "ulx", documentation: "Upper left x" },
     { name: "uly", documentation: "Upper left y" },
     { name: "lrx", documentation: "Lower right x" },
     { name: "lry", documentation: "Lower right y" }
   ]),
-  o("path", "SVG path for zone shape", [], [{ name: "points", documentation: "SVG path data" }]),
-  o(
+  r("path", "SVG path for zone shape", [], [{ name: "points", documentation: "SVG path data" }]),
+  r(
     "mod",
     "Modification (add, del, subst)",
-    ["add", "del", "unclear", ...m],
+    ["add", "del", "unclear", ...h],
     [{ name: "type", documentation: "Type of modification" }]
   ),
-  o("redo", "Reinstatement of deleted text", m, [
+  r("redo", "Reinstatement of deleted text", h, [
     { name: "target", documentation: "What is reinstated" }
   ]),
-  o("undo", "Cancellation of an addition", m, [
+  r("undo", "Cancellation of an addition", h, [
     { name: "target", documentation: "What is undone" }
   ]),
-  o("retrace", "Retracing of text", m),
-  o("restore", "Restoration of text", m, [
+  r("retrace", "Retracing of text", h),
+  r("restore", "Restoration of text", h, [
     { name: "type", documentation: "Type of restoration" }
   ]),
-  o(
+  r(
     "space",
     "Significant space",
     [],
@@ -2374,57 +2374,57 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "dim", values: ["horizontal", "vertical"], documentation: "Direction" }
     ]
   ),
-  o("metamark", "Mark in the source not part of content", m, [
+  r("metamark", "Mark in the source not part of content", h, [
     { name: "function", documentation: "Function of metamark" },
     { name: "place", documentation: "Location of metamark" },
     { name: "target", documentation: "What it refers to" }
   ]),
-  o(
+  r(
     "transpose",
     "Transposition of elements",
     ["ptr"],
     [{ name: "type", documentation: "Type of transposition" }]
   ),
-  o("transposition", "Group of transpositions", ["transpose"]),
-  o("listTranspose", "List of transpositions", ["transpose", "listTranspose"]),
-  o("listChange", "List of changes", ["change", "listChange"])
-], qa = [
-  o("charDecl", "Character declarations", ["char", "glyph", "desc"]),
-  o(
+  r("transposition", "Group of transpositions", ["transpose"]),
+  r("listTranspose", "List of transpositions", ["transpose", "listTranspose"]),
+  r("listChange", "List of changes", ["change", "listChange"])
+], Ja = [
+  r("charDecl", "Character declarations", ["char", "glyph", "desc"]),
+  r(
     "char",
     "Character definition",
     ["charName", "charProp", "mapping", "figure", "note", "desc"],
     [{ name: "xml:id", documentation: "Character identifier" }]
   ),
-  o("charName", "Character name", m),
-  o("charProp", "Character property", ["unicodeName", "localName", "value"]),
-  o("unicodeName", "Unicode property name", m),
-  o("localName", "Local property name", m),
-  o("value", "Property value", m),
-  o("g", "Special character reference", m, [
+  r("charName", "Character name", h),
+  r("charProp", "Character property", ["unicodeName", "localName", "value"]),
+  r("unicodeName", "Unicode property name", h),
+  r("localName", "Local property name", h),
+  r("value", "Property value", h),
+  r("g", "Special character reference", h, [
     { name: "ref", documentation: "Reference to character definition" }
   ]),
-  o(
+  r(
     "glyph",
     "Glyph definition",
     ["glyphName", "charProp", "mapping", "figure", "note", "desc"],
     [{ name: "xml:id", documentation: "Glyph identifier" }]
   ),
-  o("glyphName", "Glyph name", m),
-  o("mapping", "Character mapping", m, [
+  r("glyphName", "Glyph name", h),
+  r("mapping", "Character mapping", h, [
     { name: "type", documentation: "Type of mapping" }
   ])
-], Ma = [
-  o("caesura", "Metrical pause", []),
-  o("rhyme", "Rhyming element", m, [
+], ei = [
+  r("caesura", "Metrical pause", []),
+  r("rhyme", "Rhyming element", h, [
     { name: "label", documentation: "Rhyme scheme label" },
     { name: "type", documentation: "Type of rhyme" }
   ]),
-  o("metSym", "Metrical symbol", m, [
+  r("metSym", "Metrical symbol", h, [
     { name: "value", documentation: "Symbol value" },
     { name: "terminal", values: ["true", "false"], documentation: "Terminal symbol" }
   ]),
-  o(
+  r(
     "metDecl",
     "Metrical declaration",
     ["metSym", "p"],
@@ -2433,11 +2433,11 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "pattern", documentation: "Metrical pattern" }
     ]
   )
-], _a = [
-  o(
+], ti = [
+  r(
     "u",
     "Utterance",
-    [...m, "pause", "vocal", "kinesic", "incident"],
+    [...h, "pause", "vocal", "kinesic", "incident"],
     [
       { name: "who", documentation: "Speaker" },
       {
@@ -2447,7 +2447,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       }
     ]
   ),
-  o(
+  r(
     "pause",
     "Pause in speech",
     [],
@@ -2456,22 +2456,22 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "type", documentation: "Type of pause" }
     ]
   ),
-  o("vocal", "Vocalization", m, [
+  r("vocal", "Vocalization", h, [
     { name: "type", documentation: "Type (e.g., cough, laugh)" },
     { name: "who", documentation: "Who made the sound" }
   ]),
-  o("kinesic", "Kinesic movement", m, [
+  r("kinesic", "Kinesic movement", h, [
     { name: "type", documentation: "Type of movement" },
     { name: "who", documentation: "Who made the movement" }
   ]),
-  o("incident", "External event", m, [
+  r("incident", "External event", h, [
     { name: "type", documentation: "Type of incident" }
   ]),
-  o("writing", "Written material in spoken text", m, [
+  r("writing", "Written material in spoken text", h, [
     { name: "type", documentation: "Type of writing" },
     { name: "who", documentation: "Who wrote it" }
   ]),
-  o(
+  r(
     "shift",
     "Shift in vocal quality",
     [],
@@ -2480,8 +2480,8 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "new", documentation: "New value" }
     ]
   ),
-  o("broadcast", "Broadcast metadata", ["p", "bibl", "recording"]),
-  o(
+  r("broadcast", "Broadcast metadata", ["p", "bibl", "recording"]),
+  r(
     "recording",
     "Recording metadata",
     ["p", "date", "respStmt", "equipment"],
@@ -2490,19 +2490,19 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "dur", documentation: "Duration" }
     ]
   ),
-  o("equipment", "Recording equipment", ["p"]),
-  o("scriptStmt", "Script statement", ["p", "bibl"])
-], Xa = [
-  o("formula", "Mathematical formula", m, [
+  r("equipment", "Recording equipment", ["p"]),
+  r("scriptStmt", "Script statement", ["p", "bibl"])
+], ni = [
+  r("formula", "Mathematical formula", h, [
     { name: "notation", documentation: "Notation system (e.g., TeX, MathML)" }
   ]),
-  o(
+  r(
     "notatedMusic",
     "Notated music",
     ["graphic", "binaryObject", "ptr"],
     [{ name: "type", documentation: "Notation type" }]
   ),
-  o(
+  r(
     "binaryObject",
     "Binary data",
     [],
@@ -2511,7 +2511,7 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
       { name: "encoding", documentation: "Encoding (e.g., base64)" }
     ]
   ),
-  o(
+  r(
     "media",
     "Media object",
     [],
@@ -2523,136 +2523,137 @@ const Na = ["fileDesc", "encodingDesc", "profileDesc", "revisionDesc", "xenoData
     ]
   )
 ];
-let it = null;
-function Ba() {
-  return it || (it = import("./browser-chunks/teiP5Generated-BeMH88Gv.js").catch((e) => {
-    throw it = null, e;
-  })), it;
+let lt = null;
+function ai() {
+  return lt || (lt = import("./browser-chunks/teiP5Generated-BeMH88Gv.js").catch((e) => {
+    throw lt = null, e;
+  })), lt;
 }
-let rt = null;
-async function Ga() {
-  if (rt) return rt;
-  const e = await Ba();
-  return rt = e.TEI_P5_ELEMENTS.map((t) => ({
+let ct = null;
+async function ii() {
+  if (ct) return ct;
+  const e = await ai();
+  return ct = e.TEI_P5_ELEMENTS.map((t) => ({
     name: t.name,
     documentation: t.documentation,
     children: t.children,
     attributes: e.getElementAttributes(t.name)
-  })), rt;
+  })), ct;
 }
-const wn = { type: "empty", minOccurs: 0, maxOccurs: 0 }, Ye = (e) => e ? e.split(" ").filter(Boolean) : [];
-let bt = null;
-function Fa() {
-  if (bt) return bt;
-  const e = new Map(yn.map((r) => [r.name, r])), t = Object.keys(Ft), n = new Set(va), a = new Set(wa), i = t.map((r) => {
-    const s = e.get(r), l = new Set(Ye(xa[ya[r]])), c = new Map((s?.attributes ?? []).map((g) => [g.name, g])), u = new Set(Ye(ka[Ft[r]])), d = new Set(Ye($a[r])), p = Array.from(u).map((g) => {
-      const b = { ...c.get(g) ?? { name: g } };
-      d.has(g) && (b.required = !0);
-      const f = Ea[`${r} ${g}`];
-      if (f !== void 0) {
-        const $ = f.startsWith("~");
-        b.values = Ye($ ? f.slice(1) : f), $ && (b.valuesTokenized = !0);
-      } else b.values && (b.valuesOpen = !0);
-      return b;
-    }), h = n.has(r);
+const Cn = { type: "empty", minOccurs: 0, maxOccurs: 0 }, et = (e) => e ? e.split(" ").filter(Boolean) : [];
+let vt = null;
+function oi() {
+  if (vt) return vt;
+  const e = new Map(An.map((o) => [o.name, o])), t = Object.keys(Kt), n = new Set(qa), a = new Set(Oa), i = t.map((o) => {
+    const s = e.get(o), c = new Set(et(La[ja[o]])), l = new Map((s?.attributes ?? []).map((g) => [g.name, g])), d = new Set(et(Pa[Kt[o]])), u = new Set(et(za[o])), p = Array.from(d).map((g) => {
+      const f = { ...l.get(g) ?? { name: g } };
+      u.has(g) && (f.required = !0);
+      const b = Ma[`${o} ${g}`];
+      if (b !== void 0) {
+        const x = b.startsWith("~");
+        f.values = et(x ? b.slice(1) : b), x && (f.valuesTokenized = !0);
+      } else f.values && (f.valuesOpen = !0);
+      return f;
+    }), m = n.has(o);
     return {
-      name: r,
-      documentation: s?.documentation || Sa[r] || void 0,
-      children: Array.from(l).sort(),
+      name: o,
+      documentation: s?.documentation || _a[o] || void 0,
+      children: Array.from(c).sort(),
       attributes: p,
-      ...h ? { openContent: !0 } : { childrenComplete: !0 },
-      ...a.has(r) && l.size === 0 ? { contentModel: wn } : {}
+      ...m ? { openContent: !0 } : { childrenComplete: !0 },
+      ...a.has(o) && c.size === 0 ? { contentModel: Cn } : {}
     };
   });
-  return bt = i, i;
+  return vt = i, i;
 }
-async function Ua() {
-  const e = await Ga(), t = await import("./browser-chunks/teiAllOfficial-cX8rmLlx.js"), n = /* @__PURE__ */ new Map();
+async function si() {
+  const e = await ii(), t = await import("./browser-chunks/teiAllOfficial-cX8rmLlx.js"), n = /* @__PURE__ */ new Map();
   for (const s of e)
     n.set(s.name, s);
   const a = [
-    yn,
-    Da,
-    Ia,
-    ja,
-    La,
-    Ra,
-    Oa,
-    Pa,
-    za,
-    qa,
-    Ma,
-    _a,
-    Xa,
-    ba
+    An,
+    Ua,
+    Wa,
+    Va,
+    Ha,
+    Ya,
+    Ka,
+    Za,
+    Qa,
+    Ja,
+    ei,
+    ti,
+    ni,
+    Ra
   ];
   for (const s of a)
-    for (const l of s) {
-      const c = n.get(l.name);
-      if (c) {
-        const u = Wa(l.children, c.children), d = Ha(c.attributes ?? [], l.attributes ?? []);
-        n.set(l.name, {
-          ...c,
-          documentation: l.documentation || c.documentation,
-          children: u,
-          attributes: d
+    for (const c of s) {
+      const l = n.get(c.name);
+      if (l) {
+        const d = ri(c.children, l.children), u = li(l.attributes ?? [], c.attributes ?? []);
+        n.set(c.name, {
+          ...l,
+          documentation: c.documentation || l.documentation,
+          children: d,
+          attributes: u
         });
       }
     }
-  const i = new Set(t.TEI_ALL_OPEN), r = new Set(t.TEI_ALL_EMPTY);
+  const i = new Set(t.TEI_ALL_OPEN), o = new Set(t.TEI_ALL_EMPTY);
   return Array.from(n.values()).map((s) => {
     if (i.has(s.name)) return { ...s, openContent: !0 };
-    const l = t.TEI_ALL_CHILDREN[s.name];
-    if (l === void 0) return s;
-    const c = Ye(t.TEI_ALL_CHILD_LISTS[l]);
+    const c = t.TEI_ALL_CHILDREN[s.name];
+    if (c === void 0) return s;
+    const l = et(t.TEI_ALL_CHILD_LISTS[c]);
     return {
       ...s,
-      children: c,
+      children: l,
       childrenComplete: !0,
-      ...r.has(s.name) ? { contentModel: wn } : {}
+      ...o.has(s.name) ? { contentModel: Cn } : {}
     };
   });
 }
-function Wa(e, t) {
+function ri(e, t) {
   if (!(!e && !t))
     return e ? t ? [.../* @__PURE__ */ new Set([...e, ...t])] : e : t;
 }
-function Ha(e, t) {
+function li(e, t) {
   const n = new Set(e.map((i) => i.name)), a = [...e];
   for (const i of t)
     n.has(i.name) || a.push(i);
   return a;
 }
-const ke = {
+const Se = {
   ANY_TYPE: 0,
   NUMBER_TYPE: 1,
   STRING_TYPE: 2,
   BOOLEAN_TYPE: 3,
   ORDERED_NODE_SNAPSHOT_TYPE: 7
-}, Me = {
+}, Ce = {
   ELEMENT_NODE: 1,
+  ATTRIBUTE_NODE: 2,
   TEXT_NODE: 3,
   CDATA_SECTION_NODE: 4
-}, Va = 4;
-function Ya() {
+}, ci = 4;
+function di() {
   let e;
   return {
     name: "browser",
     parseXml: (t) => new DOMParser().parseFromString(t, "application/xml"),
     serializeXml: (t) => new XMLSerializer().serializeToString(t),
-    evaluateXPath1: (t, n, a, i, r) => t.evaluate(n, a, i, r, null),
+    evaluateXPath1: (t, n, a, i, o) => t.evaluate(n, a, i, o, null),
     compilesXPath1(t, n) {
       if (typeof document > "u" || typeof document.createExpression != "function")
         return null;
-      const a = (i, r) => {
+      const a = (i, o) => {
         try {
-          return document.createExpression(i, r), !0;
+          return document.createExpression(i, o), !0;
         } catch {
           return !1;
         }
       };
       if (e === void 0) {
-        const i = (r) => r === "tei" ? "http://www.tei-c.org/ns/1.0" : null;
+        const i = (o) => o === "tei" ? "http://www.tei-c.org/ns/1.0" : null;
         e = a("tei:a[@b]", i) && !a("a b", i);
       }
       return e ? a(t, n) : null;
@@ -2660,42 +2661,42 @@ function Ya() {
     createXPath2DomFacade: () => null
   };
 }
-let xt = null;
-function et() {
-  return xt || (xt = Ya()), xt;
+let kt = null;
+function ot() {
+  return kt || (kt = di()), kt;
 }
-function he(e) {
-  return et().parseXml(e);
+function xe(e) {
+  return ot().parseXml(e);
 }
-function we(e) {
+function ke(e) {
   return e.getElementsByTagNameNS("*", "parsererror")[0] ?? null;
 }
-const de = "http://relaxng.org/ns/structure/1.0", vn = "http://www.tei-c.org/ns/1.0", Ka = 500, Za = 2e5;
-let At = 0;
-function Pt(e) {
-  return e.size >= Ka || At <= 0 ? !1 : (At--, !0);
+const fe = "http://relaxng.org/ns/structure/1.0", Dn = "http://www.tei-c.org/ns/1.0", ui = 500, pi = 2e5;
+let jt = 0;
+function Xt(e) {
+  return e.size >= ui || jt <= 0 ? !1 : (jt--, !0);
 }
-const Qa = { type: "empty", minOccurs: 0, maxOccurs: 0 };
-function ft(e) {
+const mi = { type: "empty", minOccurs: 0, maxOccurs: 0 };
+function wt(e) {
   const t = e.getAttribute("name");
   if (t) return [t.trim()];
   let n = null;
-  for (let r = 0; r < e.children.length; r++)
-    if (e.children[r].namespaceURI === de) {
-      n = e.children[r];
+  for (let o = 0; o < e.children.length; o++)
+    if (e.children[o].namespaceURI === fe) {
+      n = e.children[o];
       break;
     }
   if (!n) return null;
-  const a = [], i = (r) => {
-    switch (r.localName) {
+  const a = [], i = (o) => {
+    switch (o.localName) {
       case "name": {
-        const s = r.textContent?.trim();
+        const s = o.textContent?.trim();
         return s && a.push(s.includes(":") ? s.slice(s.indexOf(":") + 1) : s), !0;
       }
       case "choice": {
-        for (let s = 0; s < r.children.length; s++) {
-          const l = r.children[s];
-          if (l.namespaceURI === de && !i(l)) return !1;
+        for (let s = 0; s < o.children.length; s++) {
+          const c = o.children[s];
+          if (c.namespaceURI === fe && !i(c)) return !1;
         }
         return !0;
       }
@@ -2705,65 +2706,65 @@ function ft(e) {
   };
   return i(n) && a.length > 0 ? a : null;
 }
-function kn(e) {
+function In(e) {
   return e.localName === "name" || e.localName === "anyName" || e.localName === "nsName";
 }
-function Ja(e) {
-  const t = he(e), n = we(t);
+function fi(e) {
+  const t = xe(e), n = ke(t);
   if (n)
     throw new Error(`RNG parse error: ${n.textContent}`);
-  const a = /* @__PURE__ */ new Map(), i = t.getElementsByTagNameNS(de, "define");
-  for (let c = 0; c < i.length; c++) {
-    const u = i[c], d = u.getAttribute("name");
-    d && a.set(d, { name: d, node: u });
+  const a = /* @__PURE__ */ new Map(), i = t.getElementsByTagNameNS(fe, "define");
+  for (let l = 0; l < i.length; l++) {
+    const d = i[l], u = d.getAttribute("name");
+    u && a.set(u, { name: u, node: d });
   }
-  const r = t.getElementsByTagNameNS(de, "element"), s = [], l = /* @__PURE__ */ new Set();
-  for (let c = 0; c < r.length; c++) {
-    const u = r[c], d = ft(u);
-    if (!d) continue;
-    const p = u.getAttribute("ns") || vn;
-    for (const h of d)
-      l.has(h) || (l.add(h), s.push(ei(h, p, u, a, /* @__PURE__ */ new Set())));
+  const o = t.getElementsByTagNameNS(fe, "element"), s = [], c = /* @__PURE__ */ new Set();
+  for (let l = 0; l < o.length; l++) {
+    const d = o[l], u = wt(d);
+    if (!u) continue;
+    const p = d.getAttribute("ns") || Dn;
+    for (const m of u)
+      c.has(m) || (c.add(m), s.push(hi(m, p, d, a, /* @__PURE__ */ new Set())));
   }
-  return s.sort((c, u) => c.name.localeCompare(u.name));
+  return s.sort((l, d) => l.name.localeCompare(d.name));
 }
-function ei(e, t, n, a, i) {
-  At = Za;
-  const r = ai(n, a, i), s = ii(n, a), l = Tn(n);
-  let c = ye(n, a, /* @__PURE__ */ new Set());
-  return s.open ? c?.type === "empty" && (c = void 0) : s.children.length === 0 && !s.hasText ? c = Qa : c?.type === "empty" && (c = s.hasText ? { type: "text", minOccurs: 0, maxOccurs: 1 / 0 } : void 0), {
+function hi(e, t, n, a, i) {
+  jt = pi;
+  const o = xi(n, a, i), s = wi(n, a), c = On(n);
+  let l = ve(n, a, /* @__PURE__ */ new Set());
+  return s.open ? l?.type === "empty" && (l = void 0) : s.children.length === 0 && !s.hasText ? l = mi : l?.type === "empty" && (l = s.hasText ? { type: "text", minOccurs: 0, maxOccurs: 1 / 0 } : void 0), {
     name: e,
-    ns: t !== vn ? t : void 0,
-    documentation: l,
+    ns: t !== Dn ? t : void 0,
+    documentation: c,
     children: s.children,
-    attributes: r,
-    contentModel: c,
+    attributes: o,
+    contentModel: l,
     childrenComplete: s.open ? void 0 : !0,
     openContent: s.open ? !0 : void 0
   };
 }
-function $n(e) {
+function Rn(e) {
   const t = [], n = e.localName === "element";
   for (let a = 0; a < e.children.length; a++) {
     const i = e.children[a];
-    if (i.namespaceURI !== de) continue;
-    const r = i.localName;
-    r === "attribute" || r === "documentation" || r === "desc" || n && kn(i) || t.push(i);
+    if (i.namespaceURI !== fe) continue;
+    const o = i.localName;
+    o === "attribute" || o === "documentation" || o === "desc" || n && In(i) || t.push(i);
   }
   return t;
 }
-function Ue(e) {
+function Ke(e) {
   return !e || e.type === "empty";
 }
-function ye(e, t, n) {
-  const a = $n(e);
+function ve(e, t, n) {
+  const a = Rn(e);
   if (a.length === 0)
     return;
   if (a.length === 1)
-    return En(a[0], t, n);
+    return Ln(a[0], t, n);
   const i = [];
-  for (const r of a) {
-    const s = Sn(r, t, n);
+  for (const o of a) {
+    const s = jn(o, t, n);
     s && i.push(s);
   }
   if (i.length !== 0)
@@ -2774,16 +2775,16 @@ function ye(e, t, n) {
       maxOccurs: 1
     };
 }
-function En(e, t, n) {
+function Ln(e, t, n) {
   const a = e.localName;
   switch (a) {
     case "element": {
-      const i = ft(e);
+      const i = wt(e);
       return i ? {
         type: "element",
-        items: i.map((r) => ({
+        items: i.map((o) => ({
           kind: "element",
-          name: r,
+          name: o,
           minOccurs: 1,
           maxOccurs: 1
         })),
@@ -2803,8 +2804,8 @@ function En(e, t, n) {
     case "mixed":
     case "group": {
       const i = [];
-      for (const r of $n(e)) {
-        const s = Sn(r, t, n);
+      for (const o of Rn(e)) {
+        const s = jn(o, t, n);
         s && i.push(s);
       }
       return i.length === 0 ? void 0 : {
@@ -2816,24 +2817,24 @@ function En(e, t, n) {
       };
     }
     case "optional": {
-      const i = ye(e, t, n);
+      const i = ve(e, t, n);
       return i ? { ...i, minOccurs: 0, maxOccurs: i.maxOccurs === 1 / 0 ? 1 / 0 : 1 } : void 0;
     }
     case "zeroOrMore": {
-      const i = ye(e, t, n);
+      const i = ve(e, t, n);
       return i ? { ...i, minOccurs: 0, maxOccurs: 1 / 0 } : void 0;
     }
     case "oneOrMore": {
-      const i = ye(e, t, n);
+      const i = ve(e, t, n);
       return i ? { ...i, minOccurs: 1, maxOccurs: 1 / 0 } : void 0;
     }
     case "ref": {
       const i = e.getAttribute("name");
-      if (i && !n.has(i) && Pt(n)) {
-        const r = t.get(i);
-        if (r) {
+      if (i && !n.has(i) && Xt(n)) {
+        const o = t.get(i);
+        if (o) {
           n.add(i);
-          const s = ye(r.node, t, n);
+          const s = ve(o.node, t, n);
           return n.delete(i), s;
         }
       }
@@ -2848,17 +2849,17 @@ function En(e, t, n) {
       return;
   }
 }
-function Sn(e, t, n) {
+function jn(e, t, n) {
   switch (e.localName) {
     case "element": {
-      const i = ft(e);
+      const i = wt(e);
       return i ? i.length === 1 ? { kind: "element", name: i[0], minOccurs: 1, maxOccurs: 1 } : {
         kind: "group",
         content: {
           type: "choice",
-          items: i.map((r) => ({
+          items: i.map((o) => ({
             kind: "element",
-            name: r,
+            name: o,
             minOccurs: 1,
             maxOccurs: 1
           })),
@@ -2876,12 +2877,12 @@ function Sn(e, t, n) {
       return { kind: "text", minOccurs: 0, maxOccurs: 1 / 0 };
     case "ref": {
       const i = e.getAttribute("name");
-      if (i && !n.has(i) && Pt(n)) {
-        const r = t.get(i);
-        if (r) {
+      if (i && !n.has(i) && Xt(n)) {
+        const o = t.get(i);
+        if (o) {
           n.add(i);
-          const s = ye(r.node, t, n);
-          return n.delete(i), Ue(s) ? void 0 : {
+          const s = ve(o.node, t, n);
+          return n.delete(i), Ke(s) ? void 0 : {
             kind: "group",
             content: s,
             minOccurs: s.minOccurs,
@@ -2892,36 +2893,36 @@ function Sn(e, t, n) {
       return i ? { kind: "model", name: i, minOccurs: 1, maxOccurs: 1 } : void 0;
     }
     case "optional": {
-      const i = ye(e, t, n);
-      return Ue(i) ? void 0 : { kind: "group", content: i, minOccurs: 0, maxOccurs: 1 };
+      const i = ve(e, t, n);
+      return Ke(i) ? void 0 : { kind: "group", content: i, minOccurs: 0, maxOccurs: 1 };
     }
     case "zeroOrMore": {
-      const i = ye(e, t, n);
-      return Ue(i) ? void 0 : { kind: "group", content: i, minOccurs: 0, maxOccurs: 1 / 0 };
+      const i = ve(e, t, n);
+      return Ke(i) ? void 0 : { kind: "group", content: i, minOccurs: 0, maxOccurs: 1 / 0 };
     }
     case "oneOrMore": {
-      const i = ye(e, t, n);
-      return Ue(i) ? void 0 : { kind: "group", content: i, minOccurs: 1, maxOccurs: 1 / 0 };
+      const i = ve(e, t, n);
+      return Ke(i) ? void 0 : { kind: "group", content: i, minOccurs: 1, maxOccurs: 1 / 0 };
     }
     case "choice":
     case "interleave":
     case "mixed":
     case "group": {
-      const i = En(e, t, n);
-      return Ue(i) ? void 0 : { kind: "group", content: i, minOccurs: 1, maxOccurs: 1 };
+      const i = Ln(e, t, n);
+      return Ke(i) ? void 0 : { kind: "group", content: i, minOccurs: 1, maxOccurs: 1 };
     }
     default:
       return;
   }
 }
-function ti(e, t) {
+function gi(e, t) {
   const n = { values: [], open: !1, tokenized: !1 }, a = /* @__PURE__ */ new Set();
   let i = !1;
-  const r = (s) => {
-    for (let l = 0; l < s.children.length; l++) {
-      const c = s.children[l];
-      if (c.namespaceURI === de)
-        switch (c.localName) {
+  const o = (s) => {
+    for (let c = 0; c < s.children.length; c++) {
+      const l = s.children[c];
+      if (l.namespaceURI === fe)
+        switch (l.localName) {
           case "name":
           case "anyName":
           case "nsName":
@@ -2929,12 +2930,12 @@ function ti(e, t) {
           // the attribute's name class
           case "value": {
             i = !0;
-            const u = c.textContent?.trim();
-            u && !n.values.includes(u) && n.values.push(u);
+            const d = l.textContent?.trim();
+            d && !n.values.includes(d) && n.values.push(d);
             break;
           }
           case "list":
-            i = !0, n.tokenized = !0, r(c);
+            i = !0, n.tokenized = !0, o(l);
             break;
           case "choice":
           case "group":
@@ -2942,12 +2943,12 @@ function ti(e, t) {
           case "optional":
           case "oneOrMore":
           case "zeroOrMore":
-            r(c);
+            o(l);
             break;
           case "ref": {
             i = !0;
-            const u = c.getAttribute("name"), d = u ? t.get(u) : void 0;
-            d ? a.has(d.name) || (a.add(d.name), r(d.node)) : n.open = !0;
+            const d = l.getAttribute("name"), u = d ? t.get(d) : void 0;
+            u ? a.has(u.name) || (a.add(u.name), o(u.node)) : n.open = !0;
             break;
           }
           default:
@@ -2955,64 +2956,64 @@ function ti(e, t) {
         }
     }
   };
-  return r(e), i || (n.open = !0), n;
+  return o(e), i || (n.open = !0), n;
 }
-function ni(e, t) {
+function bi(e, t) {
   return !e || !t ? !e && !t : e.length === t.length && e.every((n) => t.includes(n));
 }
-function ai(e, t, n) {
+function xi(e, t, n) {
   const a = [], i = /* @__PURE__ */ new Map();
-  function r(s, l) {
-    for (let c = 0; c < s.children.length; c++) {
-      const u = s.children[c], d = u.localName, p = u.namespaceURI;
-      if (p === de && d === "attribute") {
-        const h = u.getAttribute("name");
-        if (h) {
-          const g = ti(u, t), b = g.values.length > 0 ? g.values : void 0, f = i.get(h);
-          if (f !== void 0) {
-            const $ = a[f];
-            if (l && !$.required && ($.required = !0), !ni($.values, b) || !!$.valuesOpen !== g.open || !!$.valuesTokenized !== g.tokenized) {
-              const S = [...$.values ?? []];
-              for (const T of b ?? []) S.includes(T) || S.push(T);
-              $.values = S.length > 0 ? S : void 0, $.valuesOpen = !0;
+  function o(s, c) {
+    for (let l = 0; l < s.children.length; l++) {
+      const d = s.children[l], u = d.localName, p = d.namespaceURI;
+      if (p === fe && u === "attribute") {
+        const m = d.getAttribute("name");
+        if (m) {
+          const g = gi(d, t), f = g.values.length > 0 ? g.values : void 0, b = i.get(m);
+          if (b !== void 0) {
+            const x = a[b];
+            if (c && !x.required && (x.required = !0), !bi(x.values, f) || !!x.valuesOpen !== g.open || !!x.valuesTokenized !== g.tokenized) {
+              const S = [...x.values ?? []];
+              for (const D of f ?? []) S.includes(D) || S.push(D);
+              x.values = S.length > 0 ? S : void 0, x.valuesOpen = !0;
             }
           } else
-            i.set(h, a.length), a.push({
-              name: h,
-              required: l,
-              values: b,
-              valuesOpen: b && g.open ? !0 : void 0,
-              valuesTokenized: b && g.tokenized ? !0 : void 0,
-              documentation: Tn(u)
+            i.set(m, a.length), a.push({
+              name: m,
+              required: c,
+              values: f,
+              valuesOpen: f && g.open ? !0 : void 0,
+              valuesTokenized: f && g.tokenized ? !0 : void 0,
+              documentation: On(d)
             });
         }
-      } else if (p === de && d === "optional")
-        r(u, !1);
-      else if (p === de && d === "ref") {
-        const h = u.getAttribute("name");
-        if (h && !n.has(h) && Pt(n)) {
-          const g = t.get(h);
-          g && (n.add(h), r(g.node, l), n.delete(h));
+      } else if (p === fe && u === "optional")
+        o(d, !1);
+      else if (p === fe && u === "ref") {
+        const m = d.getAttribute("name");
+        if (m && !n.has(m) && Xt(n)) {
+          const g = t.get(m);
+          g && (n.add(m), o(g.node, c), n.delete(m));
         }
-      } else p === de && (d === "group" || d === "interleave" || d === "choice" || d === "zeroOrMore" || d === "oneOrMore") && r(u, l && d !== "choice" && d !== "zeroOrMore");
+      } else p === fe && (u === "group" || u === "interleave" || u === "choice" || u === "zeroOrMore" || u === "oneOrMore") && o(d, c && u !== "choice" && u !== "zeroOrMore");
     }
   }
-  return r(e, !0), a;
+  return o(e, !0), a;
 }
-function ii(e, t) {
+function wi(e, t) {
   const n = /* @__PURE__ */ new Set(), a = /* @__PURE__ */ new Set();
-  let i = !1, r = !1;
+  let i = !1, o = !1;
   const s = [e];
-  let l = !0;
+  let c = !0;
   for (; s.length > 0; ) {
-    const c = s.pop(), u = l && c.localName === "element";
-    l = !1;
-    for (let d = 0; d < c.children.length; d++) {
-      const p = c.children[d];
-      if (p.namespaceURI !== de) continue;
-      const h = p.localName;
-      if (!(u && kn(p)))
-        switch (h) {
+    const l = s.pop(), d = c && l.localName === "element";
+    c = !1;
+    for (let u = 0; u < l.children.length; u++) {
+      const p = l.children[u];
+      if (p.namespaceURI !== fe) continue;
+      const m = p.localName;
+      if (!(d && In(p)))
+        switch (m) {
           case "attribute":
           case "documentation":
           case "desc":
@@ -3021,8 +3022,8 @@ function ii(e, t) {
           case "param":
             break;
           case "element": {
-            const g = ft(p);
-            g ? g.forEach((b) => n.add(b)) : r = !0;
+            const g = wt(p);
+            g ? g.forEach((f) => n.add(f)) : o = !0;
             break;
           }
           case "text":
@@ -3035,8 +3036,8 @@ function ii(e, t) {
             i = !0, s.push(p);
             break;
           case "ref": {
-            const g = p.getAttribute("name"), b = g ? t.get(g) : void 0;
-            b ? a.has(b.name) || (a.add(b.name), s.push(b.node)) : r = !0;
+            const g = p.getAttribute("name"), f = g ? t.get(g) : void 0;
+            f ? a.has(f.name) || (a.add(f.name), s.push(f.node)) : o = !0;
             break;
           }
           case "group":
@@ -3048,205 +3049,205 @@ function ii(e, t) {
             s.push(p);
             break;
           default:
-            r = !0;
+            o = !0;
         }
     }
   }
-  return { children: Array.from(n).sort(), hasText: i, open: r };
+  return { children: Array.from(n).sort(), hasText: i, open: o };
 }
-function Tn(e) {
+function On(e) {
   for (let t = 0; t < e.children.length; t++) {
     const n = e.children[t];
     if (n.localName === "documentation" || n.localName === "desc")
       return n.textContent?.trim() || void 0;
   }
 }
-const Nn = "a-zA-Z_\\u00C0-\\uFFFD", ri = `${Nn}0-9.:\\u00B7-`, si = new RegExp(`[${Nn}][${ri}]*`);
-function* oi(e) {
+const qn = "a-zA-Z_\\u00C0-\\uFFFD", yi = `${qn}0-9.:\\u00B7-`, vi = new RegExp(`[${qn}][${yi}]*`);
+function* ki(e) {
   const t = e.length;
   let n = 0, a = 1, i = 0;
   for (; n < t; ) {
-    const r = e.charCodeAt(n);
-    if (r === 10) {
+    const o = e.charCodeAt(n);
+    if (o === 10) {
       a++, i = n + 1, n++;
       continue;
     }
-    if (r !== 60) {
+    if (o !== 60) {
       n++;
       continue;
     }
-    const s = n, l = a, c = s - i + 1;
+    const s = n, c = a, l = s - i + 1;
     if (e.startsWith("<!--", n)) {
-      const D = e.indexOf("-->", n + 4), M = D === -1 ? t : D + 3;
+      const T = e.indexOf("-->", n + 4), M = T === -1 ? t : T + 3;
       yield {
         kind: "comment",
         name: "",
         attributesText: "",
         offset: s,
         length: M - s,
-        line: l,
-        column: c
+        line: c,
+        column: l
       };
-      for (let j = n; j < M; j++)
-        e.charCodeAt(j) === 10 && (a++, i = j + 1);
+      for (let z = n; z < M; z++)
+        e.charCodeAt(z) === 10 && (a++, i = z + 1);
       n = M;
       continue;
     }
     if (e.startsWith("<![CDATA[", n)) {
-      const D = e.indexOf("]]>", n + 9), M = D === -1 ? t : D + 3;
+      const T = e.indexOf("]]>", n + 9), M = T === -1 ? t : T + 3;
       yield {
         kind: "cdata",
         name: "",
         attributesText: "",
         offset: s,
         length: M - s,
-        line: l,
-        column: c
+        line: c,
+        column: l
       };
-      for (let j = n; j < M; j++)
-        e.charCodeAt(j) === 10 && (a++, i = j + 1);
+      for (let z = n; z < M; z++)
+        e.charCodeAt(z) === 10 && (a++, i = z + 1);
       n = M;
       continue;
     }
     if (e.charCodeAt(n + 1) === 63) {
-      const D = e.indexOf("?>", n + 2), M = D === -1 ? t : D + 2;
+      const T = e.indexOf("?>", n + 2), M = T === -1 ? t : T + 2;
       yield {
         kind: "pi",
         name: "",
         attributesText: "",
         offset: s,
         length: M - s,
-        line: l,
-        column: c
+        line: c,
+        column: l
       };
-      for (let j = n; j < M; j++)
-        e.charCodeAt(j) === 10 && (a++, i = j + 1);
+      for (let z = n; z < M; z++)
+        e.charCodeAt(z) === 10 && (a++, i = z + 1);
       n = M;
       continue;
     }
     if (e.charCodeAt(n + 1) === 33) {
-      let D = n + 2, M = 0, j = 0;
-      for (; D < t; ) {
-        const G = e.charCodeAt(D);
-        if (G === 10 && (a++, i = D + 1), j)
-          G === j && (j = 0);
-        else if (G === 34 || G === 39)
-          j = G;
-        else if (G === 91)
+      let T = n + 2, M = 0, z = 0;
+      for (; T < t; ) {
+        const _ = e.charCodeAt(T);
+        if (_ === 10 && (a++, i = T + 1), z)
+          _ === z && (z = 0);
+        else if (_ === 34 || _ === 39)
+          z = _;
+        else if (_ === 91)
           M++;
-        else if (G === 93)
+        else if (_ === 93)
           M > 0 && M--;
-        else if (G === 62 && M === 0)
+        else if (_ === 62 && M === 0)
           break;
-        D++;
+        T++;
       }
-      n = D < t ? D + 1 : t;
+      n = T < t ? T + 1 : t;
       continue;
     }
-    const u = e.charCodeAt(n + 1) === 47, d = u ? n + 2 : n + 1, h = e.slice(d).match(si), g = h && h.index === 0 ? h[0] : "";
+    const d = e.charCodeAt(n + 1) === 47, u = d ? n + 2 : n + 1, m = e.slice(u).match(vi), g = m && m.index === 0 ? m[0] : "";
     if (!g) {
       n++;
       continue;
     }
-    let b = d + g.length, f = 0;
-    for (; b < t; ) {
-      const D = e.charCodeAt(b);
-      if (f)
-        D === f && (f = 0);
-      else if (D === 34 || D === 39)
-        f = D;
-      else if (D === 62)
+    let f = u + g.length, b = 0;
+    for (; f < t; ) {
+      const T = e.charCodeAt(f);
+      if (b)
+        T === b && (b = 0);
+      else if (T === 34 || T === 39)
+        b = T;
+      else if (T === 62)
         break;
-      D === 10 && (a++, i = b + 1), b++;
+      T === 10 && (a++, i = f + 1), f++;
     }
-    if (b >= t)
+    if (f >= t)
       return;
-    const $ = !u && e.charCodeAt(b - 1) === 47, S = $ ? b - 1 : b, T = e.slice(d + g.length, S).trim();
+    const x = !d && e.charCodeAt(f - 1) === 47, S = x ? f - 1 : f, D = e.slice(u + g.length, S).trim();
     yield {
-      kind: u ? "close" : $ ? "self-close" : "open",
+      kind: d ? "close" : x ? "self-close" : "open",
       name: g,
-      attributesText: T,
+      attributesText: D,
       offset: s,
-      length: b + 1 - s,
-      line: l,
-      column: c
-    }, n = b + 1;
+      length: f + 1 - s,
+      line: c,
+      column: l
+    }, n = f + 1;
   }
 }
-function li(e, t) {
+function $i(e, t) {
   const n = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map();
-  for (const c of pi(t)) {
-    const u = a.get(c.localName) ?? 0;
-    n.set(c, u), a.set(c.localName, u + 1);
+  for (const l of Ni(t)) {
+    const d = a.get(l.localName) ?? 0;
+    n.set(l, d), a.set(l.localName, d + 1);
   }
   const i = /* @__PURE__ */ new Map();
-  for (const c of oi(e)) {
-    if (c.kind !== "open" && c.kind !== "self-close") continue;
-    const u = c.name.indexOf(":"), d = u === -1 ? c.name : c.name.slice(u + 1), p = i.get(d);
-    p ? p.push(c) : i.set(d, [c]);
+  for (const l of ki(e)) {
+    if (l.kind !== "open" && l.kind !== "self-close") continue;
+    const d = l.name.indexOf(":"), u = d === -1 ? l.name : l.name.slice(d + 1), p = i.get(u);
+    p ? p.push(l) : i.set(u, [l]);
   }
-  const r = (c) => i.get(c.localName)?.[n.get(c) ?? 0], s = (c) => {
-    const u = r(c);
-    return u ? {
-      line: u.line,
-      column: u.column + 1,
-      endLine: u.line,
-      endColumn: u.column + 1 + u.name.length
+  const o = (l) => i.get(l.localName)?.[n.get(l) ?? 0], s = (l) => {
+    const d = o(l);
+    return d ? {
+      line: d.line,
+      column: d.column + 1,
+      endLine: d.line,
+      endColumn: d.column + 1 + d.name.length
     } : null;
-  }, l = (c) => {
-    const u = c.ownerElement;
-    if (!u) return null;
-    const d = r(u);
+  }, c = (l) => {
+    const d = l.ownerElement;
     if (!d) return null;
-    const p = d.offset + 1 + d.name.length, h = e.slice(p, d.offset + d.length), g = An(h).find((S) => S.name === c.name);
-    if (!g) return s(u);
-    let b = d.line, f = d.column;
-    const $ = p + g.index;
-    for (let S = d.offset; S < $; S++)
-      e.charCodeAt(S) === 10 ? (b++, f = 1) : f++;
-    return { line: b, column: f, endLine: b, endColumn: f + c.name.length };
+    const u = o(d);
+    if (!u) return null;
+    const p = u.offset + 1 + u.name.length, m = e.slice(p, u.offset + u.length), g = Pn(m).find((S) => S.name === l.name);
+    if (!g) return s(d);
+    let f = u.line, b = u.column;
+    const x = p + g.index;
+    for (let S = u.offset; S < x; S++)
+      e.charCodeAt(S) === 10 ? (f++, b = 1) : b++;
+    return { line: f, column: b, endLine: f, endColumn: b + l.name.length };
   };
-  return (c) => {
-    switch (c.nodeType) {
+  return (l) => {
+    switch (l.nodeType) {
       case 1:
-        return s(c);
+        return s(l);
       case 2:
-        return l(c);
+        return c(l);
       case 9: {
-        const u = c.documentElement;
-        return u ? s(u) : null;
+        const d = l.documentElement;
+        return d ? s(d) : null;
       }
       default: {
-        const u = c.parentNode;
-        return u && u.nodeType === 1 ? s(u) : null;
+        const d = l.parentNode;
+        return d && d.nodeType === 1 ? s(d) : null;
       }
     }
   };
 }
-const ci = /[a-zA-Z_]/, di = /[\w.:-]/, ui = /\s/;
-function An(e) {
+const Ei = /[a-zA-Z_]/, Si = /[\w.:-]/, Ti = /\s/;
+function Pn(e) {
   const t = [], n = e.length;
   let a = 0;
   for (; a < n; ) {
     const i = e[a];
     if (i === '"' || i === "'") {
-      const r = e.indexOf(i, a + 1);
-      a = r === -1 ? n : r + 1;
+      const o = e.indexOf(i, a + 1);
+      a = o === -1 ? n : o + 1;
       continue;
     }
-    if (ci.test(i)) {
-      let r = a + 1;
-      for (; r < n && di.test(e[r]); ) r++;
-      let s = r;
-      for (; s < n && ui.test(e[s]); ) s++;
-      e[s] === "=" ? (t.push({ name: e.slice(a, r), index: a }), a = s + 1) : a = r;
+    if (Ei.test(i)) {
+      let o = a + 1;
+      for (; o < n && Si.test(e[o]); ) o++;
+      let s = o;
+      for (; s < n && Ti.test(e[s]); ) s++;
+      e[s] === "=" ? (t.push({ name: e.slice(a, o), index: a }), a = s + 1) : a = o;
       continue;
     }
     a++;
   }
   return t;
 }
-function pi(e) {
+function Ni(e) {
   const t = [];
   let n = e.documentElement;
   for (; n; ) {
@@ -3259,7 +3260,7 @@ function pi(e) {
   }
   return t;
 }
-const mi = /[\p{L}\p{Nl}_]/u, Ut = /[\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}_.\-·]/u, fi = /* @__PURE__ */ new Set([
+const Ai = /[\p{L}\p{Nl}_]/u, Zt = /[\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}_.\-·]/u, Ci = /* @__PURE__ */ new Set([
   "and",
   "or",
   "div",
@@ -3282,147 +3283,147 @@ const mi = /[\p{L}\p{Nl}_]/u, Ut = /[\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}_.\-·]/
   "satisfies",
   "in",
   "otherwise"
-]), hi = /* @__PURE__ */ new Set(["instance", "treat", "castable", "cast"]), gi = /* @__PURE__ */ new Set(["for", "some", "every", "let"]), bi = /* @__PURE__ */ new Set(["attribute", "namespace"]);
-function xi(e) {
+]), Di = /* @__PURE__ */ new Set(["instance", "treat", "castable", "cast"]), Ii = /* @__PURE__ */ new Set(["for", "some", "every", "let"]), Ri = /* @__PURE__ */ new Set(["attribute", "namespace"]);
+function Li(e) {
   return e.includes("'") ? e.includes('"') ? `concat('${e.split("'").join(`', "'", '`)}')` : `"${e}"` : `'${e}'`;
 }
-function yi(e, t) {
+function ji(e, t) {
   const n = [], a = e.length;
-  let i = 0, r = !1, s = !1, l = 0;
-  const c = (d, p, h = !1) => {
-    n.push(d), r = p, s = h;
-  }, u = (d) => t === void 0 ? `*[local-name()='${d}']` : `*[local-name()='${d}' and namespace-uri()=${xi(t)}]`;
+  let i = 0, o = !1, s = !1, c = 0;
+  const l = (u, p, m = !1) => {
+    n.push(u), o = p, s = m;
+  }, d = (u) => t === void 0 ? `*[local-name()='${u}']` : `*[local-name()='${u}' and namespace-uri()=${Li(t)}]`;
   for (; i < a; ) {
-    const d = e[i];
-    if (/\s/.test(d)) {
-      n.push(d), i++;
+    const u = e[i];
+    if (/\s/.test(u)) {
+      n.push(u), i++;
       continue;
     }
-    if (d === "(" && e[i + 1] === ":") {
-      const p = e.indexOf(":)", i + 2), h = p === -1 ? a : p + 2;
-      n.push(e.slice(i, h)), i = h;
+    if (u === "(" && e[i + 1] === ":") {
+      const p = e.indexOf(":)", i + 2), m = p === -1 ? a : p + 2;
+      n.push(e.slice(i, m)), i = m;
       continue;
     }
-    if (d === "'" || d === '"') {
+    if (u === "'" || u === '"') {
       let p = i + 1;
-      for (; p < a && e[p] !== d; ) p++;
-      n.push(e.slice(i, Math.min(p + 1, a))), i = p + 1, r = !0, s = !1;
+      for (; p < a && e[p] !== u; ) p++;
+      n.push(e.slice(i, Math.min(p + 1, a))), i = p + 1, o = !0, s = !1;
       continue;
     }
-    if (/[0-9]/.test(d) || d === "." && /[0-9]/.test(e[i + 1] ?? "")) {
+    if (/[0-9]/.test(u) || u === "." && /[0-9]/.test(e[i + 1] ?? "")) {
       let p = i;
       for (; p < a && /[0-9.]/.test(e[p]); ) p++;
       if (/[eE]/.test(e[p] ?? ""))
         for (p++, /[+-]/.test(e[p] ?? "") && p++; p < a && /[0-9]/.test(e[p]); ) p++;
-      n.push(e.slice(i, p)), i = p, r = !0, s = !1;
+      n.push(e.slice(i, p)), i = p, o = !0, s = !1;
       continue;
     }
-    if (d === ".") {
-      n.push(e[i + 1] === "." ? ".." : "."), i += e[i + 1] === "." ? 2 : 1, r = !0, s = !1;
+    if (u === ".") {
+      n.push(e[i + 1] === "." ? ".." : "."), i += e[i + 1] === "." ? 2 : 1, o = !0, s = !1;
       continue;
     }
-    if (d === "@" || d === "$") {
-      c(d, !1, !0), i++;
+    if (u === "@" || u === "$") {
+      l(u, !1, !0), i++;
       continue;
     }
-    if (d === ":" && e[i + 1] === ":") {
-      c("::", !1, s), i += 2;
+    if (u === ":" && e[i + 1] === ":") {
+      l("::", !1, s), i += 2;
       continue;
     }
-    if (d === "Q" && e[i + 1] === "{") {
+    if (u === "Q" && e[i + 1] === "{") {
       const p = e.indexOf("}", i + 2);
-      let h = p === -1 ? a : p + 1;
-      for (; h < a && Ut.test(e[h]); ) h++;
-      c(e.slice(i, h), !0, !1), i = h;
+      let m = p === -1 ? a : p + 1;
+      for (; m < a && Zt.test(e[m]); ) m++;
+      l(e.slice(i, m), !0, !1), i = m;
       continue;
     }
-    if (mi.test(d)) {
+    if (Ai.test(u)) {
       let p = i + 1;
-      for (; p < a && Ut.test(e[p]); ) p++;
-      const h = e.slice(i, p);
+      for (; p < a && Zt.test(e[p]); ) p++;
+      const m = e.slice(i, p);
       let g = p;
       for (; g < a && /\s/.test(e[g]); ) g++;
-      const b = e[g] ?? "";
+      const f = e[g] ?? "";
       if (e[g] === ":" && e[g + 1] === ":") {
-        c(h, !1, bi.has(h)), i = p;
+        l(m, !1, Ri.has(m)), i = p;
         continue;
       }
       if (e[p] === ":" && e[p + 1] !== ":" && e[p + 1] !== "=") {
-        n.push(h + ":"), i = p + 1, r = !1, s = !0, l = 0;
+        n.push(m + ":"), i = p + 1, o = !1, s = !0, c = 0;
         continue;
       }
-      if (b === "(" && e[g + 1] !== ":") {
-        c(h, !1, !1), l = 0, i = p;
+      if (f === "(" && e[g + 1] !== ":") {
+        l(m, !1, !1), c = 0, i = p;
         continue;
       }
       if (s) {
-        c(h, !0, !1), i = p;
+        l(m, !0, !1), i = p;
         continue;
       }
-      if (r && hi.has(h)) {
-        c(h, !1, !1), l = 2, i = p;
+      if (o && Di.has(m)) {
+        l(m, !1, !1), c = 2, i = p;
         continue;
       }
-      if (l > 0) {
-        c(h, l === 1, !1), l--, i = p;
+      if (c > 0) {
+        l(m, c === 1, !1), c--, i = p;
         continue;
       }
-      if (!r && gi.has(h) && b === "$") {
-        c(h, !1, !1), i = p;
+      if (!o && Ii.has(m) && f === "$") {
+        l(m, !1, !1), i = p;
         continue;
       }
-      if (fi.has(h) && r) {
-        c(h, !1, !1), i = p;
+      if (Ci.has(m) && o) {
+        l(m, !1, !1), i = p;
         continue;
       }
-      c(u(h), !0, !1), i = p;
+      l(d(m), !0, !1), i = p;
       continue;
     }
-    if (d === "/" && e[i + 1] === "/") {
-      c("//", !1, !1), i += 2;
+    if (u === "/" && e[i + 1] === "/") {
+      l("//", !1, !1), i += 2;
       continue;
     }
-    if (d === "/" || d === "(" || d === "[" || d === "," || d === "|" || d === "{") {
-      c(d, !1, !1), i++;
+    if (u === "/" || u === "(" || u === "[" || u === "," || u === "|" || u === "{") {
+      l(u, !1, !1), i++;
       continue;
     }
-    if (d === ")" || d === "]" || d === "}") {
-      c(d, !0, !1), i++;
+    if (u === ")" || u === "]" || u === "}") {
+      l(u, !0, !1), i++;
       continue;
     }
-    if (d === "*") {
-      c("*", !0, !1), i++;
+    if (u === "*") {
+      l("*", !0, !1), i++;
       continue;
     }
-    if (d === "=" || d === "!" || d === "<" || d === ">" || d === "+" || d === "-" || d === ":" || d === "?") {
-      c(d, !1, !1), i++;
+    if (u === "=" || u === "!" || u === "<" || u === ">" || u === "+" || u === "-" || u === ":" || u === "?") {
+      l(u, !1, !1), i++;
       continue;
     }
-    n.push(d), i++;
+    n.push(u), i++;
   }
   return n.join("");
 }
-function Cn(e) {
+function zn(e) {
   const t = [];
   let n = 0, a = null, i = 0;
-  for (let r = 0; r < e.length; r++) {
-    const s = e[r];
+  for (let o = 0; o < e.length; o++) {
+    const s = e[o];
     if (a) {
       s === a && (a = null);
       continue;
     }
-    s === "'" || s === '"' ? a = s : s === "[" || s === "(" ? n++ : s === "]" || s === ")" ? n-- : s === "|" && n === 0 && (t.push(e.slice(i, r).trim()), i = r + 1);
+    s === "'" || s === '"' ? a = s : s === "[" || s === "(" ? n++ : s === "]" || s === ")" ? n-- : s === "|" && n === 0 && (t.push(e.slice(i, o).trim()), i = o + 1);
   }
   return t.push(e.slice(i).trim()), t;
 }
-const Dn = /[\p{L}\p{Nl}_]/u, In = /[\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}_.\-·]/u;
-function ze(e, t) {
-  if (t >= e.length || !Dn.test(e[t])) return t;
+const Mn = /[\p{L}\p{Nl}_]/u, _n = /[\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}_.\-·]/u;
+function Xe(e, t) {
+  if (t >= e.length || !Mn.test(e[t])) return t;
   let n = t + 1;
-  for (; n < e.length && In.test(e[n]); ) n++;
+  for (; n < e.length && _n.test(e[n]); ) n++;
   return n;
 }
-const wi = /* @__PURE__ */ new Set([
+const Oi = /* @__PURE__ */ new Set([
   "mul",
   "opname",
   "/",
@@ -3436,105 +3437,105 @@ const wi = /* @__PURE__ */ new Set([
   "<=",
   ">",
   ">="
-]), vi = /* @__PURE__ */ new Set(["@", "axis", "(", "[", ","]);
-function Ct(e, t) {
+]), qi = /* @__PURE__ */ new Set(["@", "axis", "(", "[", ","]);
+function Ot(e, t) {
   for (; t < e.length && /\s/.test(e[t]); ) t++;
   return t;
 }
-function ki(e) {
+function Pi(e) {
   const t = [];
   let n = 0;
   const a = () => {
-    const r = t[t.length - 1];
-    return !!r && !vi.has(r.kind) && !wi.has(r.kind);
-  }, i = (r, s, l, c = e.slice(s, l)) => {
-    t.push({ kind: r, value: c, start: s, end: l });
+    const o = t[t.length - 1];
+    return !!o && !qi.has(o.kind) && !Oi.has(o.kind);
+  }, i = (o, s, c, l = e.slice(s, c)) => {
+    t.push({ kind: o, value: l, start: s, end: c });
   };
-  for (; n < e.length && (n = Ct(e, n), !(n >= e.length)); ) {
-    const r = e[n], s = n;
-    if (r === '"' || r === "'") {
-      const u = e.indexOf(r, n + 1);
-      if (u === -1) {
+  for (; n < e.length && (n = Ot(e, n), !(n >= e.length)); ) {
+    const o = e[n], s = n;
+    if (o === '"' || o === "'") {
+      const d = e.indexOf(o, n + 1);
+      if (d === -1) {
         i("bad", n, e.length, "an unterminated string");
         break;
       }
-      i("str", n, u + 1, e.slice(n + 1, u)), n = u + 1;
+      i("str", n, d + 1, e.slice(n + 1, d)), n = d + 1;
       continue;
     }
-    if (/[0-9]/.test(r) || r === "." && /[0-9]/.test(e[n + 1] ?? "")) {
-      let u = n;
-      for (; u < e.length && /[0-9]/.test(e[u]); ) u++;
-      if (e[u] === ".")
-        for (u++; u < e.length && /[0-9]/.test(e[u]); ) u++;
-      if (/[eE]/.test(e[u] ?? "")) {
-        i("bad", n, u + 1, "a number in exponent notation"), n = u + 1;
+    if (/[0-9]/.test(o) || o === "." && /[0-9]/.test(e[n + 1] ?? "")) {
+      let d = n;
+      for (; d < e.length && /[0-9]/.test(e[d]); ) d++;
+      if (e[d] === ".")
+        for (d++; d < e.length && /[0-9]/.test(e[d]); ) d++;
+      if (/[eE]/.test(e[d] ?? "")) {
+        i("bad", n, d + 1, "a number in exponent notation"), n = d + 1;
         continue;
       }
-      i("num", n, u), n = u;
+      i("num", n, d), n = d;
       continue;
     }
-    if (r === ".") {
+    if (o === ".") {
       e[n + 1] === "." ? (i("..", n, n + 2), n += 2) : (i(".", n, n + 1), n++);
       continue;
     }
-    if (r === "$") {
-      const u = ze(e, n + 1);
-      if (u === n + 1) {
+    if (o === "$") {
+      const d = Xe(e, n + 1);
+      if (d === n + 1) {
         i("bad", n, n + 1, "'$'"), n++;
         continue;
       }
-      let d = u;
-      if (e[u] === ":" && e[u + 1] !== ":") {
-        const p = ze(e, u + 1);
-        p > u + 1 && (d = p);
+      let u = d;
+      if (e[d] === ":" && e[d + 1] !== ":") {
+        const p = Xe(e, d + 1);
+        p > d + 1 && (u = p);
       }
-      i("var", n, d, e.slice(n + 1, d)), n = d;
+      i("var", n, u, e.slice(n + 1, u)), n = u;
       continue;
     }
-    if (r === "*") {
+    if (o === "*") {
       i(a() ? "mul" : "star", n, n + 1), n++;
       continue;
     }
-    if (Dn.test(r)) {
-      const u = ze(e, n);
-      let d = u;
-      if (e[u] === ":" && e[u + 1] !== ":")
-        if (e[u + 1] === "*") d = u + 2;
+    if (Mn.test(o)) {
+      const d = Xe(e, n);
+      let u = d;
+      if (e[d] === ":" && e[d + 1] !== ":")
+        if (e[d + 1] === "*") u = d + 2;
         else {
-          const g = ze(e, u + 1);
-          g > u + 1 && (d = g);
+          const g = Xe(e, d + 1);
+          g > d + 1 && (u = g);
         }
-      const p = e.slice(n, d);
+      const p = e.slice(n, u);
       if (a()) {
-        i("opname", n, d, p), n = d;
+        i("opname", n, u, p), n = u;
         continue;
       }
-      const h = Ct(e, d);
-      if (e[h] === "(") i("func", n, d, p);
-      else if (e[h] === ":" && e[h + 1] === ":") {
-        i("axis", n, h + 2, p), n = h + 2;
+      const m = Ot(e, u);
+      if (e[m] === "(") i("func", n, u, p);
+      else if (e[m] === ":" && e[m + 1] === ":") {
+        i("axis", n, m + 2, p), n = m + 2;
         continue;
-      } else i("name", n, d, p);
-      n = d;
+      } else i("name", n, u, p);
+      n = u;
       continue;
     }
-    const l = e.slice(n, n + 2);
-    if (l === "//" || l === "!=" || l === "<=" || l === ">=") {
-      i(l, n, n + 2), n += 2;
+    const c = e.slice(n, n + 2);
+    if (c === "//" || c === "!=" || c === "<=" || c === ">=") {
+      i(c, n, n + 2), n += 2;
       continue;
     }
-    if ("()[]@,/|+-=<>".includes(r)) {
-      i(r, n, n + 1), n++;
+    if ("()[]@,/|+-=<>".includes(o)) {
+      i(o, n, n + 1), n++;
       continue;
     }
-    let c = n + 1;
-    (r === ":" && e[n + 1] === "=" || r === "|" && e[n + 1] === "|" || r === "=" && e[n + 1] === ">") && (c = n + 2), i("bad", s, c, `'${e.slice(s, c)}'`), n = c;
+    let l = n + 1;
+    (o === ":" && e[n + 1] === "=" || o === "|" && e[n + 1] === "|" || o === "=" && e[n + 1] === ">") && (l = n + 2), i("bad", s, l, `'${e.slice(s, l)}'`), n = l;
   }
   return t;
 }
-class te extends Error {
+class se extends Error {
 }
-const $i = /* @__PURE__ */ new Set([
+const zi = /* @__PURE__ */ new Set([
   "eq",
   "ne",
   "lt",
@@ -3556,7 +3557,7 @@ const $i = /* @__PURE__ */ new Set([
   "return",
   "satisfies",
   "in"
-]), jn = /* @__PURE__ */ new Set(["if", "for", "some", "every", "let"]), Ei = {
+]), Bn = /* @__PURE__ */ new Set(["if", "for", "some", "every", "let"]), Mi = {
   last: { min: 0, max: 0, args: [], ret: "number" },
   position: { min: 0, max: 0, args: [], ret: "number" },
   count: { min: 1, max: 1, args: ["nodes"], ret: "number" },
@@ -3590,7 +3591,7 @@ const $i = /* @__PURE__ */ new Set([
   floor: { min: 1, max: 1, args: ["num"], ret: "arg0" },
   ceiling: { min: 1, max: 1, args: ["num"], ret: "arg0" },
   round: { min: 1, max: 1, args: ["num"], ret: "arg0" }
-}, yt = /* @__PURE__ */ new Set(["node", "text", "comment", "processing-instruction"]), Si = /* @__PURE__ */ new Set([
+}, $t = /* @__PURE__ */ new Set(["node", "text", "comment", "processing-instruction"]), _i = /* @__PURE__ */ new Set([
   "current",
   "key",
   "document",
@@ -3602,8 +3603,8 @@ const $i = /* @__PURE__ */ new Set([
   "unparsed-entity-uri",
   "unparsed-text",
   "regex-group"
-]), Ne = (e) => e.kind === "number" || e.kind === "double", wt = (e) => e.card !== "many";
-class Ti {
+]), Re = (e) => e.kind === "number" || e.kind === "double", Et = (e) => e.card !== "many";
+class Bi {
   constructor(t) {
     this.toks = t;
   }
@@ -3617,7 +3618,7 @@ class Ti {
   }
   next() {
     const t = this.toks[this.i++];
-    if (!t) throw new te("an incomplete expression");
+    if (!t) throw new se("an incomplete expression");
     return t;
   }
   accept(t, n) {
@@ -3626,7 +3627,7 @@ class Ti {
   }
   expect(t) {
     const n = this.peek();
-    if (!n || n.kind !== t) throw new te(this.describeUnexpected(n));
+    if (!n || n.kind !== t) throw new se(this.describeUnexpected(n));
     return this.i++, n;
   }
   noteDiff(t) {
@@ -3637,11 +3638,11 @@ class Ti {
     n > 0 && this.prefixes.add(t.slice(0, n));
   }
   describeUnexpected(t) {
-    return t ? t.kind === "bad" ? `XPath 2.0+ syntax (${t.value})` : t.kind === "opname" && $i.has(t.value) ? `XPath 2.0 operator '${t.value}'` : t.kind === "opname" ? `'${t.value}' where an operator is expected` : t.kind === "," ? "a sequence (XPath 2.0)" : `unexpected '${t.value}'` : "an incomplete expression";
+    return t ? t.kind === "bad" ? `XPath 2.0+ syntax (${t.value})` : t.kind === "opname" && zi.has(t.value) ? `XPath 2.0 operator '${t.value}'` : t.kind === "opname" ? `'${t.value}' where an operator is expected` : t.kind === "," ? "a sequence (XPath 2.0)" : `unexpected '${t.value}'` : "an incomplete expression";
   }
   parseAll() {
     const t = this.expr();
-    if (this.i < this.toks.length) throw new te(this.describeUnexpected(this.peek()));
+    if (this.i < this.toks.length) throw new se(this.describeUnexpected(this.peek()));
     return t;
   }
   expr() {
@@ -3686,7 +3687,7 @@ class Ti {
       const n = this.accept("<") ?? this.accept("<=") ?? this.accept(">") ?? this.accept(">=");
       if (!n) return t;
       const a = this.additiveExpr();
-      (!Ne(t) || !Ne(a)) && this.noteDiff(`'${n.value}' on non-numbers differs in XPath 2.0`), t = { kind: "boolean", card: "one" };
+      (!Re(t) || !Re(a)) && this.noteDiff(`'${n.value}' on non-numbers differs in XPath 2.0`), t = { kind: "boolean", card: "one" };
     }
   }
   additiveExpr() {
@@ -3708,13 +3709,13 @@ class Ti {
     }
   }
   arith(t, n, a) {
-    return (!Ne(t) || !Ne(n)) && this.noteDiff(`'${a}' on non-numbers differs in XPath 2.0`), { kind: t.kind === "double" || n.kind === "double" || a === "div" ? "double" : "number", card: "one" };
+    return (!Re(t) || !Re(n)) && this.noteDiff(`'${a}' on non-numbers differs in XPath 2.0`), { kind: t.kind === "double" || n.kind === "double" || a === "div" ? "double" : "number", card: "one" };
   }
   unaryExpr() {
     let t = !1;
     for (; this.accept("-"); ) t = !0;
     const n = this.unionExpr();
-    return t ? (Ne(n) || this.noteDiff("unary '-' on a non-number differs in XPath 2.0"), { kind: Ne(n) ? n.kind : "double", card: "one" }) : n;
+    return t ? (Re(n) || this.noteDiff("unary '-' on a non-number differs in XPath 2.0"), { kind: Re(n) ? n.kind : "double", card: "one" }) : n;
   }
   unionExpr() {
     let t = this.pathExpr();
@@ -3726,8 +3727,8 @@ class Ti {
   }
   pathExpr() {
     const t = this.peek();
-    if (!t) throw new te("an incomplete expression");
-    if (t.kind === "var" || t.kind === "(" || t.kind === "str" || t.kind === "num" || t.kind === "func" && !yt.has(t.value)) {
+    if (!t) throw new se("an incomplete expression");
+    if (t.kind === "var" || t.kind === "(" || t.kind === "str" || t.kind === "num" || t.kind === "func" && !$t.has(t.value)) {
       let n = this.filterExpr();
       return (this.peek()?.kind === "/" || this.peek()?.kind === "//") && (n.kind !== "nodes" && this.noteDiff("a path step after a non-node value"), this.next(), this.relativePath(), n = { kind: "nodes", card: "many" }), n;
     }
@@ -3749,26 +3750,26 @@ class Ti {
       case "num":
         return { kind: "number", card: "one" };
       case "(": {
-        if (this.peek()?.kind === ")") throw new te("an empty sequence () (XPath 2.0)");
+        if (this.peek()?.kind === ")") throw new se("an empty sequence () (XPath 2.0)");
         const n = this.expr();
-        if (this.peek()?.kind === ",") throw new te("a sequence (XPath 2.0)");
+        if (this.peek()?.kind === ",") throw new se("a sequence (XPath 2.0)");
         return this.expect(")"), n;
       }
       case "func":
         return this.functionCall(t);
       default:
-        throw new te(this.describeUnexpected(t));
+        throw new se(this.describeUnexpected(t));
     }
   }
   functionCall(t) {
     const n = t.value;
-    if (jn.has(n)) throw new te(`an XPath 2.0 '${n}' expression`);
+    if (Bn.has(n)) throw new se(`an XPath 2.0 '${n}' expression`);
     if (n === "current" && (this.usesCurrent = !0), n.includes(":"))
-      throw this.notePrefix(n), new te(`function ${n}() (not in XPath 1.0)`);
-    const a = Ei[n];
+      throw this.notePrefix(n), new se(`function ${n}() (not in XPath 1.0)`);
+    const a = Mi[n];
     if (!a)
-      throw new te(
-        Si.has(n) ? `XSLT function ${n}()` : `function ${n}() (not in XPath 1.0)`
+      throw new se(
+        _i.has(n) ? `XSLT function ${n}()` : `function ${n}() (not in XPath 1.0)`
       );
     this.expect("(");
     const i = [];
@@ -3776,32 +3777,32 @@ class Ti {
       for (; i.push(this.expr()), !this.accept(")"); )
         this.expect(",");
     if (i.length < a.min || i.length > a.max)
-      throw new te(`${n}() with ${i.length} argument${i.length === 1 ? "" : "s"}`);
-    a.differs && this.noteDiff(a.differs), i.forEach((s, l) => this.checkArg(n, a.args[Math.min(l, a.args.length - 1)], s)), n === "string" && i[0]?.kind === "double" && this.noteDiff("string() of a double is formatted differently in XPath 2.0"), n === "concat" && i.some((s) => s.kind === "double") && this.noteDiff("a double is formatted differently in XPath 2.0");
-    const r = a.ret === "arg0" ? i[0]?.kind === "double" ? "double" : "number" : a.ret;
-    return { kind: r, card: r === "nodes" ? "many" : "one" };
+      throw new se(`${n}() with ${i.length} argument${i.length === 1 ? "" : "s"}`);
+    a.differs && this.noteDiff(a.differs), i.forEach((s, c) => this.checkArg(n, a.args[Math.min(c, a.args.length - 1)], s)), n === "string" && i[0]?.kind === "double" && this.noteDiff("string() of a double is formatted differently in XPath 2.0"), n === "concat" && i.some((s) => s.kind === "double") && this.noteDiff("a double is formatted differently in XPath 2.0");
+    const o = a.ret === "arg0" ? i[0]?.kind === "double" ? "double" : "number" : a.ret;
+    return { kind: o, card: o === "nodes" ? "many" : "one" };
   }
   checkArg(t, n, a) {
-    const i = (r) => this.noteDiff(`${t}() ${r} in XPath 2.0`);
+    const i = (o) => this.noteDiff(`${t}() ${o} in XPath 2.0`);
     switch (n) {
       case "nodes":
         a.kind !== "nodes" && i("given a non-node argument behaves differently");
         break;
       case "nodes1":
-        (a.kind !== "nodes" || !wt(a)) && i("given more than one node raises an error");
+        (a.kind !== "nodes" || !Et(a)) && i("given more than one node raises an error");
         break;
       case "str":
-        a.kind === "string" || a.kind === "nodes" && wt(a) || i("needs a single string");
+        a.kind === "string" || a.kind === "nodes" && Et(a) || i("needs a single string");
         break;
       case "str1":
         a.kind === "string" || a.kind === "nodes" && a.card === "one" || i("needs exactly one string");
         break;
       case "num":
-        Ne(a) || i("needs a number");
+        Re(a) || i("needs a number");
         break;
       case "any1":
       case "atom1":
-        (!wt(a) || a.kind === "any") && i("given more than one item raises an error");
+        (!Et(a) || a.kind === "any") && i("given more than one item raises an error");
         break;
     }
   }
@@ -3818,7 +3819,7 @@ class Ti {
     return t.kind === "//" ? (this.next(), this.relativePath(), { kind: "nodes", card: "many" }) : this.relativePath();
   }
   startsStep(t) {
-    return ["name", "star", "axis", "@", ".", ".."].includes(t.kind) || t.kind === "func" && yt.has(t.value);
+    return ["name", "star", "axis", "@", ".", ".."].includes(t.kind) || t.kind === "func" && $t.has(t.value);
   }
   relativePath() {
     let t = this.step(), n = 1;
@@ -3849,32 +3850,32 @@ class Ti {
         "preceding",
         "preceding-sibling",
         "self"
-      ].includes(n)) throw new te(`the axis '${n}'`);
+      ].includes(n)) throw new se(`the axis '${n}'`);
       n === "namespace" && this.noteDiff("the namespace axis is not available in XPath 2.0"), a = this.next();
     } else
       a = t;
     let i = !1;
     if (a.kind === "name")
       this.notePrefix(a.value), i = !a.value.endsWith(":*");
-    else if (a.kind !== "star") if (a.kind === "func" && yt.has(a.value))
+    else if (a.kind !== "star") if (a.kind === "func" && $t.has(a.value))
       this.expect("("), a.value === "processing-instruction" && this.accept("str"), this.expect(")");
-    else throw a.kind === "func" ? new te(
+    else throw a.kind === "func" ? new se(
       ["element", "attribute", "document-node", "schema-element", "schema-attribute"].includes(
         a.value
       ) ? `the XPath 2.0 kind test ${a.value}()` : `function ${a.value}() in a path step`
-    ) : new te(this.describeUnexpected(a));
+    ) : new se(this.describeUnexpected(a));
     for (; this.peek()?.kind === "["; ) this.predicate();
     return n === "attribute" && i || n === "self" || n === "parent" ? "opt" : "many";
   }
 }
-const st = /* @__PURE__ */ new Map();
-function Wt(e) {
-  const t = st.get(e);
+const dt = /* @__PURE__ */ new Map();
+function Qt(e) {
+  const t = dt.get(e);
   if (t) return t;
-  const n = ki(e), a = new Ti(n);
+  const n = Pi(e), a = new Bi(n);
   let i;
   try {
-    if (n.length === 0) throw new te("an empty expression");
+    if (n.length === 0) throw new se("an empty expression");
     i = {
       xpath1: !0,
       type: a.parseAll(),
@@ -3884,60 +3885,60 @@ function Wt(e) {
       prefixes: [...a.prefixes],
       usesCurrent: a.usesCurrent
     };
-  } catch (r) {
-    if (!(r instanceof te)) throw r;
+  } catch (o) {
+    if (!(o instanceof se)) throw o;
     const s = n.findIndex(
-      (d, p) => d.kind === "name" && jn.has(d.value) && n[p + 1]?.kind === "var"
+      (u, p) => u.kind === "name" && Bn.has(u.value) && n[p + 1]?.kind === "var"
     );
-    s !== -1 && (r.message = `an XPath 2.0 '${n[s].value}' expression`);
-    const l = [], c = /* @__PURE__ */ new Set();
-    let u = !1;
-    n.forEach((d, p) => {
-      d.kind === "var" && !l.includes(d.value) && l.push(d.value), (d.kind === "name" || d.kind === "func" || d.kind === "var") && d.value.includes(":") && c.add(d.value.slice(0, d.value.indexOf(":"))), d.kind === "func" && d.value === "current" && n[p + 1]?.kind === "(" && n[p + 2]?.kind === ")" && (u = !0);
+    s !== -1 && (o.message = `an XPath 2.0 '${n[s].value}' expression`);
+    const c = [], l = /* @__PURE__ */ new Set();
+    let d = !1;
+    n.forEach((u, p) => {
+      u.kind === "var" && !c.includes(u.value) && c.push(u.value), (u.kind === "name" || u.kind === "func" || u.kind === "var") && u.value.includes(":") && l.add(u.value.slice(0, u.value.indexOf(":"))), u.kind === "func" && u.value === "current" && n[p + 1]?.kind === "(" && n[p + 2]?.kind === ")" && (d = !0);
     });
-    for (const d of Ln(e)) l.includes(d) || l.push(d);
+    for (const u of Xn(e)) c.includes(u) || c.push(u);
     i = {
       xpath1: !1,
-      notXPath1Reason: `uses ${r.message}`,
+      notXPath1Reason: `uses ${o.message}`,
       sameIn2: !1,
       diffReason: "not XPath 1.0",
-      variables: l,
-      prefixes: [...c],
-      usesCurrent: u
+      variables: c,
+      prefixes: [...l],
+      usesCurrent: d
     };
   }
-  return st.size > 5e3 && st.clear(), st.set(e, i), i;
+  return dt.size > 5e3 && dt.clear(), dt.set(e, i), i;
 }
-function Ln(e) {
+function Xn(e) {
   const t = [];
-  return Rn(e, (n) => {
+  return Fn(e, (n) => {
     t.includes(n) || t.push(n);
   }), t;
 }
-function Rn(e, t) {
+function Fn(e, t) {
   let n = "", a = 0;
   for (; a < e.length; ) {
     const i = e[a];
     if (i === '"' || i === "'") {
-      const r = e.indexOf(i, a + 1), s = r === -1 ? e.length : r + 1;
+      const o = e.indexOf(i, a + 1), s = o === -1 ? e.length : o + 1;
       n += e.slice(a, s), a = s;
       continue;
     }
     if (i === "(" && e[a + 1] === ":") {
-      const r = e.indexOf(":)", a + 2), s = r === -1 ? e.length : r + 2;
+      const o = e.indexOf(":)", a + 2), s = o === -1 ? e.length : o + 2;
       n += e.slice(a, s), a = s;
       continue;
     }
     if (i === "$") {
-      const r = Ct(e, a + 1), s = ze(e, r);
-      if (s > r) {
-        let l = s;
+      const o = Ot(e, a + 1), s = Xe(e, o);
+      if (s > o) {
+        let c = s;
         if (e[s] === ":" && e[s + 1] !== ":") {
-          const d = ze(e, s + 1);
-          d > s + 1 && (l = d);
+          const u = Xe(e, s + 1);
+          u > s + 1 && (c = u);
         }
-        const c = e.slice(r, l), u = t(c);
-        n += u ?? e.slice(a, l), a = l;
+        const l = e.slice(o, c), d = t(l);
+        n += d ?? e.slice(a, c), a = c;
         continue;
       }
     }
@@ -3945,10 +3946,10 @@ function Rn(e, t) {
   }
   return n;
 }
-function Ht(e) {
-  return Ln(e);
+function Jt(e) {
+  return Xn(e);
 }
-function vt(e) {
+function St(e) {
   if (typeof e == "boolean") return e ? "true()" : "false()";
   if (typeof e == "number") {
     if (Number.isNaN(e)) return "(0 div 0)";
@@ -3960,59 +3961,59 @@ function vt(e) {
   }
   return e.includes("'") ? e.includes('"') ? `concat(${e.split("'").map((t) => `'${t}'`).join(`, "'", `)})` : `"${e}"` : `'${e}'`;
 }
-function On(e, t) {
-  return Rn(e, (n) => t.get(n));
+function Gn(e, t) {
+  return Fn(e, (n) => t.get(n));
 }
-function Vt(e, t) {
+function en(e, t) {
   let n = "", a = 0;
   for (; a < e.length; ) {
     const i = e[a];
     if (i === '"' || i === "'") {
-      const s = e.indexOf(i, a + 1), l = s === -1 ? e.length : s + 1;
-      n += e.slice(a, l), a = l;
+      const s = e.indexOf(i, a + 1), c = s === -1 ? e.length : s + 1;
+      n += e.slice(a, c), a = c;
       continue;
     }
-    const r = /^current\s*\(\s*\)/.exec(e.slice(a));
-    if (r && (a === 0 || !(In.test(e[a - 1]) || /[:$]/.test(e[a - 1])))) {
-      n += `$${t}`, a += r[0].length;
+    const o = /^current\s*\(\s*\)/.exec(e.slice(a));
+    if (o && (a === 0 || !(_n.test(e[a - 1]) || /[:$]/.test(e[a - 1])))) {
+      n += `$${t}`, a += o[0].length;
       continue;
     }
     n += i, a++;
   }
   return n;
 }
-let ct = null, Ie = null, Ge = { status: "idle", version: 0 };
-const Ni = /* @__PURE__ */ new Set();
-function Ai(e) {
+let mt = null, qe = null, Ve = { status: "idle", version: 0 };
+const Xi = /* @__PURE__ */ new Set();
+function Fi(e) {
   return "evaluateXPath" in e ? e : e.default;
 }
-const Ci = () => import("./browser-chunks/fontoxpath.esm-CjmwCGKP.js").then(Ai);
-let Di = Ci;
-function dt(e) {
-  Ge = { ...e, version: Ge.version + 1 };
-  for (const t of Ni) t();
+const Gi = () => import("./browser-chunks/fontoxpath.esm-CjmwCGKP.js").then(Fi);
+let Ui = Gi;
+function ft(e) {
+  Ve = { ...e, version: Ve.version + 1 };
+  for (const t of Xi) t();
 }
-function Ii() {
-  dt({ status: Ge.status, error: Ge.error });
+function Wi() {
+  ft({ status: Ve.status, error: Ve.error });
 }
-function Pn() {
-  return Ge;
+function Un() {
+  return Ve;
 }
-function ji() {
-  return ct;
+function Vi() {
+  return mt;
 }
-function zn(e = {}) {
-  return ct ? Promise.resolve(ct) : Ie || (Ge.status === "failed" && !e.retry ? Promise.resolve(null) : (dt({ status: "loading" }), Ie = Di().then(
-    (t) => (ct = t, Ie = null, dt({ status: "ready" }), t),
-    (t) => (Ie = null, dt({ status: "failed", error: t instanceof Error ? t.message : String(t) }), null)
-  ), Ie));
+function Wn(e = {}) {
+  return mt ? Promise.resolve(mt) : qe || (Ve.status === "failed" && !e.retry ? Promise.resolve(null) : (ft({ status: "loading" }), qe = Ui().then(
+    (t) => (mt = t, qe = null, ft({ status: "ready" }), t),
+    (t) => (qe = null, ft({ status: "failed", error: t instanceof Error ? t.message : String(t) }), null)
+  ), qe));
 }
-const zt = /* @__PURE__ */ new Set([
+const Ft = /* @__PURE__ */ new Set([
   "http://purl.oclc.org/dsdl/schematron",
   // ISO
   "http://www.ascc.net/xml/schematron"
   // legacy 1.x
-]), Li = "http://www.tei-c.org/ns/1.0", Ri = "http://www.w3.org/XML/1998/namespace", _e = "oxide-current", Oi = /* @__PURE__ */ new Set(["xs", "fn", "math", "map", "array", "err", "local"]), Pi = /* @__PURE__ */ new Set(["xslt", "xslt1", "xpath", "xpath1", "exslt"]), Yt = /* @__PURE__ */ new Set([
+]), Hi = "http://www.tei-c.org/ns/1.0", Yi = "http://www.w3.org/XML/1998/namespace", Ge = "oxide-current", Ki = /* @__PURE__ */ new Set(["xs", "fn", "math", "map", "array", "err", "local"]), Zi = /* @__PURE__ */ new Set(["xslt", "xslt1", "xpath", "xpath1", "exslt"]), tn = /* @__PURE__ */ new Set([
   "xslt2",
   "xslt3",
   "xpath2",
@@ -4022,16 +4023,16 @@ const zt = /* @__PURE__ */ new Set([
   "xquery3",
   "xquery31"
 ]);
-function Q(e, t) {
-  return e.localName !== t ? !1 : e.namespaceURI === null || zt.has(e.namespaceURI);
+function ae(e, t) {
+  return e.localName !== t ? !1 : e.namespaceURI === null || Ft.has(e.namespaceURI);
 }
-function qn(e) {
-  return e.namespaceURI === null || zt.has(e.namespaceURI);
+function Vn(e) {
+  return e.namespaceURI === null || Ft.has(e.namespaceURI);
 }
-function me(e, t) {
-  return Array.from(e.children).filter((n) => Q(n, t));
+function be(e, t) {
+  return Array.from(e.children).filter((n) => ae(n, t));
 }
-function zi(e, t) {
+function Qi(e, t) {
   switch ((e ?? "").toLowerCase()) {
     case "fatal":
     case "error":
@@ -4046,68 +4047,68 @@ function zi(e, t) {
       return t === "assert" ? "error" : "warning";
   }
 }
-function qi(e, t, n = {}) {
-  const a = he(e);
-  if (we(a))
+function Ji(e, t, n = {}) {
+  const a = xe(e);
+  if (ke(a))
     throw new Error("Not well-formed XML");
   const i = a.documentElement;
-  if (!Q(i, "schema"))
+  if (!ae(i, "schema"))
     throw new Error(`Root element is <${i.localName}>, expected Schematron <schema>`);
-  const r = [];
-  _n(i, n.files ?? {}, r, 0, /* @__PURE__ */ new Set());
-  const s = Array.from(i.getElementsByTagName("*")).filter(qn), l = Mn(s), u = me(i, "title")[0]?.textContent?.trim() || null, d = Xn({
+  const o = [];
+  Yn(i, n.files ?? {}, o, 0, /* @__PURE__ */ new Set());
+  const s = Array.from(i.getElementsByTagName("*")).filter(Vn), c = Hn(s), d = be(i, "title")[0]?.textContent?.trim() || null, u = Kn({
     name: t,
-    title: u,
-    nsMap: l,
+    title: d,
+    nsMap: c,
     queryBinding: i.getAttribute("queryBinding"),
     defaultPhase: i.getAttribute("defaultPhase"),
-    schemaLets: me(i, "let"),
-    phases: me(i, "phase"),
-    patternEls: me(i, "pattern"),
+    schemaLets: be(i, "let"),
+    phases: be(i, "phase"),
+    patternEls: be(i, "pattern"),
     looseRules: [],
     all: s,
-    skips: r
+    skips: o
   });
-  if (d.testCount + d.skippedCount === 0)
+  if (u.testCount + u.skippedCount === 0)
     throw new Error("No <rule>/<assert> found — is this a Schematron file?");
-  return d;
+  return u;
 }
-function Kt(e, t) {
-  const n = he(e);
-  if (we(n)) return null;
+function nn(e, t) {
+  const n = xe(e);
+  if (ke(n)) return null;
   const a = [];
-  for (const c of zt) a.push(...Array.from(n.getElementsByTagNameNS(c, "*")));
+  for (const l of Ft) a.push(...Array.from(n.getElementsByTagNameNS(l, "*")));
   if (a.length === 0) return null;
-  a.sort((c, u) => c.compareDocumentPosition(u) & Va ? -1 : 1);
+  a.sort((l, d) => l.compareDocumentPosition(d) & ci ? -1 : 1);
   const i = [];
-  for (const c of a.filter((u) => u.localName === "include"))
+  for (const l of a.filter((d) => d.localName === "include"))
     i.push({
-      where: `include '${c.getAttribute("href") ?? ""}'`,
+      where: `include '${l.getAttribute("href") ?? ""}'`,
       reason: "included file is not available inside a RELAX NG schema",
       count: 0
     });
-  const r = a.find((c) => c.localName === "schema"), s = (c) => {
-    const u = c.parentElement;
-    return !u || !qn(u) || u === r;
-  }, l = Xn({
+  const o = a.find((l) => l.localName === "schema"), s = (l) => {
+    const d = l.parentElement;
+    return !d || !Vn(d) || d === o;
+  }, c = Kn({
     name: t,
     title: null,
-    nsMap: Mn(a),
-    queryBinding: r?.getAttribute("queryBinding") ?? "xslt2",
-    defaultPhase: r?.getAttribute("defaultPhase") ?? null,
-    schemaLets: a.filter((c) => c.localName === "let" && s(c)),
-    phases: a.filter((c) => c.localName === "phase"),
-    patternEls: a.filter((c) => c.localName === "pattern"),
+    nsMap: Hn(a),
+    queryBinding: o?.getAttribute("queryBinding") ?? "xslt2",
+    defaultPhase: o?.getAttribute("defaultPhase") ?? null,
+    schemaLets: a.filter((l) => l.localName === "let" && s(l)),
+    phases: a.filter((l) => l.localName === "phase"),
+    patternEls: a.filter((l) => l.localName === "pattern"),
     // A rule embedded without its own <pattern> forms a pattern by itself.
     looseRules: a.filter(
-      (c) => c.localName === "rule" && !(c.parentElement && Q(c.parentElement, "pattern")) && !(c.parentElement && Q(c.parentElement, "rules"))
+      (l) => l.localName === "rule" && !(l.parentElement && ae(l.parentElement, "pattern")) && !(l.parentElement && ae(l.parentElement, "rules"))
     ),
     all: a,
     skips: i
   });
-  return l.embedded = !0, l.testCount + l.skippedCount === 0 ? null : l;
+  return c.embedded = !0, c.testCount + c.skippedCount === 0 ? null : c;
 }
-function Mn(e) {
+function Hn(e) {
   const t = {};
   for (const n of e) {
     if (n.localName !== "ns") continue;
@@ -4116,51 +4117,51 @@ function Mn(e) {
   }
   return t;
 }
-function _n(e, t, n, a, i) {
-  const r = Array.from(e.getElementsByTagName("*")).filter((s) => Q(s, "include"));
-  for (const s of r) {
-    const l = s.getAttribute("href") ?? "", [c, u] = l.split("#"), d = c.split("/").pop() ?? c, p = (T) => Object.prototype.hasOwnProperty.call(t, T) && typeof t[T] == "string" ? t[T] : void 0, h = p(c) ?? p(d), g = (T) => {
-      n.push({ where: `include '${l}'`, reason: T, count: 0 }), s.remove();
+function Yn(e, t, n, a, i) {
+  const o = Array.from(e.getElementsByTagName("*")).filter((s) => ae(s, "include"));
+  for (const s of o) {
+    const c = s.getAttribute("href") ?? "", [l, d] = c.split("#"), u = l.split("/").pop() ?? l, p = (D) => Object.prototype.hasOwnProperty.call(t, D) && typeof t[D] == "string" ? t[D] : void 0, m = p(l) ?? p(u), g = (D) => {
+      n.push({ where: `include '${c}'`, reason: D, count: 0 }), s.remove();
     };
-    if (h === void 0) {
+    if (m === void 0) {
       g("file not supplied — choose it together with the rule set (nothing is fetched)");
       continue;
     }
-    if (a > 20 || i.has(d)) {
+    if (a > 20 || i.has(u)) {
       g("include cycle");
       continue;
     }
-    const b = he(h);
-    if (we(b)) {
+    const f = xe(m);
+    if (ke(f)) {
       g("included file is not well-formed XML");
       continue;
     }
-    let f = b.documentElement;
-    if (u && (f = Array.from(b.getElementsByTagName("*")).find(
-      (T) => T.getAttribute("id") === u
-    ) ?? null), !f) {
-      g(`no element with id '${u}' in the included file`);
+    let b = f.documentElement;
+    if (d && (b = Array.from(f.getElementsByTagName("*")).find(
+      (D) => D.getAttribute("id") === d
+    ) ?? null), !b) {
+      g(`no element with id '${d}' in the included file`);
       continue;
     }
-    i.add(d), _n(f, t, n, a + 1, i), i.delete(d);
-    const $ = s.ownerDocument, S = Q(f, "schema") ? Array.from(f.children) : [f];
-    for (const T of S) s.parentNode?.insertBefore($.importNode(T, !0), s);
+    i.add(u), Yn(b, t, n, a + 1, i), i.delete(u);
+    const x = s.ownerDocument, S = ae(b, "schema") ? Array.from(b.children) : [b];
+    for (const D of S) s.parentNode?.insertBefore(x.importNode(D, !0), s);
     s.remove();
   }
 }
-class kt extends Error {
+class Tt extends Error {
 }
-function je(e, t) {
+function Pe(e, t) {
   if (!t || t.size === 0 || !e.includes("$")) return e;
-  const n = [...t.keys()].sort((r, s) => s.length - r.length);
+  const n = [...t.keys()].sort((o, s) => s.length - o.length);
   let a = "", i = 0;
   for (; i < e.length; ) {
     if (e[i] === "$") {
-      const r = n.find(
+      const o = n.find(
         (s) => e.startsWith(s, i + 1) && !/[\w\-·\p{L}]/u.test(e[i + 1 + s.length] ?? "")
       );
-      if (r !== void 0) {
-        a += t.get(r), i += 1 + r.length;
+      if (o !== void 0) {
+        a += t.get(o), i += 1 + o.length;
         continue;
       }
     }
@@ -4168,327 +4169,327 @@ function je(e, t) {
   }
   return a;
 }
-function Mi(e) {
-  const t = et(), n = qt(e);
+function eo(e) {
+  const t = ot(), n = Gt(e);
   return (a) => t.compilesXPath1(a, n) ?? !0;
 }
-function qt(e) {
-  return (t) => t ? e[t] ?? (t === "tei" ? Li : t === "xml" ? Ri : null) : null;
+function Gt(e) {
+  return (t) => t ? e[t] ?? (t === "tei" ? Hi : t === "xml" ? Yi : null) : null;
 }
-const $t = String.raw`(?:[\p{L}_][\p{L}\p{N}_.\-·]*:)?[\p{L}_][\p{L}\p{N}_.\-·]*`, _i = new RegExp(
-  String.raw`^\s*(?:\(\s*(${$t}(?:\s*\|\s*${$t})*)\s*\)|(${$t}))\s*(?:[\[/]|$)`,
+const Nt = String.raw`(?:[\p{L}_][\p{L}\p{N}_.\-·]*:)?[\p{L}_][\p{L}\p{N}_.\-·]*`, to = new RegExp(
+  String.raw`^\s*(?:\(\s*(${Nt}(?:\s*\|\s*${Nt})*)\s*\)|(${Nt}))\s*(?:[\[/]|$)`,
   "u"
 );
-function Xi(e) {
+function no(e) {
   const t = [];
-  for (const n of Cn(e)) {
-    const a = _i.exec(n);
+  for (const n of zn(e)) {
+    const a = to.exec(n);
     if (!a) return null;
     t.push(...(a[1] ?? a[2]).split("|").map((i) => i.trim()));
   }
   return t.length > 0 ? t : null;
 }
-function Zt(e) {
+function an(e) {
   const t = /* @__PURE__ */ new Set(), n = /\$\s*([\p{L}_][\p{L}\p{N}_.\-·]*)\s*(?:in\b|:=)/gu;
   let a;
   for (; (a = n.exec(e)) !== null; ) t.add(a[1]);
   return t;
 }
-function Xn(e) {
-  const { nsMap: t, skips: n } = e, a = e.queryBinding?.trim().toLowerCase() || null, i = a && Yt.has(a) ? "2.0" : "1.0", r = e.queryBinding ? `queryBinding="${e.queryBinding}"` : "no queryBinding", s = a !== null && !Pi.has(a) && !Yt.has(a), l = Mi(t);
-  let c = !1;
-  const u = (k) => k in t || k === "xml" || k === "tei" || i === "2.0" && Oi.has(k), d = (k, z, O = {}) => {
-    const I = O.context ? Gn(k) : k, B = Wt(I);
+function Kn(e) {
+  const { nsMap: t, skips: n } = e, a = e.queryBinding?.trim().toLowerCase() || null, i = a && tn.has(a) ? "2.0" : "1.0", o = e.queryBinding ? `queryBinding="${e.queryBinding}"` : "no queryBinding", s = a !== null && !Zi.has(a) && !tn.has(a), c = eo(t);
+  let l = !1;
+  const d = (y) => y in t || y === "xml" || y === "tei" || i === "2.0" && Ki.has(y), u = (y, j, F = {}) => {
+    const G = F.context ? Qn(y) : y, U = Qt(G);
     if (s) return { skip: `unknown queryBinding '${e.queryBinding}'` };
-    const F = B.prefixes.find((X) => !u(X));
-    if (F)
+    const B = U.prefixes.find((V) => !d(V));
+    if (B)
       return {
-        skip: `namespace prefix '${F}' is not declared (add <ns prefix="${F}" uri="…"/>)`
+        skip: `namespace prefix '${B}' is not declared (add <ns prefix="${B}" uri="…"/>)`
       };
-    const W = i === "2.0" ? Zt(I) : /* @__PURE__ */ new Set(), se = Ht(I).filter((X) => !W.has(X)), oe = [], ne = (X) => {
-      if (oe.includes(X)) return null;
-      const U = z.get(X);
-      if (!U) return `variable $${X} is not defined`;
-      if (U.let.skip) return `uses variable $${X}, which cannot be evaluated (${U.let.skip})`;
-      if (i === "1.0" && U.nodes)
-        return `variable $${X} holds nodes; XPath 1.0 rule sets can only use string, number or boolean variables`;
-      for (const x of U.let.expr?.vars ?? []) {
-        const w = ne(x);
-        if (w) return w;
+    const O = i === "2.0" ? an(G) : /* @__PURE__ */ new Set(), he = Jt(G).filter((V) => !O.has(V)), J = [], ie = (V) => {
+      if (J.includes(V)) return null;
+      const W = j.get(V);
+      if (!W) return `variable $${V} is not defined`;
+      if (W.let.skip) return `uses variable $${V}, which cannot be evaluated (${W.let.skip})`;
+      if (i === "1.0" && W.nodes)
+        return `variable $${V} holds nodes; XPath 1.0 rule sets can only use string, number or boolean variables`;
+      for (const Y of W.let.expr?.vars ?? []) {
+        const Q = ie(Y);
+        if (Q) return Q;
       }
-      if (U.let.expr && U.let.expr.engine === "xpath2")
-        for (const x of Ht(U.let.expr.source)) {
-          if (Zt(U.let.expr.source).has(x)) continue;
-          const w = ne(x);
-          if (w) return w;
+      if (W.let.expr && W.let.expr.engine === "xpath2")
+        for (const Y of Jt(W.let.expr.source)) {
+          if (an(W.let.expr.source).has(Y)) continue;
+          const Q = ie(Y);
+          if (Q) return Q;
         }
-      return oe.push(X), null;
+      return J.push(V), null;
     };
-    for (const X of se) {
-      const U = ne(X);
-      if (U) return { skip: U };
+    for (const V of he) {
+      const W = ie(V);
+      if (W) return { skip: W };
     }
-    const H = [...z.keys()].filter((X) => oe.includes(X));
+    const Z = [...j.keys()].filter((V) => J.includes(V));
     if (i === "1.0") {
-      if (!B.xpath1)
-        return B.notXPath1Reason?.includes("XSLT function") ? { skip: `${B.notXPath1Reason}, which is not supported` } : { skip: `${B.notXPath1Reason}; the rule set uses XPath 1.0 (${r})` };
-      const X = On(I, new Map(H.map((U) => [U, "''"])));
-      return l(X) ? {
+      if (!U.xpath1)
+        return U.notXPath1Reason?.includes("XSLT function") ? { skip: `${U.notXPath1Reason}, which is not supported` } : { skip: `${U.notXPath1Reason}; the rule set uses XPath 1.0 (${o})` };
+      const V = Gn(G, new Map(Z.map((W) => [W, "''"])));
+      return c(V) ? {
         expr: {
-          source: k,
+          source: y,
           engine: "native",
-          code: I,
-          vars: H,
-          nodes: B.type?.kind === "nodes"
+          code: G,
+          vars: Z,
+          nodes: U.type?.kind === "nodes"
         }
       } : { skip: "the browser's XPath 1.0 engine rejects this expression" };
     }
-    if (B.xpath1 && B.sameIn2 && se.length === 0 && !B.usesCurrent && l(I))
+    if (U.xpath1 && U.sameIn2 && he.length === 0 && !U.usesCurrent && c(G))
       return {
-        expr: { source: k, engine: "native", code: I, vars: [], nodes: B.type?.kind === "nodes" }
+        expr: { source: y, engine: "native", code: G, vars: [], nodes: U.type?.kind === "nodes" }
       };
-    c = !0;
-    let ge = B.usesCurrent ? Vt(I, _e) : I;
-    return H.length > 0 && (ge = `let ${H.map((U) => {
-      const x = z.get(U), w = x.let.expr.source, v = w.includes("current()") ? Vt(w, _e) : w;
-      return x.let.scope === "global" ? `$${U} := (root(.) ! (${v}))` : `$${U} := (${v})`;
-    }).join(", ")} return (${ge})`), { expr: { source: k, engine: "xpath2", code: ge, vars: [], nodes: !1 } };
-  }, p = (k, z, O, I) => {
-    const B = k.getAttribute("name");
-    if (!B) return null;
-    const F = k.getAttribute("value"), W = { name: B, scope: O };
-    let se = !1;
-    if (F === null)
-      W.skip = "a let without @value (element content) is not supported";
+    l = !0;
+    let $e = U.usesCurrent ? en(G, Ge) : G;
+    return Z.length > 0 && ($e = `let ${Z.map((W) => {
+      const Y = j.get(W), Q = Y.let.expr.source, De = Q.includes("current()") ? en(Q, Ge) : Q;
+      return Y.let.scope === "global" ? `$${W} := (root(.) ! (${De}))` : `$${W} := (${De})`;
+    }).join(", ")} return (${$e})`), { expr: { source: y, engine: "xpath2", code: $e, vars: [], nodes: !1 } };
+  }, p = (y, j, F, G) => {
+    const U = y.getAttribute("name");
+    if (!U) return null;
+    const B = y.getAttribute("value"), O = { name: U, scope: F };
+    let he = !1;
+    if (B === null)
+      O.skip = "a let without @value (element content) is not supported";
     else {
-      const oe = je(F, I), ne = d(oe, z);
-      if (ne.skip) W.skip = ne.skip;
+      const J = Pe(B, G), ie = u(J, j);
+      if (ie.skip) O.skip = ie.skip;
       else {
-        W.expr = ne.expr;
-        const H = Wt(oe);
-        se = !!H.xpath1 && H.type?.kind === "nodes", i === "1.0" && se && (W.skip = "its value is a node-set; XPath 1.0 rule sets can only use string, number or boolean variables");
+        O.expr = ie.expr;
+        const Z = Qt(J);
+        he = !!Z.xpath1 && Z.type?.kind === "nodes", i === "1.0" && he && (O.skip = "its value is a node-set; XPath 1.0 rule sets can only use string, number or boolean variables");
       }
     }
-    return { let: W, nodes: se };
-  }, h = (k, z, O, I, B) => {
-    for (const F of k) {
-      const W = p(F, z, O, I);
-      W && (z.set(W.let.name, W), B?.push(W.let));
+    return { let: O, nodes: he };
+  }, m = (y, j, F, G, U) => {
+    for (const B of y) {
+      const O = p(B, j, F, G);
+      O && (j.set(O.let.name, O), U?.push(O.let));
     }
-  }, g = /* @__PURE__ */ new Map(), b = [];
-  h(e.schemaLets, g, "global", null, b);
-  let f = null, $ = null, S = null;
-  const T = e.defaultPhase?.trim();
-  if (T && T !== "#ALL") {
-    const k = e.phases.find((z) => z.getAttribute("id") === T);
-    k ? (f = T, $ = new Set(
-      me(k, "active").map((z) => z.getAttribute("pattern") ?? "")
-    ), h(me(k, "let"), g, "global", null, b)) : S = `the default phase '${T}' is not defined`;
+  }, g = /* @__PURE__ */ new Map(), f = [];
+  m(e.schemaLets, g, "global", null, f);
+  let b = null, x = null, S = null;
+  const D = e.defaultPhase?.trim();
+  if (D && D !== "#ALL") {
+    const y = e.phases.find((j) => j.getAttribute("id") === D);
+    y ? (b = D, x = new Set(
+      be(y, "active").map((j) => j.getAttribute("pattern") ?? "")
+    ), m(be(y, "let"), g, "global", null, f)) : S = `the default phase '${D}' is not defined`;
   }
-  const D = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map();
-  for (const k of e.all)
-    k.getAttribute("abstract") !== "true" || !k.getAttribute("id") || (k.localName === "rule" && D.set(k.getAttribute("id"), k), k.localName === "pattern" && M.set(k.getAttribute("id"), k));
-  const j = (k, z = 0) => {
-    if (z > 20) throw new kt("extends nests too deeply (cycle?)");
-    const O = [];
-    for (const I of Array.from(k.children))
-      if (Q(I, "extends")) {
-        const B = I.getAttribute("rule");
-        if (!B) throw new kt("extends with @href is not supported");
-        const F = D.get(B);
-        if (!F) throw new kt(`extends an unknown abstract rule '${B}'`);
-        O.push(...j(F, z + 1));
+  const T = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map();
+  for (const y of e.all)
+    y.getAttribute("abstract") !== "true" || !y.getAttribute("id") || (y.localName === "rule" && T.set(y.getAttribute("id"), y), y.localName === "pattern" && M.set(y.getAttribute("id"), y));
+  const z = (y, j = 0) => {
+    if (j > 20) throw new Tt("extends nests too deeply (cycle?)");
+    const F = [];
+    for (const G of Array.from(y.children))
+      if (ae(G, "extends")) {
+        const U = G.getAttribute("rule");
+        if (!U) throw new Tt("extends with @href is not supported");
+        const B = T.get(U);
+        if (!B) throw new Tt(`extends an unknown abstract rule '${U}'`);
+        F.push(...z(B, j + 1));
       } else
-        O.push(I);
-    return O;
-  }, G = [];
-  let A = 0, C = 0;
-  const E = (k) => {
-    let z = 0;
-    for (const O of k)
-      for (const I of [O, ...Array.from(O.getElementsByTagName("*"))])
-        (Q(I, "assert") || Q(I, "report")) && I.getAttribute("test") !== null && z++;
-    return z;
-  }, y = (k, z, O, I) => {
-    C++;
-    const B = I ? `pattern '${I}'` : `pattern ${C}`;
+        F.push(G);
+    return F;
+  }, _ = [];
+  let C = 0, A = 0;
+  const k = (y) => {
+    let j = 0;
+    for (const F of y)
+      for (const G of [F, ...Array.from(F.getElementsByTagName("*"))])
+        (ae(G, "assert") || ae(G, "report")) && G.getAttribute("test") !== null && j++;
+    return j;
+  }, v = (y, j, F, G) => {
+    A++;
+    const U = G ? `pattern '${G}'` : `pattern ${A}`;
     if (S) {
-      const H = E(z);
-      n.push({ where: B, reason: S, count: H });
+      const Z = k(j);
+      n.push({ where: U, reason: S, count: Z });
       return;
     }
-    if ($ && !(I && $.has(I))) {
-      const H = E(z);
-      H > 0 && n.push({
-        where: B,
-        reason: `phase not selected (the rule set runs phase '${f}')`,
-        count: H
+    if (x && !(G && x.has(G))) {
+      const Z = k(j);
+      Z > 0 && n.push({
+        where: U,
+        reason: `phase not selected (the rule set runs phase '${b}')`,
+        count: Z
       });
       return;
     }
-    const F = new Map(g), W = [];
-    k && h(me(k, "let"), F, "global", O, W);
-    const se = k?.getAttribute("role") ?? null, oe = [];
-    let ne = null;
-    for (const H of z) {
-      if (H.getAttribute("abstract") === "true") continue;
-      const ge = H.getAttribute("context");
-      if (ge === null) continue;
-      const X = je(ge, O), U = `${B} › rule '${X}'`, x = { context: X, lets: [], tests: [], where: U };
-      let w;
+    const B = new Map(g), O = [];
+    y && m(be(y, "let"), B, "global", F, O);
+    const he = y?.getAttribute("role") ?? null, J = [];
+    let ie = null;
+    for (const Z of j) {
+      if (Z.getAttribute("abstract") === "true") continue;
+      const $e = Z.getAttribute("context");
+      if ($e === null) continue;
+      const V = Pe($e, F), W = `${U} › rule '${V}'`, Y = { context: V, lets: [], tests: [], where: W };
+      let Q;
       try {
-        w = j(H);
-      } catch (_) {
-        x.skip = _ instanceof Error ? _.message : "extends failed";
-        const ae = E(Array.from(H.children).filter((be) => !Q(be, "extends")));
-        n.push({ where: U, reason: x.skip, count: ae }), ne = `comes after rule '${X}', which cannot be evaluated`, oe.push(x);
+        Q = z(Z);
+      } catch (P) {
+        Y.skip = P instanceof Error ? P.message : "extends failed";
+        const K = k(Array.from(Z.children).filter((re) => !ae(re, "extends")));
+        n.push({ where: W, reason: Y.skip, count: K }), ie = `comes after rule '${V}', which cannot be evaluated`, J.push(Y);
         continue;
       }
-      const v = w.filter(
-        (_) => (Q(_, "assert") || Q(_, "report")) && _.getAttribute("test") !== null
+      const De = Q.filter(
+        (P) => (ae(P, "assert") || ae(P, "report")) && P.getAttribute("test") !== null
       );
-      if (ne)
-        x.skip = ne;
+      if (ie)
+        Y.skip = ie;
       else {
-        const _ = d(X, F, { context: !0 });
-        _.skip ? (x.skip = `context: ${_.skip}`, ne = `comes after rule '${X}', whose context cannot be evaluated`) : x.contextExpr = _.expr;
+        const P = u(V, B, { context: !0 });
+        P.skip ? (Y.skip = `context: ${P.skip}`, ie = `comes after rule '${V}', whose context cannot be evaluated`) : Y.contextExpr = P.expr;
       }
-      const q = new Map(F);
-      x.skip || h(
-        w.filter((_) => Q(_, "let")),
-        q,
+      const w = new Map(B);
+      Y.skip || m(
+        Q.filter((P) => ae(P, "let")),
+        w,
         "rule",
-        O,
-        x.lets
+        F,
+        Y.lets
       );
-      const V = H.getAttribute("role") ?? se;
-      let K = 0;
-      const ie = /* @__PURE__ */ new Map();
-      for (const _ of v) {
-        const ae = Q(_, "assert") ? "assert" : "report", be = je(_.getAttribute("test"), O), Te = _.getAttribute("role") ?? V, J = {
-          test: be,
-          kind: ae,
-          role: Te,
-          severity: zi(Te, ae),
+      const E = Z.getAttribute("role") ?? he;
+      let $ = 0;
+      const I = /* @__PURE__ */ new Map();
+      for (const P of De) {
+        const K = ae(P, "assert") ? "assert" : "report", re = Pe(P.getAttribute("test"), F), de = P.getAttribute("role") ?? E, H = {
+          test: re,
+          kind: K,
+          role: de,
+          severity: Qi(de, K),
           message: "",
           parts: []
         };
-        if (x.skip)
-          J.skip = x.skip;
+        if (Y.skip)
+          H.skip = Y.skip;
         else {
-          const ve = d(be, q);
-          ve.skip ? J.skip = ve.skip : J.expr = ve.expr, J.parts = Bi(
-            _,
-            (De) => d(je(De, O), q).expr ?? null,
-            (De) => je(De, O)
+          const te = u(re, w);
+          te.skip ? H.skip = te.skip : H.expr = te.expr, H.parts = ao(
+            P,
+            (Ee) => u(Pe(Ee, F), w).expr ?? null,
+            (Ee) => Pe(Ee, F)
           );
         }
-        J.message = je(Bn(_), O), J.skip ? (K++, ie.set(J.skip, (ie.get(J.skip) ?? 0) + 1)) : A++, x.tests.push(J);
+        H.message = Pe(Zn(P), F), H.skip ? ($++, I.set(H.skip, (I.get(H.skip) ?? 0) + 1)) : C++, Y.tests.push(H);
       }
-      if (x.skip?.startsWith("context:") && v.length === 0 && n.push({ where: U, reason: x.skip, count: 0 }), K > 0)
-        for (const [_, ae] of ie) n.push({ where: U, reason: _, count: ae });
-      oe.push(x);
+      if (Y.skip?.startsWith("context:") && De.length === 0 && n.push({ where: W, reason: Y.skip, count: 0 }), $ > 0)
+        for (const [P, K] of I) n.push({ where: W, reason: P, count: K });
+      J.push(Y);
     }
-    G.push({ label: B, lets: W, rules: oe });
+    _.push({ label: U, lets: O, rules: J });
   };
-  for (const k of e.patternEls) {
-    if (k.getAttribute("abstract") === "true") continue;
-    const z = k.getAttribute("id"), O = k.getAttribute("is-a");
-    if (O) {
-      const I = M.get(O);
-      if (!I) {
-        C++, n.push({
-          where: z ? `pattern '${z}'` : `pattern ${C}`,
-          reason: `is-a names an unknown abstract pattern '${O}'`,
+  for (const y of e.patternEls) {
+    if (y.getAttribute("abstract") === "true") continue;
+    const j = y.getAttribute("id"), F = y.getAttribute("is-a");
+    if (F) {
+      const G = M.get(F);
+      if (!G) {
+        A++, n.push({
+          where: j ? `pattern '${j}'` : `pattern ${A}`,
+          reason: `is-a names an unknown abstract pattern '${F}'`,
           count: 0
         });
         continue;
       }
-      const B = /* @__PURE__ */ new Map();
-      for (const F of me(k, "param")) {
-        const W = F.getAttribute("name");
-        W && B.set(W, F.getAttribute("value") ?? "");
+      const U = /* @__PURE__ */ new Map();
+      for (const B of be(y, "param")) {
+        const O = B.getAttribute("name");
+        O && U.set(O, B.getAttribute("value") ?? "");
       }
-      y(I, me(I, "rule"), B, z);
+      v(G, be(G, "rule"), U, j);
       continue;
     }
-    y(k, me(k, "rule"), null, z);
+    v(y, be(y, "rule"), null, j);
   }
-  for (const k of e.looseRules) y(null, [k], null, null);
-  const L = n.reduce((k, z) => k + z.count, 0);
+  for (const y of e.looseRules) v(null, [y], null, null);
+  const L = n.reduce((y, j) => y + j.count, 0);
   return {
     name: e.name,
     title: e.title,
     nsMap: t,
     queryBinding: e.queryBinding,
     semantics: i,
-    phase: f,
-    patterns: G,
-    lets: b,
-    testCount: A,
+    phase: b,
+    patterns: _,
+    lets: f,
+    testCount: C,
     skippedCount: L,
     skips: n,
-    needsXPath2: c
+    needsXPath2: l
   };
 }
-function Bn(e) {
+function Zn(e) {
   let t = "";
   for (const n of Array.from(e.childNodes))
-    if (n.nodeType === Me.TEXT_NODE || n.nodeType === Me.CDATA_SECTION_NODE)
+    if (n.nodeType === Ce.TEXT_NODE || n.nodeType === Ce.CDATA_SECTION_NODE)
       t += n.textContent ?? "";
-    else if (n.nodeType === Me.ELEMENT_NODE) {
+    else if (n.nodeType === Ce.ELEMENT_NODE) {
       const a = n;
-      Q(a, "name") ? t += "<name>" : Q(a, "value-of") ? t += `{${a.getAttribute("select") ?? ""}}` : t += Bn(a);
+      ae(a, "name") ? t += "<name>" : ae(a, "value-of") ? t += `{${a.getAttribute("select") ?? ""}}` : t += Zn(a);
     }
   return t.replace(/\s+/g, " ").trim();
 }
-function Bi(e, t, n) {
-  const a = [], i = (r) => {
-    for (const s of Array.from(r.childNodes))
-      if (s.nodeType === Me.TEXT_NODE || s.nodeType === Me.CDATA_SECTION_NODE)
+function ao(e, t, n) {
+  const a = [], i = (o) => {
+    for (const s of Array.from(o.childNodes))
+      if (s.nodeType === Ce.TEXT_NODE || s.nodeType === Ce.CDATA_SECTION_NODE)
         a.push(n(s.textContent ?? ""));
-      else if (s.nodeType === Me.ELEMENT_NODE) {
-        const l = s;
-        if (Q(l, "name")) {
-          const c = l.getAttribute("path");
-          a.push({ kind: "name", expr: c ? t(`name(${c})`) : null });
-        } else if (Q(l, "value-of")) {
-          const c = l.getAttribute("select");
-          a.push({ kind: "value-of", expr: c ? t(c) : null });
+      else if (s.nodeType === Ce.ELEMENT_NODE) {
+        const c = s;
+        if (ae(c, "name")) {
+          const l = c.getAttribute("path");
+          a.push({ kind: "name", expr: l ? t(`name(${l})`) : null });
+        } else if (ae(c, "value-of")) {
+          const l = c.getAttribute("select");
+          a.push({ kind: "value-of", expr: l ? t(l) : null });
         } else
-          i(l);
+          i(c);
       }
   };
   return i(e), a;
 }
-function Gn(e) {
-  return Cn(e).map((t) => {
+function Qn(e) {
+  return zn(e).map((t) => {
     if (t.startsWith("/")) return t;
     if (t.startsWith("(")) {
-      const n = Gi(t, 0);
+      const n = io(t, 0);
       if (n > 0)
-        return `(${Gn(t.slice(1, n))})${t.slice(n + 1)}`;
+        return `(${Qn(t.slice(1, n))})${t.slice(n + 1)}`;
     }
     return /^(id|key|doc|document|root)\s*\(/.test(t) ? t : `//${t}`;
   }).join(" | ");
 }
-function Gi(e, t) {
+function io(e, t) {
   let n = 0, a = null;
   for (let i = t; i < e.length; i++) {
-    const r = e[i];
+    const o = e[i];
     if (a) {
-      r === a && (a = null);
+      o === a && (a = null);
       continue;
     }
-    if (r === '"' || r === "'") a = r;
-    else if (r === "(" || r === "[") n++;
-    else if ((r === ")" || r === "]") && (n--, n === 0))
+    if (o === '"' || o === "'") a = o;
+    else if (o === "(" || o === "[") n++;
+    else if ((o === ")" || o === "]") && (n--, n === 0))
       return i;
   }
   return -1;
 }
-const Ze = /* @__PURE__ */ new WeakMap();
-function Fi(e, t) {
+const nt = /* @__PURE__ */ new WeakMap();
+function oo(e, t) {
   for (const n of e.lets) n.expr && t(n.expr);
   for (const n of e.patterns)
     for (const a of n.rules) {
@@ -4496,73 +4497,73 @@ function Fi(e, t) {
       for (const i of a.lets) i.expr && t(i.expr);
       for (const i of a.tests) {
         i.expr && t(i.expr);
-        for (const r of i.parts) typeof r != "string" && r.expr && t(r.expr);
+        for (const o of i.parts) typeof o != "string" && o.expr && t(o.expr);
       }
     }
 }
-function Ui(e) {
+function so(e) {
   const t = e.split(`
 `).find((a) => /XP[SD]T\d{4}|XPST/.test(a)) ?? e.split(`
 `)[0], n = /XPST0017: Function Q\{[^}]*\}([\w.-]+) with arity of (\d+)/.exec(t);
   return n ? `function ${n[1]}() with ${n[2]} argument${n[2] === "1" ? "" : "s"} is not available` : t.startsWith("XPST0003") ? "XPath syntax not supported by the XPath 2.0 engine" : t.startsWith("XPST0081") ? "a namespace prefix is not declared" : t.startsWith("XPST0008") ? "a variable is not defined" : t.replace(/\s+/g, " ").slice(0, 160);
 }
-async function ht(e) {
-  if (!e || !e.needsXPath2 || Ze.has(e)) return;
-  const t = await zn();
-  if (!t || Ze.has(e)) return;
-  const n = /* @__PURE__ */ new Map(), a = he("<oxide-probe/>");
-  Fi(e, (i) => {
+async function yt(e) {
+  if (!e || !e.needsXPath2 || nt.has(e)) return;
+  const t = await Wn();
+  if (!t || nt.has(e)) return;
+  const n = /* @__PURE__ */ new Map(), a = xe("<oxide-probe/>");
+  oo(e, (i) => {
     if (!(i.engine !== "xpath2" || n.has(i.code)))
       try {
         t.evaluateXPath(
           i.code,
           a.documentElement,
           null,
-          { [_e]: a.documentElement },
+          { [Ge]: a.documentElement },
           t.evaluateXPath.ANY_TYPE,
           {
-            namespaceResolver: qt(e.nsMap)
+            namespaceResolver: Gt(e.nsMap)
           }
         );
-      } catch (r) {
-        const s = r instanceof Error ? r.message : String(r);
-        /^\s*XPST\d{4}|\bXPST\d{4}[:,]/.test(s) && !/XPST0008, The variable oxide/.test(s) && n.set(i.code, Ui(s));
+      } catch (o) {
+        const s = o instanceof Error ? o.message : String(o);
+        /^\s*XPST\d{4}|\bXPST\d{4}[:,]/.test(s) && !/XPST0008, The variable oxide/.test(s) && n.set(i.code, so(s));
       }
-  }), Ze.set(e, n), Ii();
+  }), nt.set(e, n), Wi();
 }
-function Wi(e, t, n) {
+function ro(e, t, n) {
   const a = [];
   for (let i = 0; i <= t; i++) {
-    const r = e.rules[i].contextExpr;
-    r && a.push(r);
+    const o = e.rules[i].contextExpr;
+    o && a.push(o);
   }
   return n.expr && a.push(n.expr), a;
 }
-function Fn(e) {
-  const t = Pn(), n = Ze.get(e), a = [...e.skips];
-  let i = 0, r = 0;
-  const s = /* @__PURE__ */ new Map(), l = (c, u) => {
-    const d = `${c}\0${u}`, p = s.get(d);
-    p ? p.count++ : s.set(d, { where: c, reason: u, count: 1 });
+function Jn(e) {
+  const t = Un(), n = nt.get(e), a = [...e.skips];
+  let i = 0, o = 0;
+  const s = /* @__PURE__ */ new Map(), c = (l, d) => {
+    const u = `${l}\0${d}`, p = s.get(u);
+    p ? p.count++ : s.set(u, { where: l, reason: d, count: 1 });
   };
-  for (const c of e.patterns)
-    c.rules.forEach((u, d) => {
-      for (const p of u.tests) {
+  for (const l of e.patterns)
+    l.rules.forEach((d, u) => {
+      for (const p of d.tests) {
         if (p.skip) continue;
-        const h = Wi(c, d, p), g = h.map((b) => b.engine === "xpath2" ? n?.get(b.code) : void 0).find((b) => b !== void 0);
+        const m = ro(l, u, p), g = m.map((f) => f.engine === "xpath2" ? n?.get(f.code) : void 0).find((f) => f !== void 0);
         if (g) {
-          l(u.where, g);
+          c(d.where, g);
           continue;
         }
-        if (h.some((b) => b.engine === "xpath2")) {
+        if (m.some((f) => f.engine === "xpath2")) {
           if (t.status === "failed") {
-            l(
-              u.where,
+            c(
+              d.where,
               `the XPath 2.0 engine could not be loaded (${t.error ?? "unknown error"})`
             );
             continue;
           }
-          n || r++;
+          n || o++;
         }
         i++;
       }
@@ -4572,26 +4573,34 @@ function Fn(e) {
     semantics: e.semantics,
     queryBinding: e.queryBinding,
     active: i,
-    skipped: a.reduce((c, u) => c + u.count, 0),
+    skipped: a.reduce((l, d) => l + d.count, 0),
     skips: a,
-    pending: r,
+    pending: o,
     needsXPath2: e.needsXPath2,
     engineStatus: e.needsXPath2 ? t.status === "ready" ? "ready" : t.status === "failed" ? "failed" : "loading" : "not-needed",
     engineError: t.error
   };
 }
-class Qt extends Error {
+class on extends Error {
 }
-function Hi(e, t, n) {
-  const a = n ?? he(e);
-  return we(a) ? [] : new Vi(e, a, t).run();
+function lo(e, t, n) {
+  const a = n ?? xe(e);
+  return ke(a) ? [] : new uo(e, a, t).run();
 }
-class Vi {
+function co(e) {
+  const t = e.nodeType === Ce.ATTRIBUTE_NODE ? e : null, n = t ? t.ownerElement : e.nodeType === Ce.ELEMENT_NODE ? e : e.parentElement;
+  return {
+    ...n ? { element: n.nodeName } : {},
+    ...n?.parentElement ? { parent: n.parentElement.nodeName } : {},
+    ...t ? { attribute: t.nodeName, value: t.value } : {}
+  };
+}
+class uo {
   constructor(t, n, a) {
-    this.xml = t, this.doc = n, this.schema = a, this.fx = a.needsXPath2 ? ji() : null, this.failures = Ze.get(a);
+    this.xml = t, this.doc = n, this.schema = a, this.fx = a.needsXPath2 ? Vi() : null, this.failures = nt.get(a);
     const i = n.documentElement.namespaceURI;
-    this.defaultNs = i && !Object.values(a.nsMap).includes(i) ? i : null, this.nativeResolver = qt(a.nsMap), this.fxOptions = {
-      namespaceResolver: (r) => r === "" ? this.defaultNs : this.nativeResolver(r)
+    this.defaultNs = i && !Object.values(a.nsMap).includes(i) ? i : null, this.nativeResolver = Gt(a.nsMap), this.fxOptions = {
+      namespaceResolver: (o) => o === "" ? this.defaultNs : this.nativeResolver(o)
     };
   }
   errors = [];
@@ -4607,7 +4616,7 @@ class Vi {
   elementCount = /* @__PURE__ */ new Map();
   pattern = null;
   patternIndex = 0;
-  platform = et();
+  platform = ot();
   /** fontoxpath's DOM facade for this run (null: it reads the DOM itself). */
   facade = this.platform.createXPath2DomFacade();
   run() {
@@ -4619,7 +4628,8 @@ class Vi {
         column: 1,
         severity: "warning",
         notice: "skipped",
-        checks: n
+        checks: n,
+        code: "schematron-skipped"
       });
     return this.errors;
   }
@@ -4634,38 +4644,38 @@ class Vi {
     this.pattern = t, this.patternIndex = n;
     const a = /* @__PURE__ */ new Set();
     for (let i = 0; i < t.rules.length; i++) {
-      const r = t.rules[i];
-      if (r.skip || !r.contextExpr || this.unavailable(r.contextExpr)) return;
+      const o = t.rules[i];
+      if (o.skip || !o.contextExpr || this.unavailable(o.contextExpr)) return;
       let s;
       try {
-        s = this.cannotMatch(r.context) ? [] : this.selectNodes(r.contextExpr, this.doc);
-      } catch (l) {
-        let c = 0;
-        for (let u = i; u < t.rules.length; u++)
-          c += t.rules[u].tests.filter((d) => !d.skip).length;
-        this.skipRuntime(`context '${r.context}' could not be evaluated (${Et(l)})`, c);
+        s = this.cannotMatch(o.context) ? [] : this.selectNodes(o.contextExpr, this.doc);
+      } catch (c) {
+        let l = 0;
+        for (let d = i; d < t.rules.length; d++)
+          l += t.rules[d].tests.filter((u) => !u.skip).length;
+        this.skipRuntime(`context '${o.context}' could not be evaluated (${At(c)})`, l);
         return;
       }
-      for (const l of s)
-        a.has(l) || (a.add(l), this.checkNode(r, l));
+      for (const c of s)
+        a.has(c) || (a.add(c), this.checkNode(o, c));
     }
   }
   /** True when none of the elements the context starts from occurs (see contextHeadNames). */
   cannotMatch(t) {
-    const n = Xi(t);
+    const n = no(t);
     if (!n) return !1;
     for (const a of n) {
-      const i = a.indexOf(":"), r = i === -1 ? a : a.slice(i + 1), s = i === -1 ? this.defaultNs : this.nativeResolver(a.slice(0, i));
+      const i = a.indexOf(":"), o = i === -1 ? a : a.slice(i + 1), s = i === -1 ? this.defaultNs : this.nativeResolver(a.slice(0, i));
       if (i !== -1 && s === null) return !1;
-      const l = `${s ?? ""}\0${r}`;
+      const c = `${s ?? ""}\0${o}`;
       if (this.elementCount.size === 0) {
         this.elementCount.set("", 0);
-        for (let c = this.doc.documentElement; c; c = c.firstElementChild ?? Ki(c)) {
-          const u = `${c.namespaceURI ?? ""}\0${c.localName}`;
-          this.elementCount.set(u, (this.elementCount.get(u) ?? 0) + 1);
+        for (let l = this.doc.documentElement; l; l = l.firstElementChild ?? mo(l)) {
+          const d = `${l.namespaceURI ?? ""}\0${l.localName}`;
+          this.elementCount.set(d, (this.elementCount.get(d) ?? 0) + 1);
         }
       }
-      if ((this.elementCount.get(l) ?? 0) > 0) return !1;
+      if ((this.elementCount.get(c) ?? 0) > 0) return !1;
     }
     return !0;
   }
@@ -4673,28 +4683,30 @@ class Vi {
     const a = /* @__PURE__ */ new Map();
     for (const i of t.tests) {
       if (i.skip || !i.expr || this.unavailable(i.expr)) continue;
-      let r;
+      let o;
       try {
-        r = this.evalBoolean(i.expr, n, t, a);
-      } catch (c) {
+        o = this.evalBoolean(i.expr, n, t, a);
+      } catch (l) {
         this.skipRuntime(
-          c instanceof Qt ? c.message : `'${i.test}' raised an error (${Et(c)})`
+          l instanceof on ? l.message : `'${i.test}' raised an error (${At(l)})`
         );
         continue;
       }
-      if (!(i.kind === "assert" ? !r : r)) continue;
-      const l = this.spanOf(n);
+      if (!(i.kind === "assert" ? !o : o)) continue;
+      const c = this.spanOf(n);
       this.errors.push({
         message: `[Schematron] ${this.renderMessage(i, n, t, a)}`,
-        line: l?.line ?? 1,
-        column: l?.column ?? 1,
-        ...l ? { endLine: l.endLine, endColumn: l.endColumn } : {},
-        severity: i.severity
+        line: c?.line ?? 1,
+        column: c?.column ?? 1,
+        ...c ? { endLine: c.endLine, endColumn: c.endColumn } : {},
+        severity: i.severity,
+        code: i.kind === "assert" ? "schematron-assert" : "schematron-report",
+        ...co(n)
       });
     }
   }
   spanOf(t) {
-    return this.locate || (this.locate = li(this.xml, this.doc)), this.locate(t);
+    return this.locate || (this.locate = $i(this.xml, this.doc)), this.locate(t);
   }
   // ── native evaluation ──
   evaluate1(t, n, a) {
@@ -4703,35 +4715,35 @@ class Vi {
   nativeCode(t) {
     if (this.defaultNs === null) return t.code;
     let n = this.rewritten.get(t.code);
-    return n === void 0 && (n = yi(t.code, this.defaultNs), this.rewritten.set(t.code, n)), n;
+    return n === void 0 && (n = ji(t.code, this.defaultNs), this.rewritten.set(t.code, n)), n;
   }
   /** Native expression text with this node's variable values written in. */
   nativeText(t, n, a, i) {
-    const r = this.nativeCode(t);
-    if (t.vars.length === 0) return r;
+    const o = this.nativeCode(t);
+    if (t.vars.length === 0) return o;
     const s = /* @__PURE__ */ new Map();
-    for (const l of t.vars) s.set(l, this.variableLiteral(l, n, a, i));
-    return On(r, s);
+    for (const c of t.vars) s.set(c, this.variableLiteral(c, n, a, i));
+    return Gn(o, s);
   }
   variableLiteral(t, n, a, i) {
-    const r = n?.lets.find((d) => d.name === t), s = r ? void 0 : this.pattern?.lets.find((d) => d.name === t), l = r ? i : this.globalValues, c = r ? t : s ? `${this.patternIndex}:${t}` : t;
-    let u = l.get(c);
-    if (!u) {
-      const d = r ?? s ?? this.schema.lets.find((p) => p.name === t);
-      if (!d?.expr) u = { error: `variable $${t} is not available` };
+    const o = n?.lets.find((u) => u.name === t), s = o ? void 0 : this.pattern?.lets.find((u) => u.name === t), c = o ? i : this.globalValues, l = o ? t : s ? `${this.patternIndex}:${t}` : t;
+    let d = c.get(l);
+    if (!d) {
+      const u = o ?? s ?? this.schema.lets.find((p) => p.name === t);
+      if (!u?.expr) d = { error: `variable $${t} is not available` };
       else {
-        const p = r ? a : this.doc;
+        const p = o ? a : this.doc;
         try {
-          const h = this.nativeText(d.expr, r ? n : null, p, i), g = this.evaluate1(h, p, ke.ANY_TYPE), b = g.resultType === ke.NUMBER_TYPE ? vt(g.numberValue) : g.resultType === ke.STRING_TYPE ? vt(g.stringValue) : g.resultType === ke.BOOLEAN_TYPE ? vt(g.booleanValue) : null;
-          u = b === null ? { error: `variable $${t} does not hold a string, number or boolean` } : { literal: b };
-        } catch (h) {
-          u = { error: `variable $${t} could not be evaluated (${Et(h)})` };
+          const m = this.nativeText(u.expr, o ? n : null, p, i), g = this.evaluate1(m, p, Se.ANY_TYPE), f = g.resultType === Se.NUMBER_TYPE ? St(g.numberValue) : g.resultType === Se.STRING_TYPE ? St(g.stringValue) : g.resultType === Se.BOOLEAN_TYPE ? St(g.booleanValue) : null;
+          d = f === null ? { error: `variable $${t} does not hold a string, number or boolean` } : { literal: f };
+        } catch (m) {
+          d = { error: `variable $${t} could not be evaluated (${At(m)})` };
         }
       }
-      l.set(c, u);
+      c.set(l, d);
     }
-    if ("error" in u) throw new Qt(u.error);
-    return u.literal;
+    if ("error" in d) throw new on(d.error);
+    return d.literal;
   }
   // ── engine dispatch ──
   selectNodes(t, n) {
@@ -4740,12 +4752,12 @@ class Vi {
         t.code,
         n,
         this.facade,
-        { [_e]: n },
+        { [Ge]: n },
         this.fxOptions
       );
-    const a = this.nativeText(t, null, n, /* @__PURE__ */ new Map()), i = this.evaluate1(a, n, ke.ORDERED_NODE_SNAPSHOT_TYPE), r = [];
-    for (let s = 0; s < i.snapshotLength; s++) r.push(i.snapshotItem(s));
-    return r;
+    const a = this.nativeText(t, null, n, /* @__PURE__ */ new Map()), i = this.evaluate1(a, n, Se.ORDERED_NODE_SNAPSHOT_TYPE), o = [];
+    for (let s = 0; s < i.snapshotLength; s++) o.push(i.snapshotItem(s));
+    return o;
   }
   evalBoolean(t, n, a, i) {
     if (t.engine === "xpath2")
@@ -4753,11 +4765,11 @@ class Vi {
         t.code,
         n,
         this.facade,
-        { [_e]: n },
+        { [Ge]: n },
         this.fxOptions
       );
-    const r = this.nativeText(t, a, n, i);
-    return this.evaluate1(r, n, ke.BOOLEAN_TYPE).booleanValue;
+    const o = this.nativeText(t, a, n, i);
+    return this.evaluate1(o, n, Se.BOOLEAN_TYPE).booleanValue;
   }
   evalString(t, n, a, i) {
     if (t.engine === "xpath2") {
@@ -4766,52 +4778,52 @@ class Vi {
         t.code,
         n,
         this.facade,
-        { [_e]: n },
+        { [Ge]: n },
         this.fxOptions
       ).join(" ");
     }
-    const r = this.nativeText(t, a, n, i);
+    const o = this.nativeText(t, a, n, i);
     if (t.nodes && this.schema.semantics === "2.0") {
-      const s = this.evaluate1(r, n, ke.ORDERED_NODE_SNAPSHOT_TYPE), l = [];
-      for (let c = 0; c < s.snapshotLength; c++)
-        l.push(s.snapshotItem(c)?.textContent ?? "");
-      return l.join(" ");
+      const s = this.evaluate1(o, n, Se.ORDERED_NODE_SNAPSHOT_TYPE), c = [];
+      for (let l = 0; l < s.snapshotLength; l++)
+        c.push(s.snapshotItem(l)?.textContent ?? "");
+      return c.join(" ");
     }
-    return this.evaluate1(r, n, ke.STRING_TYPE).stringValue;
+    return this.evaluate1(o, n, Se.STRING_TYPE).stringValue;
   }
   renderMessage(t, n, a, i) {
-    let r = "";
+    let o = "";
     for (const s of t.parts) {
       if (typeof s == "string") {
-        r += s;
+        o += s;
         continue;
       }
       if (s.kind === "name" && !s.expr) {
-        r += Yi(n);
+        o += po(n);
         continue;
       }
       try {
-        r += s.expr ? this.evalString(s.expr, n, a, i) : "…";
+        o += s.expr ? this.evalString(s.expr, n, a, i) : "…";
       } catch {
-        r += "…";
+        o += "…";
       }
     }
-    return r.replace(/\s+/g, " ").trim();
+    return o.replace(/\s+/g, " ").trim();
   }
 }
-function Yi(e) {
+function po(e) {
   return e.nodeType === 1 || e.nodeType === 2 ? e.nodeName : "";
 }
-function Et(e) {
+function At(e) {
   return (e instanceof Error ? e.message : String(e)).split(`
 `)[0].slice(0, 160);
 }
-function Ki(e) {
+function mo(e) {
   let t = e;
   for (; t && !t.nextElementSibling; ) t = t.parentElement;
   return t ? t.nextElementSibling : null;
 }
-const Le = (e, t, n) => e === 1 ? t : n, Zi = {
+const ze = (e, t, n) => e === 1 ? t : n, fo = {
   // ─── shared ───
   "app.common.close": "Close",
   "app.common.cancel": "Cancel",
@@ -4958,16 +4970,16 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "app.schemaSelector.manageLabel": (e) => `Manage uploaded schemas (${e})`,
   "app.schemaSelector.manage": (e) => `Uploaded (${e})…`,
   "app.schemaSelector.removeTitle": "Remove schema?",
-  "app.schemaSelector.removeMessage": (e, t, n) => `Remove "${e}" (${t}) from this browser?` + (n > 0 ? ` ${n} open ${Le(n, "document uses", "documents use")} it and will only be checked for well-formedness until you load the file again.` : " You can load the file again at any time."),
+  "app.schemaSelector.removeMessage": (e, t, n) => `Remove "${e}" (${t}) from this browser?` + (n > 0 ? ` ${n} open ${ze(n, "document uses", "documents use")} it and will only be checked for well-formedness until you load the file again.` : " You can load the file again at any time."),
   "app.schemaSelector.remove": "Remove",
-  "app.schemaSelector.checks": (e) => `${e} ${Le(e, "check", "checks")}`,
+  "app.schemaSelector.checks": (e) => `${e} ${ze(e, "check", "checks")}`,
   "app.schemaSelector.rulesTip": (e, t) => `This schema embeds Schematron rules: ${e} (details: the Schematron counts in the status bar). Click to turn them ${t ? "off" : "on"}.`,
   "app.schemaSelector.rules": (e) => `Schema rules: ${e ? "on" : "off"}`,
   // ─── uploaded schemas dialog (CustomSchemasDialog.tsx) ───
   "app.customSchemas.title": "Uploaded schemas",
   "app.customSchemas.intro": "Schemas you loaded are remembered in this browser. Remove one you no longer need.",
   "app.customSchemas.empty": "No uploaded schemas.",
-  "app.customSchemas.meta": (e, t, n) => `${e} · ${t} ${Le(t, "element", "elements")}` + (n > 0 ? ` · used by ${n} open ${Le(n, "document", "documents")}` : ""),
+  "app.customSchemas.meta": (e, t, n) => `${e} · ${t} ${ze(t, "element", "elements")}` + (n > 0 ? ` · used by ${n} open ${ze(n, "document", "documents")}` : ""),
   "app.customSchemas.unrestored": "could not be restored",
   "app.customSchemas.removeLabel": (e) => `Remove schema ${e}`,
   "app.customSchemas.remove": "Remove…",
@@ -4991,7 +5003,7 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "app.search.noMatches": "No matches found",
   "app.search.line": (e) => `Ln ${e}`,
   "app.search.limited": "Results limited to 100 matches",
-  "app.search.count": (e) => `${e} ${Le(e, "match", "matches")}`,
+  "app.search.count": (e) => `${e} ${ze(e, "match", "matches")}`,
   "app.xpath.previous": "Previous (Shift+Enter)",
   "app.xpath.next": "Next (Enter)",
   "app.xpath.clear": "Clear",
@@ -5007,9 +5019,9 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   // ─── SchemaIntake.tsx ───
   "app.intake.fileInput": "Schema file",
   "app.intake.rulesLoaded": (e, t) => `Rules loaded: ${e} — ${t}`,
-  "app.intake.schemaLoaded": (e, t, n, a, i) => `Schema loaded: ${e} — ${t} ${Le(t, "element", "elements")}` + (n ? ` from ${n} files` : "") + (a !== null ? `, embedded Schematron: ${a}` : "") + (i > 1 ? ` · applied to ${i} open documents` : ""),
+  "app.intake.schemaLoaded": (e, t, n, a, i) => `Schema loaded: ${e} — ${t} ${ze(t, "element", "elements")}` + (n ? ` from ${n} files` : "") + (a !== null ? `, embedded Schematron: ${a}` : "") + (i > 1 ? ` · applied to ${i} open documents` : ""),
   "app.intake.declaredNotLoaded": (e, t) => `${e} declares the schema "${t}.rng", which is not loaded yet — only well-formedness is checked. Use "Load…" next to the schema list (or drop the .rng file here).`
-}, Qi = {
+}, ea = {
   // ─── parts used inside the messages ───
   "diag.anyElement": "any element",
   "diag.more": (e) => `… (${e} more)`,
@@ -5060,8 +5072,8 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "diag.builtinSchemaNotLoaded": (e) => `Schema "${e}" could not be loaded — only well-formedness was checked`,
   "diag.fileUnreadable": (e) => `Could not read file: ${e}`,
   // ─── Schematron (schema/schematron.ts); rule text itself is the rule author's ───
-  "diag.schematronSkipped": (e, t, n) => `[Schematron] ${e} check${e === 1 ? "" : "s"} of “${t}” could not be evaluated on this document: ${n}`,
-  // ─── CodeMirror's own phrases (search panel, lint panel, folding…) ───
+  "diag.schematronSkipped": (e, t, n) => `[Schematron] ${e} check${e === 1 ? "" : "s"} of “${t}” could not be evaluated on this document: ${n}`
+}, ho = {
   "cm.find": "Find",
   "cm.replace": "Replace",
   "cm.next": "next",
@@ -5091,7 +5103,7 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "cm.foldedLines": "Folded lines",
   "cm.unfoldedLines": "Unfolded lines",
   "cm.to": "to"
-}, Jt = (e) => `${e} folder${e === 1 ? "" : "s"}`, Ji = {
+}, sn = (e) => `${e} folder${e === 1 ? "" : "s"}`, go = {
   // ─── shared dialog buttons ───
   "files.dialog.ok": "OK",
   "files.dialog.cancel": "Cancel",
@@ -5157,8 +5169,8 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "files.workspace.openFailed": (e) => `Could not open the folder: ${e}`,
   "files.workspace.readFailed": (e, t) => `Could not read the folder "${e}": ${t}`,
   "files.workspace.refreshFailed": (e) => `Could not refresh the file tree: ${e}`,
-  "files.tree.unreadable": (e, t) => `${Jt(e)} could not be read (${t})`,
-  "files.tree.tooDeep": (e, t) => `${Jt(e)} ${e === 1 ? "is" : "are"} nested too deeply to scan (${t})`,
+  "files.tree.unreadable": (e, t) => `${sn(e)} could not be read (${t})`,
+  "files.tree.tooDeep": (e, t) => `${sn(e)} ${e === 1 ? "is" : "are"} nested too deeply to scan (${t})`,
   "files.tree.incomplete": (e) => `The file tree is incomplete: ${e}. Files there are not shown and not validated.`,
   // ─── stored schemas ───
   "files.storedSchema.tooLarge": (e) => `${e} is too large to be remembered in this browser — it is loaded now, but after a reload you will have to load the file again.`,
@@ -5247,7 +5259,7 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "files.update.waiting": "A new version of oXide is ready. Save your work, then reload to update.",
   "files.update.activatedElsewhere": "oXide was updated in another tab. Save your work, then reload this tab to use the new version.",
   "files.update.reload": "Reload"
-}, Z = (e) => e === 1 ? "" : "s", er = {
+}, ne = (e) => e === 1 ? "" : "s", bo = {
   // ─── shared ───
   "panels.close": "Close",
   "panels.cancel": "Cancel",
@@ -5259,9 +5271,9 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "panels.lineMessage": (e, t) => `Line ${e}: ${t}`,
   "panels.lineColumn": (e, t) => `Ln ${e}, Col ${t}`,
   "panels.goToLine": (e) => `Go to line ${e}`,
-  "panels.errors": (e) => `${e} error${Z(e)}`,
-  "panels.warnings": (e) => `${e} warning${Z(e)}`,
-  "panels.referenceWarnings": (e) => `${e} reference warning${Z(e)}`,
+  "panels.errors": (e) => `${e} error${ne(e)}`,
+  "panels.warnings": (e) => `${e} warning${ne(e)}`,
+  "panels.referenceWarnings": (e) => `${e} reference warning${ne(e)}`,
   "panels.level.full": "fully checked",
   "panels.level.limited": "limited checking",
   "panels.level.basic": "basic checking",
@@ -5279,11 +5291,11 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   // ─── status bar ───
   "panels.status.label": "Editor status",
   "panels.status.errorsTitle": "Click to go to first error • Double-click to see all errors",
-  "panels.status.errorsAria": (e, t) => `${t ? "More than " : ""}${e} validation error${Z(e)}. Press Enter to go to first error.`,
-  "panels.status.errorsSummary": (e, t, n) => `${e} error${Z(t)}: ${n}`,
+  "panels.status.errorsAria": (e, t) => `${t ? "More than " : ""}${e} validation error${ne(e)}. Press Enter to go to first error.`,
+  "panels.status.errorsSummary": (e, t, n) => `${e} error${ne(t)}: ${n}`,
   "panels.status.showAllTitle": "Show all problems, grouped by kind",
-  "panels.status.showAllAria": (e, t, n) => `Show all ${e} problem${Z(t)}${n < t ? ` (${n} kind${Z(n)})` : ""}`,
-  "panels.status.showAll": (e, t) => t < e ? `All (${t} kind${Z(t)})…` : "All…",
+  "panels.status.showAllAria": (e, t, n) => `Show all ${e} problem${ne(t)}${n < t ? ` (${n} kind${ne(n)})` : ""}`,
+  "panels.status.showAll": (e, t) => t < e ? `All (${t} kind${ne(t)})…` : "All…",
   "panels.status.restoring": "Restoring stored schemas…",
   "panels.status.loadingSchema": "Loading schema…",
   "panels.status.checking": "Checking…",
@@ -5319,7 +5331,7 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "panels.status.hostSchemaTitle": (e) => `The page that embeds the editor supplied ${e}. It is used whatever schema the document itself declares.`,
   "panels.status.basicChecking": "basic checking",
   "panels.status.basicCheckingTitle": "This schema could not be compiled into a full grammar (it uses a RELAX NG construct the editor does not support), so documents are checked with simpler rules.",
-  "panels.status.problemsHeading": (e, t, n, a) => `Problems (${e}${n < t ? ` in ${n} kind${Z(n)}` : ""})` + (a > 0 ? ` · ${a} reference warning${Z(a)}` : ""),
+  "panels.status.problemsHeading": (e, t, n, a) => `Problems (${e}${n < t ? ` in ${n} kind${ne(n)}` : ""})` + (a > 0 ? ` · ${a} reference warning${ne(a)}` : ""),
   "panels.status.closeProblems": "Close problems list",
   "panels.status.notChecked": "Not checked yet.",
   "panels.status.noProblems": "No problems in this document.",
@@ -5327,7 +5339,7 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   // ─── grouped diagnostics ───
   "panels.diag.hide": "Hide the locations",
   "panels.diag.show": "Show every location",
-  "panels.diag.occurrences": (e) => `${e} occurrence${Z(e)}`,
+  "panels.diag.occurrences": (e) => `${e} occurrence${ne(e)}`,
   "panels.diag.locationsOf": (e) => `Locations of: ${e}`,
   // ─── Problems panel (workspace validation) ───
   "panels.problems.gone": (e) => `${e} is no longer in the open folder — refresh the file tree or validate again.`,
@@ -5339,10 +5351,10 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "panels.problems.cancelAria": "Cancel workspace validation",
   "panels.problems.noFolder": "Open a project folder to validate the whole corpus.",
   "panels.problems.intro": "Run “Validate workspace” to check every XML file against its schema and the active Schematron rules.",
-  "panels.problems.cancelled": (e, t) => `Cancelled — partial results: only ${e} of ${t} file${Z(t)} were checked.`,
-  "panels.problems.filesChecked": (e) => `${e} file${Z(e)} checked`,
-  "panels.problems.schemaFilesSkipped": (e) => ` (${e} schema file${Z(e)} skipped)`,
-  "panels.problems.schematronSkipped": (e, t) => `${e} Schematron check${Z(e)} could not be evaluated in ${t} file${Z(t)} (not counted as problems).`,
+  "panels.problems.cancelled": (e, t) => `Cancelled — partial results: only ${e} of ${t} file${ne(t)} were checked.`,
+  "panels.problems.filesChecked": (e) => `${e} file${ne(e)} checked`,
+  "panels.problems.schemaFilesSkipped": (e) => ` (${e} schema file${ne(e)} skipped)`,
+  "panels.problems.schematronSkipped": (e, t) => `${e} Schematron check${ne(e)} could not be evaluated in ${t} file${ne(t)} (not counted as problems).`,
   "panels.problems.levels": (e) => `Checking: ${e}. Files checked without the full grammar can still contain errors.`,
   "panels.problems.levelCount": (e, t) => `${e} ${t}`,
   "panels.problems.cleanSoFar": "No problems in the files checked so far",
@@ -5370,12 +5382,12 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "panels.rules.turnedOff": " — turned off",
   "panels.rules.phase": (e) => ` · phase "${e}"`,
   "panels.rules.engineLoaded": "XPath 2.0 engine loaded.",
-  "panels.rules.engineLoading": (e) => `Loading the XPath 2.0 engine… (${e} check${Z(e)} wait for it)`,
+  "panels.rules.engineLoading": (e) => `Loading the XPath 2.0 engine… (${e} check${ne(e)} wait for it)`,
   "panels.rules.engineFailed": (e) => `The XPath 2.0 engine could not be loaded (${e}).`,
   "panels.rules.retrying": "Retrying…",
   "panels.rules.retry": "Retry",
   "panels.rules.skipsOf": (e) => `Skipped checks of ${e}`,
-  "panels.rules.checks": (e) => `${e} check${Z(e)}: `,
+  "panels.rules.checks": (e) => `${e} check${ne(e)}: `,
   "panels.rules.onDocument": "On this document",
   "panels.rules.note": "Skipped checks are never reported as errors: a document can still break a rule that was skipped.",
   // ─── problem report dialog (the report text itself stays English) ───
@@ -5426,11 +5438,18 @@ A lightweight, browser-based TEI XML editor for Digital Humanities researchers.
   "panels.outline.moreIssues": (e) => `+${e} more issues...`,
   "panels.outline.unparsable": "Unable to parse XML structure.",
   "panels.outline.fixFirst": "Fix any syntax errors first."
-}, tr = {
+}, xo = {
   "shell.dialogLoading": "Loading…",
   "shell.storagePending": "Saving to this browser…",
   "shell.storagePendingTitle": "A change is still being written to this browser’s storage. Closing or reloading the page now asks first."
-}, nr = { ...Zi, ...er, ...Ji, ...Qi, ...tr }, Ae = 'Use a .rng file downloaded from TEI Roma (https://roma.tei-c.org/) as "RELAX NG schema (XML syntax)".', Un = {
+}, wo = {
+  ...fo,
+  ...bo,
+  ...go,
+  ...ea,
+  ...ho,
+  ...xo
+}, Le = 'Use a .rng file downloaded from TEI Roma (https://roma.tei-c.org/) as "RELAX NG schema (XML syntax)".', ta = {
   // ─── schema files (schemaFile.ts, SchemaEngine.ts) ───
   "schema.selectedFile": "the selected file",
   "schema.rngOld": (e) => `⚠️ ${e}: this is the old RELAX NG 0.9 format.
@@ -5439,21 +5458,21 @@ This editor reads RELAX NG 1.0 (xmlns="http://relaxng.org/ns/structure/1.0") onl
 
 💡 What to do:
 • Convert it again with trang: java -jar trang.jar old.rng new.rng
-• ${Ae}`,
+• ${Le}`,
   "schema.rnc": (e) => `⚠️ ${e}: RELAX NG Compact syntax (.rnc) is not supported.
 
 💡 What to do:
 • Convert it to the XML syntax with trang: java -jar trang.jar schema.rnc schema.rng
-• ${Ae}`,
+• ${Le}`,
   "schema.dtd": (e) => `⚠️ ${e}: DTDs are not supported.
 
 💡 What to do:
 • Convert it with trang: java -jar trang.jar schema.dtd schema.rng
-• ${Ae}`,
+• ${Le}`,
   "schema.xsd": (e) => `⚠️ ${e}: W3C XML Schema (.xsd) is not supported.
 
 💡 What to do:
-• ${Ae}`,
+• ${Le}`,
   "schema.odd": (e) => `⚠️ ${e}: this is a TEI ODD (schema specification). An ODD cannot be used as a schema itself.
 
 💡 What to do:
@@ -5465,17 +5484,17 @@ Choose a schema (.rng) file. To edit this file, open it with File › Open.`,
 
 The root element must be RELAX NG's <grammar> (xmlns="http://relaxng.org/ns/structure/1.0").
 
-💡 ${Ae}`,
+💡 ${Le}`,
   "schema.notXml": (e) => `⚠️ ${e}: not an XML file.
 
 Choose a RELAX NG schema file (XML syntax, .rng).
 
-💡 ${Ae}`,
+💡 ${Le}`,
   "schema.noElements": (e) => `⚠️ ${e}: no element definition (<element>) was found in the schema.
 
 The file seems to be empty or not RELAX NG.
 
-💡 ${Ae}`,
+💡 ${Le}`,
   "schema.moreFiles": (e) => `… and ${e} more`,
   "schema.needsIncludes": (e, t, n) => `⚠️ ${e}: this schema is split into several files, and ${t} of the files it includes ${t === 1 ? "is" : "are"} missing:
 ${n}
@@ -5600,17 +5619,17 @@ ${t}`,
   "link.copyTooLarge": (e) => `This document is too large for a link (the limit is ${e} of link text). Save it as a file instead.`,
   "link.copyFailed": "The link could not be copied to the clipboard.",
   "launch.notOpened": (e, t) => `${e} could not be opened: ${t}`,
-  ...nr
-}, ar = { en: Un };
-function ir(e, t, ...n) {
-  const a = (ar[e] ?? Un)[t];
+  ...wo
+}, yo = { en: ta };
+function vo(e, t, ...n) {
+  const a = (yo[e] ?? ta)[t];
   return typeof a == "function" ? a(...n) : a;
 }
-let rr = () => "en";
-function Y(e, ...t) {
-  return ir(rr(), e, ...t);
+let ko = () => "en";
+function ee(e, ...t) {
+  return vo(ko(), e, ...t);
 }
-const sr = {
+const $o = {
   C: "9-a,d,3j-4f,4t,16o-16r,1ct,1e7,4ok-4ol,6bv-6bz,6cq-6cu,6e8-6eb,6ei-6en,188w,1d6n,1edb,1ek9-1ekb,2jxv-2jy2,jny9,jnz4-jo1r,l2io,mh31,mh34,nvnh",
   Cc: "9-a,d,3j-4f",
   Cf: "4t,16o-16r,1ct,1e7,4ok-4ol,6bv-6bz,6cq-6cu,6e8-6eb,6ei-6en,1edb,1ek9-1ekb,2jxv-2jy2,jny9,jnz4-jo1r",
@@ -5646,7 +5665,7 @@ const sr = {
   Zs: "w,4g,4g0,4r2,6bk-6bu,6cv,6e7,9hc",
   Zl: "6co",
   Zp: "6cp"
-}, or = "9-a,d,w-z,11-16,18-1b,1m-1n,1r-1s,2j-2l,2n,3f,3h,3j-4h,4r,4t,53,57,5b,ou,p3,122-127,13d-13e,14u,14w,14z,16b-16c,16o-16r,170-171,17f,17j,19m-19p,1ck,1ct,1ds-1e5,1e7,1us-1ut,1v4,2r8,2tr,2u2-2u3,2ys-2z6,30a-30d,32d,37u-37z,3cr,3tt-3u0,4fh-4fi,4g0,4gr-4gs,4iz-4j1,4l1-4l2,4ok-4ol,4pg-4pi,4pk-4pm,4qo-4qy,4r2,4zo-4zp,6bk-6df,6dh-6dt,6dv-6dw,6dz,6e7-6eb,6ei-6en,6f1-6f2,6fh-6fi,6y1-6y2,71w-71y,7s8-7sl,7vq-7vv,877-87s,89k-89n,8ak-8al,9hc-9hf,9hk-9ht,9hw-9i7,9io,9j1,9ls,9ob,188w,1d6n,1e0u-1e0v,1e7k-1e8i,1e8k-1e8x,1e8z,1e94,1e96-1e97,1edb,1edd-1edf,1edh-1edm,1edo-1edr,1ee2-1ee3,1ee7-1ee8,1eez-1ef1,1ef3,1efv,1efx,1efz-1eg5,1ek9-1ekb,1erk-1erl,1fa7,2jxv-2jy2,jny9,jnz4-jo1r,l2io,mh31,mh34,nvnh", lr = "1c-1l,19c-19l,1dc-1dl,1uu-1v3,1ye-1yn,21y-227,25i-25r,292-29b,2cn-2cv,2g6-2gf,2jq-2jz,2na-2nj,2ts-2u1,2xc-2xl,2zk-2zt,37k-37t,3u1-3u9,4ps-4q1,4r4-4rd,4zq-4zz,1eds-1ee1,1fhc-1fhl,2l72-2l8f", Xe = "http://www.w3.org/2001/XMLSchema-datatypes", pt = (e) => e.replace(/[ \t\n\r]+/g, " ").replace(/^ | $/g, ""), cr = [
+}, Eo = "9-a,d,w-z,11-16,18-1b,1m-1n,1r-1s,2j-2l,2n,3f,3h,3j-4h,4r,4t,53,57,5b,ou,p3,122-127,13d-13e,14u,14w,14z,16b-16c,16o-16r,170-171,17f,17j,19m-19p,1ck,1ct,1ds-1e5,1e7,1us-1ut,1v4,2r8,2tr,2u2-2u3,2ys-2z6,30a-30d,32d,37u-37z,3cr,3tt-3u0,4fh-4fi,4g0,4gr-4gs,4iz-4j1,4l1-4l2,4ok-4ol,4pg-4pi,4pk-4pm,4qo-4qy,4r2,4zo-4zp,6bk-6df,6dh-6dt,6dv-6dw,6dz,6e7-6eb,6ei-6en,6f1-6f2,6fh-6fi,6y1-6y2,71w-71y,7s8-7sl,7vq-7vv,877-87s,89k-89n,8ak-8al,9hc-9hf,9hk-9ht,9hw-9i7,9io,9j1,9ls,9ob,188w,1d6n,1e0u-1e0v,1e7k-1e8i,1e8k-1e8x,1e8z,1e94,1e96-1e97,1edb,1edd-1edf,1edh-1edm,1edo-1edr,1ee2-1ee3,1ee7-1ee8,1eez-1ef1,1ef3,1efv,1efx,1efz-1eg5,1ek9-1ekb,1erk-1erl,1fa7,2jxv-2jy2,jny9,jnz4-jo1r,l2io,mh31,mh34,nvnh", So = "1c-1l,19c-19l,1dc-1dl,1uu-1v3,1ye-1yn,21y-227,25i-25r,292-29b,2cn-2cv,2g6-2gf,2jq-2jz,2na-2nj,2ts-2u1,2xc-2xl,2zk-2zt,37k-37t,3u1-3u9,4ps-4q1,4r4-4rd,4zq-4zz,1eds-1ee1,1fhc-1fhl,2l72-2l8f", Ue = "http://www.w3.org/2001/XMLSchema-datatypes", gt = (e) => e.replace(/[ \t\n\r]+/g, " ").replace(/^ | $/g, ""), To = [
   [65, 90],
   [95, 95],
   [97, 122],
@@ -5662,95 +5681,95 @@ const sr = {
   [63744, 64975],
   [65008, 65533],
   [65536, 983039]
-], dr = [
+], No = [
   [45, 46],
   [48, 57],
   [183, 183],
   [768, 879],
   [8255, 8256]
-], ur = 58, en = (e, t) => e.some(([n, a]) => t >= n && t <= a);
-function Mt(e, t, n = !1) {
+], Ao = 58, rn = (e, t) => e.some(([n, a]) => t >= n && t <= a);
+function Ut(e, t, n = !1) {
   if (e === "") return !1;
   let a = !n;
   for (const i of e) {
-    const r = i.codePointAt(0);
-    if (!(en(cr, r) || t && r === ur) && (a || !en(dr, r))) return !1;
+    const o = i.codePointAt(0);
+    if (!(rn(To, o) || t && o === Ao) && (a || !rn(No, o))) return !1;
     a = !1;
   }
   return !0;
 }
-const Ce = { test: (e) => Mt(e, !1) }, pr = { test: (e) => Mt(e, !0) }, tn = { test: (e) => Mt(e, !0, !0) }, $e = "(?:Z|[+-](?:(?:0\\d|1[0-3]):[0-5]\\d|14:00))?", ot = "-?(?:[1-9]\\d{4,}|\\d{4})", We = "(?:0[1-9]|1[0-2])", lt = "(?:0[1-9]|[12]\\d|3[01])", nn = "(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?|24:00:00(?:\\.0+)?)", He = /^[+-]?\d+$/, Wn = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/, an = /^(?:[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d*)?|-?INF|NaN)$/;
-function St(e, t, n) {
+const je = { test: (e) => Ut(e, !1) }, Co = { test: (e) => Ut(e, !0) }, ln = { test: (e) => Ut(e, !0, !0) }, Te = "(?:Z|[+-](?:(?:0\\d|1[0-3]):[0-5]\\d|14:00))?", ut = "-?(?:[1-9]\\d{4,}|\\d{4})", Ze = "(?:0[1-9]|1[0-2])", pt = "(?:0[1-9]|[12]\\d|3[01])", cn = "(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?|24:00:00(?:\\.0+)?)", Qe = /^[+-]?\d+$/, na = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/, dn = /^(?:[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d*)?|-?INF|NaN)$/;
+function Ct(e, t, n) {
   if (e !== null && /^-?0+$/.test(e)) return !1;
   const a = Number(t), i = Number(n);
   if (a === 2) {
     if (i > 29) return !1;
     if (i === 29 && e !== null && !e.startsWith("-")) {
-      const r = BigInt(e);
-      if (!(r % 4n === 0n && (r % 100n !== 0n || r % 400n === 0n))) return !1;
+      const o = BigInt(e);
+      if (!(o % 4n === 0n && (o % 100n !== 0n || o % 400n === 0n))) return !1;
     }
     return !0;
   }
   return i <= ([4, 6, 9, 11].includes(a) ? 30 : 31);
 }
-const rn = /^(-?\d+)-(\d\d)-(\d\d)/, sn = (e) => !/^-?0+(?:$|[-+Z])/.test(e), Hn = {
+const un = /^(-?\d+)-(\d\d)-(\d\d)/, pn = (e) => !/^-?0+(?:$|[-+Z])/.test(e), aa = {
   boolean: (e) => /^(?:true|false|1|0)$/.test(e),
-  decimal: (e) => Wn.test(e),
-  integer: (e) => He.test(e),
-  long: (e) => He.test(e),
-  int: (e) => He.test(e) && Re(e, -2147483648, 2147483647),
-  short: (e) => He.test(e) && Re(e, -32768, 32767),
-  byte: (e) => He.test(e) && Re(e, -128, 127),
+  decimal: (e) => na.test(e),
+  integer: (e) => Qe.test(e),
+  long: (e) => Qe.test(e),
+  int: (e) => Qe.test(e) && Me(e, -2147483648, 2147483647),
+  short: (e) => Qe.test(e) && Me(e, -32768, 32767),
+  byte: (e) => Qe.test(e) && Me(e, -128, 127),
   nonNegativeInteger: (e) => /^(?:\+?\d+|-0+)$/.test(e),
   positiveInteger: (e) => /^\+?\d*[1-9]\d*$/.test(e),
   nonPositiveInteger: (e) => /^(?:-\d+|\+?0+)$/.test(e),
   negativeInteger: (e) => /^-\d*[1-9]\d*$/.test(e),
   unsignedLong: (e) => /^\+?\d+$/.test(e),
-  unsignedInt: (e) => /^\+?\d+$/.test(e) && Re(e, 0, 4294967295),
-  unsignedShort: (e) => /^\+?\d+$/.test(e) && Re(e, 0, 65535),
-  unsignedByte: (e) => /^\+?\d+$/.test(e) && Re(e, 0, 255),
-  double: (e) => an.test(e),
-  float: (e) => an.test(e),
+  unsignedInt: (e) => /^\+?\d+$/.test(e) && Me(e, 0, 4294967295),
+  unsignedShort: (e) => /^\+?\d+$/.test(e) && Me(e, 0, 65535),
+  unsignedByte: (e) => /^\+?\d+$/.test(e) && Me(e, 0, 255),
+  double: (e) => dn.test(e),
+  float: (e) => dn.test(e),
   date: (e) => {
-    if (!Ee(`${ot}-${We}-${lt}${$e}`)(e)) return !1;
-    const [, t, n, a] = rn.exec(e);
-    return St(t, n, a);
+    if (!Ne(`${ut}-${Ze}-${pt}${Te}`)(e)) return !1;
+    const [, t, n, a] = un.exec(e);
+    return Ct(t, n, a);
   },
-  time: Ee(`${nn}${$e}`),
+  time: Ne(`${cn}${Te}`),
   dateTime: (e) => {
-    if (!Ee(`${ot}-${We}-${lt}T${nn}${$e}`)(e)) return !1;
-    const [, t, n, a] = rn.exec(e);
-    return St(t, n, a);
+    if (!Ne(`${ut}-${Ze}-${pt}T${cn}${Te}`)(e)) return !1;
+    const [, t, n, a] = un.exec(e);
+    return Ct(t, n, a);
   },
-  gYear: (e) => Ee(`${ot}${$e}`)(e) && sn(e),
-  gYearMonth: (e) => Ee(`${ot}-${We}${$e}`)(e) && sn(e),
-  gMonth: Ee(`--${We}${$e}`),
-  gMonthDay: (e) => Ee(`--${We}-${lt}${$e}`)(e) && St(null, e.slice(2, 4), e.slice(5, 7)),
-  gDay: Ee(`---${lt}${$e}`),
+  gYear: (e) => Ne(`${ut}${Te}`)(e) && pn(e),
+  gYearMonth: (e) => Ne(`${ut}-${Ze}${Te}`)(e) && pn(e),
+  gMonth: Ne(`--${Ze}${Te}`),
+  gMonthDay: (e) => Ne(`--${Ze}-${pt}${Te}`)(e) && Ct(null, e.slice(2, 4), e.slice(5, 7)),
+  gDay: Ne(`---${pt}${Te}`),
   // Seconds: "1.", ".5" are allowed (XSD's decimal lexical form; xmllint
   // agrees — v0.6.1, "PT.5S" used to be rejected).
   duration: (e) => /^-?P(?:\d+Y)?(?:\d+M)?(?:\d+D)?(?:T(?:\d+H)?(?:\d+M)?(?:(?:\d+(?:\.\d*)?|\.\d+)S)?)?$/.test(
     e
   ) && /\d/.test(e) && !e.endsWith("T"),
   language: (e) => /^[a-zA-Z]{1,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(e),
-  NCName: (e) => Ce.test(e),
-  ID: (e) => Ce.test(e),
-  IDREF: (e) => Ce.test(e),
-  ENTITY: (e) => Ce.test(e),
-  Name: (e) => pr.test(e),
+  NCName: (e) => je.test(e),
+  ID: (e) => je.test(e),
+  IDREF: (e) => je.test(e),
+  ENTITY: (e) => je.test(e),
+  Name: (e) => Co.test(e),
   QName: (e) => {
     const t = e.split(":");
-    return t.length <= 2 && t.every((n) => Ce.test(n));
+    return t.length <= 2 && t.every((n) => je.test(n));
   },
-  NMTOKEN: (e) => tn.test(e),
-  NMTOKENS: (e) => e !== "" && e.split(" ").every((t) => tn.test(t)),
+  NMTOKEN: (e) => ln.test(e),
+  NMTOKENS: (e) => e !== "" && e.split(" ").every((t) => ln.test(t)),
   // libxml2 DEVIATION (accepted): an empty IDREFS passes xmllint.
-  IDREFS: (e) => e === "" || e.split(" ").every((t) => Ce.test(t)),
-  ENTITIES: (e) => e !== "" && e.split(" ").every((t) => Ce.test(t)),
+  IDREFS: (e) => e === "" || e.split(" ").every((t) => je.test(t)),
+  ENTITIES: (e) => e !== "" && e.split(" ").every((t) => je.test(t)),
   hexBinary: (e) => /^(?:[0-9a-fA-F]{2})*$/.test(e)
   // base64Binary: NOT checked — libxml2 accepts strings XSD rejects (and vice
   // versa); no certain answer. anyURI, token, normalizedString, string: any.
-}, Vn = /* @__PURE__ */ new Set([
+}, ia = /* @__PURE__ */ new Set([
   "decimal",
   "integer",
   "long",
@@ -5767,137 +5786,137 @@ const rn = /^(-?\d+)-(\d\d)-(\d\d)/, sn = (e) => !/^-?0+(?:$|[-+Z])/.test(e), Hn
   "unsignedByte",
   "double",
   "float"
-]), mr = /* @__PURE__ */ new Set(["NMTOKENS", "IDREFS", "ENTITIES"]), fr = /* @__PURE__ */ new Set(["string"]);
-function Ee(e) {
+]), Do = /* @__PURE__ */ new Set(["NMTOKENS", "IDREFS", "ENTITIES"]), Io = /* @__PURE__ */ new Set(["string"]);
+function Ne(e) {
   const t = new RegExp(`^${e}$`);
   return (n) => t.test(n);
 }
-function mt(e, t) {
+function bt(e, t) {
   if (e === "double" || e === "float") {
     if (t === "INF") return 1 / 0;
     if (t === "-INF") return -1 / 0;
     if (t === "NaN") return NaN;
   }
-  return !Wn.test(t) && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+$/.test(t) ? NaN : Number(t);
+  return !na.test(t) && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+$/.test(t) ? NaN : Number(t);
 }
-function Re(e, t, n) {
+function Me(e, t, n) {
   const a = Number(e);
   return a >= t && a <= n;
 }
-function Yn(e, t) {
-  const n = (u) => {
-    const d = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(u);
-    if (!d || d[2] === "" && (d[3] ?? "") === "") return null;
-    const p = d[2].replace(/^0+/, ""), h = (d[3] ?? "").replace(/0+$/, ""), g = p === "" && h === "";
-    return { neg: d[1] === "-" && !g, int: p, frac: h };
+function oa(e, t) {
+  const n = (d) => {
+    const u = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(d);
+    if (!u || u[2] === "" && (u[3] ?? "") === "") return null;
+    const p = u[2].replace(/^0+/, ""), m = (u[3] ?? "").replace(/0+$/, ""), g = p === "" && m === "";
+    return { neg: u[1] === "-" && !g, int: p, frac: m };
   }, a = n(e), i = n(t);
   if (!a || !i) return null;
   if (a.neg !== i.neg) return a.neg ? -1 : 1;
-  const r = a.neg ? -1 : 1;
-  if (a.int.length !== i.int.length) return r * (a.int.length < i.int.length ? -1 : 1);
-  if (a.int !== i.int) return r * (a.int < i.int ? -1 : 1);
-  const s = Math.max(a.frac.length, i.frac.length), l = a.frac.padEnd(s, "0"), c = i.frac.padEnd(s, "0");
-  return l === c ? 0 : r * (l < c ? -1 : 1);
+  const o = a.neg ? -1 : 1;
+  if (a.int.length !== i.int.length) return o * (a.int.length < i.int.length ? -1 : 1);
+  if (a.int !== i.int) return o * (a.int < i.int ? -1 : 1);
+  const s = Math.max(a.frac.length, i.frac.length), c = a.frac.padEnd(s, "0"), l = i.frac.padEnd(s, "0");
+  return c === l ? 0 : o * (c < l ? -1 : 1);
 }
-const on = /* @__PURE__ */ new Map(), ln = /* @__PURE__ */ new Map();
-function Tt(e) {
-  let t = ln.get(e);
+const mn = /* @__PURE__ */ new Map(), fn = /* @__PURE__ */ new Map();
+function Dt(e) {
+  let t = fn.get(e);
   if (t === void 0) {
     const n = (a) => `\\u{${a.toString(16)}}`;
     t = e.split(",").filter((a) => a !== "").map((a) => {
-      const [i, r] = a.split("-").map((s) => parseInt(s, 36));
-      return r === void 0 ? n(i) : `${n(i)}-${n(r)}`;
-    }).join(""), ln.set(e, t);
+      const [i, o] = a.split("-").map((s) => parseInt(s, 36));
+      return o === void 0 ? n(i) : `${n(i)}-${n(o)}`;
+    }).join(""), fn.set(e, t);
   }
   return t;
 }
-function hr(e) {
-  const t = on.get(e);
+function Ro(e) {
+  const t = mn.get(e);
   if (t !== void 0) return t;
-  const n = Tt(lr), a = Tt(or), i = {
+  const n = Dt(So), a = Dt(Eo), i = {
     d: `[${n}]`,
     D: `[^${n}]`,
     s: "[ \\t\\n\\r]",
     S: "[^ \\t\\n\\r]",
     w: `[^${a}]`,
     W: `[${a}]`
-  }, r = {
+  }, o = {
     d: n,
     s: " \\t\\n\\r",
     W: a
   };
-  let s = "", l = !1, c = !0;
-  for (let d = 0; d < e.length && c; d++) {
-    const p = e[d];
+  let s = "", c = !1, l = !0;
+  for (let u = 0; u < e.length && l; u++) {
+    const p = e[u];
     if (p === "\\") {
-      const h = e[d + 1] ?? "";
-      if (d++, "iIcC".includes(h) && h !== "")
-        c = !1;
-      else if (h === "p" || h === "P") {
-        const g = /^\{([A-Za-z]+)\}/.exec(e.slice(d + 1)), b = g ? sr[g[1]] : void 0;
-        if (!g || b === void 0 || l && h === "P")
-          c = !1;
+      const m = e[u + 1] ?? "";
+      if (u++, "iIcC".includes(m) && m !== "")
+        l = !1;
+      else if (m === "p" || m === "P") {
+        const g = /^\{([A-Za-z]+)\}/.exec(e.slice(u + 1)), f = g ? $o[g[1]] : void 0;
+        if (!g || f === void 0 || c && m === "P")
+          l = !1;
         else {
-          const f = Tt(b);
-          s += l ? f : h === "p" ? `[${f}]` : `[^${f}]`, d += g[0].length;
+          const b = Dt(f);
+          s += c ? b : m === "p" ? `[${b}]` : `[^${b}]`, u += g[0].length;
         }
-      } else l && h in r ? s += r[h] : l && "DSw".includes(h) && h !== "" ? c = !1 : !l && h in i ? s += i[h] : !l && h === "-" ? s += "-" : s += "\\" + h;
-    } else l ? (p === "]" ? l = !1 : p === "[" && (c = !1), s += p) : p === "[" ? (l = !0, s += p) : p === "." ? s += "[^\\n\\r]" : p === "^" || p === "$" ? s += "\\" + p : s += p;
+      } else c && m in o ? s += o[m] : c && "DSw".includes(m) && m !== "" ? l = !1 : !c && m in i ? s += i[m] : !c && m === "-" ? s += "-" : s += "\\" + m;
+    } else c ? (p === "]" ? c = !1 : p === "[" && (l = !1), s += p) : p === "[" ? (c = !0, s += p) : p === "." ? s += "[^\\n\\r]" : p === "^" || p === "$" ? s += "\\" + p : s += p;
   }
-  let u = null;
-  if (c && !l)
+  let d = null;
+  if (l && !c)
     try {
-      u = new RegExp(`^(?:${s})$`, "u");
+      d = new RegExp(`^(?:${s})$`, "u");
     } catch {
-      u = null;
+      d = null;
     }
-  return on.set(e, u), u;
+  return mn.set(e, d), d;
 }
-function Dt(e, t, n) {
-  return e === Xe ? fr.has(t) ? n : t === "normalizedString" ? n.replace(/[\t\n\r]/g, " ") : pt(n) : t === "string" ? n : pt(n);
+function qt(e, t, n) {
+  return e === Ue ? Io.has(t) ? n : t === "normalizedString" ? n.replace(/[\t\n\r]/g, " ") : gt(n) : t === "string" ? n : gt(n);
 }
-function gr(e, t, n, a) {
-  if (e !== Xe) return !0;
-  const i = Dt(e, t, a), r = Hn[t];
-  if (r && !r(i)) return !1;
+function Lo(e, t, n, a) {
+  if (e !== Ue) return !0;
+  const i = qt(e, t, a), o = aa[t];
+  if (o && !o(i)) return !1;
   for (const s of n)
     switch (s.name) {
       case "pattern": {
-        const l = hr(s.value);
-        if (l && !l.test(i)) return !1;
+        const c = Ro(s.value);
+        if (c && !c.test(i)) return !1;
         break;
       }
       case "length":
       case "minLength":
       case "maxLength": {
-        const l = Number(s.value);
-        if (!Number.isFinite(l) || t === "hexBinary" || t === "base64Binary") break;
-        const c = mr.has(t) ? i === "" ? 0 : i.split(" ").length : Array.from(i).length;
-        if (s.name === "length" && c !== l || s.name === "minLength" && c < l || s.name === "maxLength" && c > l) return !1;
+        const c = Number(s.value);
+        if (!Number.isFinite(c) || t === "hexBinary" || t === "base64Binary") break;
+        const l = Do.has(t) ? i === "" ? 0 : i.split(" ").length : Array.from(i).length;
+        if (s.name === "length" && l !== c || s.name === "minLength" && l < c || s.name === "maxLength" && l > c) return !1;
         break;
       }
       case "minInclusive":
       case "maxInclusive":
       case "minExclusive":
       case "maxExclusive": {
-        if (!Vn.has(t)) break;
+        if (!ia.has(t)) break;
         if (t !== "double" && t !== "float") {
-          const u = Yn(i, pt(s.value));
-          if (u === null) break;
-          if (s.name === "minInclusive" && u < 0 || s.name === "maxInclusive" && u > 0 || s.name === "minExclusive" && u <= 0 || s.name === "maxExclusive" && u >= 0) return !1;
+          const d = oa(i, gt(s.value));
+          if (d === null) break;
+          if (s.name === "minInclusive" && d < 0 || s.name === "maxInclusive" && d > 0 || s.name === "minExclusive" && d <= 0 || s.name === "maxExclusive" && d >= 0) return !1;
           break;
         }
-        const l = mt(t, i), c = mt(t, pt(s.value));
-        if (Number.isNaN(c)) break;
-        if ((t === "double" || t === "float") && i === "NaN") return !1;
+        const c = bt(t, i), l = bt(t, gt(s.value));
         if (Number.isNaN(l)) break;
-        if (s.name === "minInclusive" && l < c || s.name === "maxInclusive" && l > c || s.name === "minExclusive" && l <= c || s.name === "maxExclusive" && l >= c) return !1;
+        if ((t === "double" || t === "float") && i === "NaN") return !1;
+        if (Number.isNaN(c)) break;
+        if (s.name === "minInclusive" && c < l || s.name === "maxInclusive" && c > l || s.name === "minExclusive" && c <= l || s.name === "maxExclusive" && c >= l) return !1;
         break;
       }
     }
   return !0;
 }
-const br = /* @__PURE__ */ new Set([
+const jo = /* @__PURE__ */ new Set([
   "dateTime",
   "date",
   "time",
@@ -5906,301 +5925,301 @@ const br = /* @__PURE__ */ new Set([
   "gMonth",
   "gMonthDay",
   "gDay"
-]), cn = /(?:Z|[+-]\d\d:\d\d)$/;
-function xr(e, t, n, a) {
-  const i = Dt(e, t, n), r = Dt(e, t, a);
-  if (i === r) return !0;
-  if (e !== Xe) return !1;
-  const s = Hn[t], l = (c) => s ? s(c) : !0;
+]), hn = /(?:Z|[+-]\d\d:\d\d)$/;
+function Oo(e, t, n, a) {
+  const i = qt(e, t, n), o = qt(e, t, a);
+  if (i === o) return !0;
+  if (e !== Ue) return !1;
+  const s = aa[t], c = (l) => s ? s(l) : !0;
   if (t === "double" || t === "float")
-    return !l(i) || !l(r) ? !1 : i === "NaN" || r === "NaN" ? i === r : mt(t, i) === mt(t, r);
-  if (Vn.has(t)) return l(i) && l(r) && Yn(i, r) === 0;
+    return !c(i) || !c(o) ? !1 : i === "NaN" || o === "NaN" ? i === o : bt(t, i) === bt(t, o);
+  if (ia.has(t)) return c(i) && c(o) && oa(i, o) === 0;
   if (t === "boolean") {
-    const c = (u) => u === "true" || u === "1";
-    return l(i) && l(r) && c(i) === c(r);
+    const l = (d) => d === "true" || d === "1";
+    return c(i) && c(o) && l(i) === l(o);
   }
-  if (t === "hexBinary") return l(i) && l(r) && i.toUpperCase() === r.toUpperCase();
-  if (t === "base64Binary") return i.replace(/[ \t\n\r]/g, "") === r.replace(/[ \t\n\r]/g, "");
-  if (br.has(t)) {
-    if (!l(i) || !l(r)) return !1;
-    if (cn.test(i) || cn.test(r) || /(?:^|T)24:/.test(i) || /(?:^|T)24:/.test(r))
+  if (t === "hexBinary") return c(i) && c(o) && i.toUpperCase() === o.toUpperCase();
+  if (t === "base64Binary") return i.replace(/[ \t\n\r]/g, "") === o.replace(/[ \t\n\r]/g, "");
+  if (jo.has(t)) {
+    if (!c(i) || !c(o)) return !1;
+    if (hn.test(i) || hn.test(o) || /(?:^|T)24:/.test(i) || /(?:^|T)24:/.test(o))
       return !0;
-    const c = (u) => u.replace(/\.(\d*?)0*$/, (d, p) => p ? `.${p}` : "");
-    return c(i) === c(r);
+    const l = (d) => d.replace(/\.(\d*?)0*$/, (u, p) => p ? `.${p}` : "");
+    return l(i) === l(o);
   }
-  return t === "duration" || t === "QName" || t === "NOTATION" ? l(i) && l(r) : !1;
+  return t === "duration" || t === "QName" || t === "NOTATION" ? c(i) && c(o) : !1;
 }
-const qe = "http://relaxng.org/ns/structure/1.0", yr = "http://www.w3.org/XML/1998/namespace";
-function Kn(e, t, n) {
+const Fe = "http://relaxng.org/ns/structure/1.0", qo = "http://www.w3.org/XML/1998/namespace";
+function sa(e, t, n) {
   if (e.locate) return e.locate(t, n);
   const a = e(t);
   return a === null ? null : { path: t, text: a };
 }
-class le extends Error {
+class ue extends Error {
   code;
   files;
   constructor(t, n, a = []) {
     super(n), this.name = "IncludeError", this.code = t, this.files = a;
   }
 }
-const Zn = 2e3;
-function Fe(e) {
+const ra = 2e3;
+function He(e) {
   return /<(?:[\w.-]+:)?(?:include|externalRef)\b/.test(e);
 }
-const dn = (e) => /^[a-z][a-z0-9+.-]*:/i.test(e);
-function Qn(e) {
+const gn = (e) => /^[a-z][a-z0-9+.-]*:/i.test(e);
+function la(e) {
   try {
     return decodeURIComponent(e);
   } catch {
     return e;
   }
 }
-function Be(e, t) {
+function We(e, t) {
   const n = t.trim().split("#")[0];
-  if (dn(n)) return n;
-  if (dn(e))
+  if (gn(n)) return n;
+  if (gn(e))
     try {
       return new URL(n, e).href;
     } catch {
       return n;
     }
   const a = /[\\/]$/.test(n), i = n.startsWith("/") ? [] : e.split("/").slice(0, -1);
-  for (const r of n.split(/[\\/]/)) {
-    const s = Qn(r);
+  for (const o of n.split(/[\\/]/)) {
+    const s = la(o);
     s === "" || s === "." || (s === ".." && i.length > 0 && i[i.length - 1] !== ".." ? i.pop() : i.push(s));
   }
   return i.join("/") + (a && i.length > 0 ? "/" : "");
 }
-function ce(e) {
+function pe(e) {
   const t = e.split(/[?#]/)[0].replace(/[\\/]+$/, "");
-  return Qn(t.split(/[\\/]/).pop() ?? t);
+  return la(t.split(/[\\/]/).pop() ?? t);
 }
-function Qe(e, t) {
+function at(e, t) {
   const n = [];
   for (let i = e; i; i = i.parentElement) {
-    const r = i.getAttributeNS(yr, "base");
-    r && n.unshift(r);
+    const o = i.getAttributeNS(qo, "base");
+    o && n.unshift(o);
   }
   let a = t;
-  for (const i of n) a = Be(a, i);
+  for (const i of n) a = We(a, i);
   return a;
 }
-function It(e) {
+function Pt(e) {
   const t = [];
   for (let n = 0; n < e.children.length; n++)
-    e.children[n].namespaceURI === qe && t.push(e.children[n]);
+    e.children[n].namespaceURI === Fe && t.push(e.children[n]);
   return t;
 }
-function wr(e, t) {
+function Po(e, t) {
   const n = [], a = (i) => {
-    for (const r of It(i))
-      r.localName === "include" || r.localName === "externalRef" ? (n.push({
-        el: r,
-        kind: r.localName,
-        path: Be(Qe(r, t), r.getAttribute("href") ?? "")
-      }), r.localName === "include" && a(r)) : a(r);
+    for (const o of Pt(i))
+      o.localName === "include" || o.localName === "externalRef" ? (n.push({
+        el: o,
+        kind: o.localName,
+        path: We(at(o, t), o.getAttribute("href") ?? "")
+      }), o.localName === "include" && a(o)) : a(o);
   };
-  return e.namespaceURI === qe && (e.localName === "include" || e.localName === "externalRef") && n.push({
+  return e.namespaceURI === Fe && (e.localName === "include" || e.localName === "externalRef") && n.push({
     el: e,
     kind: e.localName,
-    path: Be(Qe(e, t), e.getAttribute("href") ?? "")
+    path: We(at(e, t), e.getAttribute("href") ?? "")
   }), a(e), n;
 }
-function jt(e, t) {
-  const n = et().parseXml(e);
+function zt(e, t) {
+  const n = ot().parseXml(e);
   if (n.getElementsByTagName("parsererror").length > 0)
-    throw new le("not-well-formed", `${ce(t)} is not well-formed XML`, [
+    throw new ue("not-well-formed", `${pe(t)} is not well-formed XML`, [
       t
     ]);
   return n;
 }
-function Jn(e, t, n) {
-  const a = [], i = [], r = /* @__PURE__ */ new Set([e]), s = /* @__PURE__ */ new Set(), l = [
+function ca(e, t, n) {
+  const a = [], i = [], o = /* @__PURE__ */ new Set([e]), s = /* @__PURE__ */ new Set(), c = [
     { path: e, id: e, text: t }
   ];
-  let c = 0;
-  for (; l.length > 0; ) {
-    const { path: u, id: d, text: p } = l.shift();
-    if (++c > Zn)
-      throw new le("too-many", "The schema includes too many files", [u]);
-    if (!Fe(p)) continue;
-    let h;
+  let l = 0;
+  for (; c.length > 0; ) {
+    const { path: d, id: u, text: p } = c.shift();
+    if (++l > ra)
+      throw new ue("too-many", "The schema includes too many files", [d]);
+    if (!He(p)) continue;
+    let m;
     try {
-      h = jt(p, u);
+      m = zt(p, d);
     } catch {
       continue;
     }
-    for (const g of wr(h.documentElement, u)) {
-      const b = Kn(n, g.path, d);
-      if (b === null) {
+    for (const g of Po(m.documentElement, d)) {
+      const f = sa(n, g.path, u);
+      if (f === null) {
         s.has(g.path) || i.push(g.path), s.add(g.path);
         continue;
       }
-      r.has(b.path) || (r.add(b.path), a.push(g.path), l.push({ path: g.path, id: b.path, text: b.text }));
+      o.has(f.path) || (o.add(f.path), a.push(g.path), c.push({ path: g.path, id: f.path, text: f.text }));
     }
   }
   return { found: a, missing: i };
 }
-function _t(e, t, n) {
-  if (!Fe(e)) return e;
-  const { found: a, missing: i } = Jn(t, e, n);
+function Wt(e, t, n) {
+  if (!He(e)) return e;
+  const { found: a, missing: i } = ca(t, e, n);
   if (a.length === 0 && i.length === 0) return e;
   if (i.length > 0)
-    throw new le(
+    throw new ue(
       "missing",
-      `Missing schema file${i.length === 1 ? "" : "s"}: ${i.map(ce).join(", ")}`,
+      `Missing schema file${i.length === 1 ? "" : "s"}: ${i.map(pe).join(", ")}`,
       i
     );
-  const r = jt(e, t);
+  const o = zt(e, t);
   let s = 0;
-  const l = (f, $) => {
-    const S = Kn(n, f, $[$.length - 1] ?? null);
+  const c = (b, x) => {
+    const S = sa(n, b, x[x.length - 1] ?? null);
     if (S === null)
-      throw new le("missing", `Missing schema file: ${ce(f)}`, [f]);
-    if ($.includes(S.path))
-      throw new le(
+      throw new ue("missing", `Missing schema file: ${pe(b)}`, [b]);
+    if (x.includes(S.path))
+      throw new ue(
         "cycle",
-        `Include cycle: ${[...$.slice($.indexOf(S.path)), S.path].map(ce).join(" → ")}`,
-        [f]
+        `Include cycle: ${[...x.slice(x.indexOf(S.path)), S.path].map(pe).join(" → ")}`,
+        [b]
       );
-    if (++s > Zn)
-      throw new le("too-many", "The schema includes too many files", [f]);
-    const T = jt(S.text, f).documentElement;
-    if (T.namespaceURI !== qe)
-      throw new le("not-pattern", `${ce(f)} is not a RELAX NG 1.0 schema`, [
-        f
+    if (++s > ra)
+      throw new ue("too-many", "The schema includes too many files", [b]);
+    const D = zt(S.text, b).documentElement;
+    if (D.namespaceURI !== Fe)
+      throw new ue("not-pattern", `${pe(b)} is not a RELAX NG 1.0 schema`, [
+        b
       ]);
-    return { root: T, id: S.path };
-  }, c = (f, $, S) => {
-    for (const T of It(f))
-      T.localName === "externalRef" ? p(T, $, S) : T.localName === "include" ? g(T, $, S) : c(T, $, S);
-  }, u = (f, $) => {
-    const { root: S, id: T } = l(f, $);
+    return { root: D, id: S.path };
+  }, l = (b, x, S) => {
+    for (const D of Pt(b))
+      D.localName === "externalRef" ? p(D, x, S) : D.localName === "include" ? g(D, x, S) : l(D, x, S);
+  }, d = (b, x) => {
+    const { root: S, id: D } = c(b, x);
     if (S.localName === "include" || S.localName === "externalRef")
-      throw new le(
+      throw new ue(
         "not-pattern",
-        `${ce(f)}: a schema file cannot consist of a single <${S.localName}>`,
-        [f]
+        `${pe(b)}: a schema file cannot consist of a single <${S.localName}>`,
+        [b]
       );
-    return c(S, f, [...$, T]), S;
-  }, d = (f) => {
-    f.hasAttribute("datatypeLibrary") || f.setAttribute("datatypeLibrary", "");
-  }, p = (f, $, S) => {
-    const T = Be(Qe(f, $), f.getAttribute("href") ?? ""), D = u(T, S);
-    d(D), !D.hasAttribute("ns") && f.hasAttribute("ns") && D.setAttribute("ns", f.getAttribute("ns") ?? ""), f.replaceWith(f.ownerDocument.importNode(D, !0));
-  }, h = (f, $ = []) => {
-    for (const S of It(f))
-      S.localName === "start" || S.localName === "define" ? $.push(S) : S.localName === "div" && h(S, $);
-    return $;
-  }, g = (f, $, S) => {
-    c(f, $, S);
-    const T = Be(Qe(f, $), f.getAttribute("href") ?? ""), D = u(T, S);
-    if (D.localName !== "grammar")
-      throw new le(
+    return l(S, b, [...x, D]), S;
+  }, u = (b) => {
+    b.hasAttribute("datatypeLibrary") || b.setAttribute("datatypeLibrary", "");
+  }, p = (b, x, S) => {
+    const D = We(at(b, x), b.getAttribute("href") ?? ""), T = d(D, S);
+    u(T), !T.hasAttribute("ns") && b.hasAttribute("ns") && T.setAttribute("ns", b.getAttribute("ns") ?? ""), b.replaceWith(b.ownerDocument.importNode(T, !0));
+  }, m = (b, x = []) => {
+    for (const S of Pt(b))
+      S.localName === "start" || S.localName === "define" ? x.push(S) : S.localName === "div" && m(S, x);
+    return x;
+  }, g = (b, x, S) => {
+    l(b, x, S);
+    const D = We(at(b, x), b.getAttribute("href") ?? ""), T = d(D, S);
+    if (T.localName !== "grammar")
+      throw new ue(
         "not-grammar",
-        `${ce(T)} is included but is not a <grammar>`,
-        [T]
+        `${pe(D)} is included but is not a <grammar>`,
+        [D]
       );
-    const M = h(f), j = h(D);
-    if (M.some((y) => y.localName === "start")) {
-      const y = j.filter((L) => L.localName === "start");
-      if (y.length === 0)
-        throw new le(
+    const M = m(b), z = m(T);
+    if (M.some((v) => v.localName === "start")) {
+      const v = z.filter((L) => L.localName === "start");
+      if (v.length === 0)
+        throw new ue(
           "start-override",
-          `The <include> of ${ce(T)} replaces <start>, but that file has no <start>`,
-          [T]
+          `The <include> of ${pe(D)} replaces <start>, but that file has no <start>`,
+          [D]
         );
-      for (const L of y) L.remove();
+      for (const L of v) L.remove();
     }
-    const G = new Set(
-      M.filter((y) => y.localName === "define").map((y) => y.getAttribute("name")?.trim() ?? "")
+    const _ = new Set(
+      M.filter((v) => v.localName === "define").map((v) => v.getAttribute("name")?.trim() ?? "")
     );
-    for (const y of G) {
-      const L = j.filter(
-        (k) => k.localName === "define" && k.getAttribute("name")?.trim() === y
+    for (const v of _) {
+      const L = z.filter(
+        (y) => y.localName === "define" && y.getAttribute("name")?.trim() === v
       );
       if (L.length === 0)
-        throw new le(
+        throw new ue(
           "override",
-          `The <include> of ${ce(T)} replaces the definition "${y}", which that file does not define`,
-          [T]
+          `The <include> of ${pe(D)} replaces the definition "${v}", which that file does not define`,
+          [D]
         );
-      for (const k of L) k.remove();
+      for (const y of L) y.remove();
     }
-    const A = f.ownerDocument, C = A.createElementNS(qe, "div");
-    for (const y of Array.from(f.attributes))
-      y.namespaceURI === null && y.localName === "href" || C.setAttributeNS(y.namespaceURI, y.name, y.value);
-    const E = A.createElementNS(qe, "div");
-    for (const y of Array.from(D.attributes))
-      E.setAttributeNS(y.namespaceURI, y.name, y.value);
-    E.hasAttribute("datatypeLibrary") || E.setAttribute("datatypeLibrary", "");
-    for (const y of Array.from(D.childNodes)) E.appendChild(A.importNode(y, !0));
-    for (C.appendChild(E); f.firstChild; ) C.appendChild(f.firstChild);
-    f.replaceWith(C);
-  }, b = r.documentElement;
-  if (b.namespaceURI === qe && b.localName === "externalRef") {
-    const f = Be(Qe(b, t), b.getAttribute("href") ?? ""), $ = u(f, [t]);
-    d($), !$.hasAttribute("ns") && b.hasAttribute("ns") && $.setAttribute("ns", b.getAttribute("ns") ?? "");
-    const S = r.importNode($, !0);
-    r.replaceChild(S, b);
+    const C = b.ownerDocument, A = C.createElementNS(Fe, "div");
+    for (const v of Array.from(b.attributes))
+      v.namespaceURI === null && v.localName === "href" || A.setAttributeNS(v.namespaceURI, v.name, v.value);
+    const k = C.createElementNS(Fe, "div");
+    for (const v of Array.from(T.attributes))
+      k.setAttributeNS(v.namespaceURI, v.name, v.value);
+    k.hasAttribute("datatypeLibrary") || k.setAttribute("datatypeLibrary", "");
+    for (const v of Array.from(T.childNodes)) k.appendChild(C.importNode(v, !0));
+    for (A.appendChild(k); b.firstChild; ) A.appendChild(b.firstChild);
+    b.replaceWith(A);
+  }, f = o.documentElement;
+  if (f.namespaceURI === Fe && f.localName === "externalRef") {
+    const b = We(at(f, t), f.getAttribute("href") ?? ""), x = d(b, [t]);
+    u(x), !x.hasAttribute("ns") && f.hasAttribute("ns") && x.setAttribute("ns", f.getAttribute("ns") ?? "");
+    const S = o.importNode(x, !0);
+    o.replaceChild(S, f);
   } else
-    c(b, t, [t]);
-  return et().serializeXml(r);
+    l(f, t, [t]);
+  return ot().serializeXml(o);
 }
-function vr(e) {
+function zo(e) {
   const t = new Map(e.map((a) => [a.path, a])), n = (a, i) => {
-    const r = t.get(a);
-    if (r !== void 0) return r;
-    const s = ce(a), l = e.filter((u) => u.path !== i);
-    let c = l.filter((u) => ce(u.path) === s);
-    return c.length === 0 && (c = l.filter((u) => ce(u.path).toLowerCase() === s.toLowerCase())), c.length === 1 ? c[0] : null;
+    const o = t.get(a);
+    if (o !== void 0) return o;
+    const s = pe(a), c = e.filter((d) => d.path !== i);
+    let l = c.filter((d) => pe(d.path) === s);
+    return l.length === 0 && (l = c.filter((d) => pe(d.path).toLowerCase() === s.toLowerCase())), l.length === 1 ? l[0] : null;
   };
   return Object.assign((a) => n(a, null)?.text ?? null, { locate: n });
 }
-function kr(e) {
+function Mo(e) {
   const t = new Map(e.map((n) => [n.path, n]));
   return Object.assign((n) => t.get(n)?.text ?? null, {
     locate: (n) => t.get(n) ?? null
   });
 }
-function fe(e, t, n) {
+function me(e, t, n) {
   switch (e.t) {
     case "name":
       return e.local === n && e.ns === t;
     case "any":
-      return !(e.except && fe(e.except, t, n));
+      return !(e.except && me(e.except, t, n));
     case "ns":
-      return e.ns === t && !(e.except && fe(e.except, t, n));
+      return e.ns === t && !(e.except && me(e.except, t, n));
     case "choice":
-      return fe(e.a, t, n) || fe(e.b, t, n);
+      return me(e.a, t, n) || me(e.b, t, n);
   }
 }
-function Je(e, t = []) {
+function it(e, t = []) {
   switch (e.t) {
     case "name":
       t.includes(e.local) || t.push(e.local);
       break;
     case "choice":
-      Je(e.a, t), Je(e.b, t);
+      it(e.a, t), it(e.b, t);
       break;
     default:
       t.includes("*") || t.push("*");
   }
   return t;
 }
-function Ke(e) {
+function tt(e) {
   switch (e.t) {
     case "name":
       return `n{${e.ns}}${e.local}`;
     case "any":
-      return `a(${e.except ? Ke(e.except) : ""})`;
+      return `a(${e.except ? tt(e.except) : ""})`;
     case "ns":
-      return `s{${e.ns}}(${e.except ? Ke(e.except) : ""})`;
+      return `s{${e.ns}}(${e.except ? tt(e.except) : ""})`;
     case "choice":
-      return `c(${Ke(e.a)}|${Ke(e.b)})`;
+      return `c(${tt(e.a)}|${tt(e.b)})`;
   }
 }
-class $r {
+class _o {
   nextId = 0;
   table = /* @__PURE__ */ new Map();
   empty = { t: "empty", id: this.nextId++, nullable: !0 };
@@ -6219,19 +6238,19 @@ class $r {
     const n = /* @__PURE__ */ new Set(), a = [], i = (s) => {
       if (s.t !== "notAllowed")
         if (s.t === "choice")
-          for (const l of s.alts) i(l);
+          for (const c of s.alts) i(c);
         else n.has(s.id) || (n.add(s.id), a.push(s));
     };
     for (const s of t) i(s);
     if (a.length === 0) return this.notAllowed;
     if (a.length === 1) return a[0];
-    a.sort((s, l) => s.id - l.id);
-    const r = "C" + a.map((s) => s.id).join(",");
-    return this.intern(r, (s) => ({
+    a.sort((s, c) => s.id - c.id);
+    const o = "C" + a.map((s) => s.id).join(",");
+    return this.intern(o, (s) => ({
       t: "choice",
       id: s,
       alts: a,
-      nullable: a.some((l) => l.nullable)
+      nullable: a.some((c) => c.nullable)
     }));
   }
   choice(t, n) {
@@ -6271,7 +6290,7 @@ class $r {
     return t.t === "notAllowed" ? t : this.intern(`L${t.id}`, (n) => ({ t: "list", id: n, p: t, nullable: !1 }));
   }
   attribute(t, n) {
-    return n.t === "notAllowed" ? n : this.intern(`@${Ke(t)}=${n.id}`, (a) => ({
+    return n.t === "notAllowed" ? n : this.intern(`@${tt(t)}=${n.id}`, (a) => ({
       t: "attribute",
       id: a,
       nc: t,
@@ -6290,8 +6309,8 @@ class $r {
     }));
   }
   data(t, n, a, i) {
-    const r = `D${t}\0${n}\0${a.map((s) => `${s.name}=${s.value}`).join("\0")}\0${i ? i.id : ""}`;
-    return this.intern(r, (s) => ({
+    const o = `D${t}\0${n}\0${a.map((s) => `${s.name}=${s.value}`).join("\0")}\0${i ? i.id : ""}`;
+    return this.intern(o, (s) => ({
       t: "data",
       id: s,
       lib: t,
@@ -6313,13 +6332,13 @@ class $r {
     };
   }
 }
-const Pe = "http://relaxng.org/ns/structure/1.0", Er = "http://www.w3.org/XML/1998/namespace";
-class pe extends Error {
+const Be = "http://relaxng.org/ns/structure/1.0", Bo = "http://www.w3.org/XML/1998/namespace";
+class ge extends Error {
   constructor(t) {
     super(t), this.name = "GrammarUnsupportedError";
   }
 }
-class un {
+class bn {
   constructor(t) {
     this.parent = t;
   }
@@ -6330,249 +6349,249 @@ class un {
   ref(t, n, a) {
     const i = this.compiled.get(t);
     if (i) return i;
-    const r = this.defines.get(t);
-    if (!r) throw new pe(`Reference to undefined pattern "${t}"`);
+    const o = this.defines.get(t);
+    if (!o) throw new ge(`Reference to undefined pattern "${t}"`);
     if (this.inProgress.has(t)) return a;
     this.inProgress.add(t);
     try {
-      const s = n(r, this);
+      const s = n(o, this);
       return this.compiled.set(t, s), s;
     } finally {
       this.inProgress.delete(t);
     }
   }
 }
-function Se(e) {
+function Ae(e) {
   const t = [];
   for (let n = 0; n < e.children.length; n++)
-    e.children[n].namespaceURI === Pe && t.push(e.children[n]);
+    e.children[n].namespaceURI === Be && t.push(e.children[n]);
   return t;
 }
-function Ve(e, t) {
+function Je(e, t) {
   for (let n = e; n; n = n.parentElement)
     if (n.hasAttribute(t)) return n.getAttribute(t);
   return null;
 }
-const Sr = (e) => e.localName === "name" || e.localName === "anyName" || e.localName === "nsName" || e.localName === "choice";
-function pn(e, t = {}) {
-  const n = t.resolve && Fe(e) ? _t(e, t.path ?? "schema.rng", t.resolve) : e, a = he(n);
-  if (we(a)) throw new pe("Schema is not well-formed XML");
+const Xo = (e) => e.localName === "name" || e.localName === "anyName" || e.localName === "nsName" || e.localName === "choice";
+function xn(e, t = {}) {
+  const n = t.resolve && He(e) ? Wt(e, t.path ?? "schema.rng", t.resolve) : e, a = xe(n);
+  if (ke(a)) throw new ge("Schema is not well-formed XML");
   const i = a.documentElement;
-  if (i.namespaceURI !== Pe) throw new pe("Not a RELAX NG 1.0 schema");
-  if (a.getElementsByTagNameNS(Pe, "include").length > 0 || a.getElementsByTagNameNS(Pe, "externalRef").length > 0)
-    throw new pe("Schema refers to other files (<include>/<externalRef>)");
-  const r = new $r(), s = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), c = new un(null), u = (A, C) => {
-    let E = s.get(A);
-    if (E) return E;
-    E = new un(C), s.set(A, E);
-    const y = (L) => {
-      for (const k of Se(L))
-        if (k.localName === "define") {
-          const z = k.getAttribute("name")?.trim();
-          if (!z) continue;
-          const O = E.defines.get(z);
-          O ? O.push(k) : E.defines.set(z, [k]);
-        } else k.localName === "start" ? E.starts.push(k) : k.localName === "div" && y(k);
+  if (i.namespaceURI !== Be) throw new ge("Not a RELAX NG 1.0 schema");
+  if (a.getElementsByTagNameNS(Be, "include").length > 0 || a.getElementsByTagNameNS(Be, "externalRef").length > 0)
+    throw new ge("Schema refers to other files (<include>/<externalRef>)");
+  const o = new _o(), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = new bn(null), d = (C, A) => {
+    let k = s.get(C);
+    if (k) return k;
+    k = new bn(A), s.set(C, k);
+    const v = (L) => {
+      for (const y of Ae(L))
+        if (y.localName === "define") {
+          const j = y.getAttribute("name")?.trim();
+          if (!j) continue;
+          const F = k.defines.get(j);
+          F ? F.push(y) : k.defines.set(j, [y]);
+        } else y.localName === "start" ? k.starts.push(y) : y.localName === "div" && v(y);
     };
-    return y(A), E;
-  }, d = (A) => {
-    const C = [];
-    for (let y = A.parentElement; y; y = y.parentElement)
-      y.namespaceURI === Pe && y.localName === "grammar" && C.unshift(y);
-    let E = c;
-    for (const y of C) E = u(y, E === c ? null : E);
-    return E;
-  }, p = (A, C, E) => {
-    const y = C.indexOf(":");
-    if (y === -1) return { ns: E, local: C };
-    const L = C.slice(0, y);
-    return { ns: L === "xml" ? Er : A.lookupNamespaceURI(L) ?? "", local: C.slice(y + 1) };
-  }, h = (A) => {
-    switch (A.localName) {
+    return v(C), k;
+  }, u = (C) => {
+    const A = [];
+    for (let v = C.parentElement; v; v = v.parentElement)
+      v.namespaceURI === Be && v.localName === "grammar" && A.unshift(v);
+    let k = l;
+    for (const v of A) k = d(v, k === l ? null : k);
+    return k;
+  }, p = (C, A, k) => {
+    const v = A.indexOf(":");
+    if (v === -1) return { ns: k, local: A };
+    const L = A.slice(0, v);
+    return { ns: L === "xml" ? Bo : C.lookupNamespaceURI(L) ?? "", local: A.slice(v + 1) };
+  }, m = (C) => {
+    switch (C.localName) {
       case "name": {
-        const { ns: C, local: E } = p(
-          A,
-          (A.textContent ?? "").trim(),
-          Ve(A, "ns") ?? ""
+        const { ns: A, local: k } = p(
+          C,
+          (C.textContent ?? "").trim(),
+          Je(C, "ns") ?? ""
         );
-        return { t: "name", ns: C, local: E };
+        return { t: "name", ns: A, local: k };
       }
       case "anyName":
-        return { t: "any", except: g(A) };
+        return { t: "any", except: g(C) };
       case "nsName":
-        return { t: "ns", ns: Ve(A, "ns") ?? "", except: g(A) };
+        return { t: "ns", ns: Je(C, "ns") ?? "", except: g(C) };
       case "choice": {
-        const C = Se(A).map(h);
-        if (C.length === 0) throw new pe("Empty name-class <choice>");
-        return C.reduce((E, y) => ({ t: "choice", a: E, b: y }));
+        const A = Ae(C).map(m);
+        if (A.length === 0) throw new ge("Empty name-class <choice>");
+        return A.reduce((k, v) => ({ t: "choice", a: k, b: v }));
       }
       default:
-        throw new pe(`Unexpected <${A.localName}> in a name class`);
+        throw new ge(`Unexpected <${C.localName}> in a name class`);
     }
-  }, g = (A) => {
-    const C = Se(A).find((y) => y.localName === "except");
-    if (!C) return null;
-    const E = Se(C).map(h);
-    return E.length === 0 ? null : E.reduce((y, L) => ({ t: "choice", a: y, b: L }));
-  }, b = (A, C) => {
-    const E = Se(A), y = A.getAttribute("name");
-    if (y !== null) {
-      const L = C ? A.getAttribute("ns") ?? "" : Ve(A, "ns") ?? "", { ns: k, local: z } = p(A, y.trim(), L);
-      return { nc: { t: "name", ns: k, local: z }, content: E };
+  }, g = (C) => {
+    const A = Ae(C).find((v) => v.localName === "except");
+    if (!A) return null;
+    const k = Ae(A).map(m);
+    return k.length === 0 ? null : k.reduce((v, L) => ({ t: "choice", a: v, b: L }));
+  }, f = (C, A) => {
+    const k = Ae(C), v = C.getAttribute("name");
+    if (v !== null) {
+      const L = A ? C.getAttribute("ns") ?? "" : Je(C, "ns") ?? "", { ns: y, local: j } = p(C, v.trim(), L);
+      return { nc: { t: "name", ns: y, local: j }, content: k };
     }
-    if (E.length === 0 || !Sr(E[0]))
-      throw new pe(`<${A.localName}> without a name`);
-    return { nc: h(E[0]), content: E.slice(1) };
-  }, f = (A, C) => A.map((E) => D(E, C)).reduce((E, y) => r.group(E, y), r.empty), $ = (A, C) => {
-    const E = A.map((L) => f(Se(L), C));
-    return E.length === 1 ? E[0] : (A.map((L) => L.getAttribute("combine")).find((L) => L) ?? "choice") === "interleave" ? E.reduce((L, k) => r.interleave(L, k)) : r.choiceOf(E);
-  }, S = (A, C) => {
-    let E = l.get(A);
-    if (!E) {
-      const { nc: y, content: L } = b(A, !1);
-      E = r.element(y, () => f(L, C)), l.set(A, E);
+    if (k.length === 0 || !Xo(k[0]))
+      throw new ge(`<${C.localName}> without a name`);
+    return { nc: m(k[0]), content: k.slice(1) };
+  }, b = (C, A) => C.map((k) => T(k, A)).reduce((k, v) => o.group(k, v), o.empty), x = (C, A) => {
+    const k = C.map((L) => b(Ae(L), A));
+    return k.length === 1 ? k[0] : (C.map((L) => L.getAttribute("combine")).find((L) => L) ?? "choice") === "interleave" ? k.reduce((L, y) => o.interleave(L, y)) : o.choiceOf(k);
+  }, S = (C, A) => {
+    let k = c.get(C);
+    if (!k) {
+      const { nc: v, content: L } = f(C, !1);
+      k = o.element(v, () => b(L, A)), c.set(C, k);
     }
-    return E;
-  }, T = (A) => {
-    if (A.starts.length === 0) throw new pe("Grammar has no <start>");
-    return $(A.starts, A);
+    return k;
+  }, D = (C) => {
+    if (C.starts.length === 0) throw new ge("Grammar has no <start>");
+    return x(C.starts, C);
   };
-  function D(A, C) {
-    const E = () => Se(A);
-    switch (A.localName) {
+  function T(C, A) {
+    const k = () => Ae(C);
+    switch (C.localName) {
       case "element":
-        return S(A, C);
+        return S(C, A);
       case "attribute": {
-        const { nc: y, content: L } = b(A, !0);
-        return r.attribute(y, L.length === 0 ? r.text : f(L, C));
+        const { nc: v, content: L } = f(C, !0);
+        return o.attribute(v, L.length === 0 ? o.text : b(L, A));
       }
       case "group":
       case "div":
-        return f(E(), C);
+        return b(k(), A);
       case "interleave":
-        return E().map((y) => D(y, C)).reduce((y, L) => r.interleave(y, L), r.empty);
+        return k().map((v) => T(v, A)).reduce((v, L) => o.interleave(v, L), o.empty);
       case "choice":
-        return r.choiceOf(E().map((y) => D(y, C)));
+        return o.choiceOf(k().map((v) => T(v, A)));
       case "optional":
-        return r.optional(f(E(), C));
+        return o.optional(b(k(), A));
       case "zeroOrMore":
-        return r.zeroOrMore(f(E(), C));
+        return o.zeroOrMore(b(k(), A));
       case "oneOrMore":
-        return r.oneOrMore(f(E(), C));
+        return o.oneOrMore(b(k(), A));
       case "list":
-        return r.list(f(E(), C));
+        return o.list(b(k(), A));
       case "mixed":
-        return r.interleave(f(E(), C), r.text);
+        return o.interleave(b(k(), A), o.text);
       case "ref": {
-        const y = A.getAttribute("name")?.trim() ?? "";
-        return C.ref(y, $, r.notAllowed);
+        const v = C.getAttribute("name")?.trim() ?? "";
+        return A.ref(v, x, o.notAllowed);
       }
       case "parentRef": {
-        if (!C.parent)
-          throw new pe("<parentRef> outside a nested grammar");
-        const y = A.getAttribute("name")?.trim() ?? "";
-        return C.parent.ref(y, $, r.notAllowed);
+        if (!A.parent)
+          throw new ge("<parentRef> outside a nested grammar");
+        const v = C.getAttribute("name")?.trim() ?? "";
+        return A.parent.ref(v, x, o.notAllowed);
       }
       case "empty":
-        return r.empty;
+        return o.empty;
       case "text":
-        return r.text;
+        return o.text;
       case "notAllowed":
-        return r.notAllowed;
+        return o.notAllowed;
       case "value": {
-        const y = A.getAttribute("type")?.trim(), L = y ? Ve(A, "datatypeLibrary") ?? "" : "";
-        return r.value(L, y ?? "token", A.textContent ?? "");
+        const v = C.getAttribute("type")?.trim(), L = v ? Je(C, "datatypeLibrary") ?? "" : "";
+        return o.value(L, v ?? "token", C.textContent ?? "");
       }
       case "data": {
-        const y = [];
+        const v = [];
         let L = null;
-        for (const k of E())
-          k.localName === "param" ? y.push({
-            name: k.getAttribute("name")?.trim() ?? "",
-            value: k.textContent ?? ""
-          }) : k.localName === "except" && (L = r.choiceOf(Se(k).map((z) => D(z, C))));
-        return r.data(
-          Ve(A, "datatypeLibrary") ?? "",
-          A.getAttribute("type")?.trim() ?? "token",
-          y,
+        for (const y of k())
+          y.localName === "param" ? v.push({
+            name: y.getAttribute("name")?.trim() ?? "",
+            value: y.textContent ?? ""
+          }) : y.localName === "except" && (L = o.choiceOf(Ae(y).map((j) => T(j, A))));
+        return o.data(
+          Je(C, "datatypeLibrary") ?? "",
+          C.getAttribute("type")?.trim() ?? "token",
+          v,
           L
         );
       }
       case "grammar":
-        return T(u(A, C === c ? null : C));
+        return D(d(C, A === l ? null : A));
       default:
-        throw new pe(`Unsupported RELAX NG construct <${A.localName}>`);
+        throw new ge(`Unsupported RELAX NG construct <${C.localName}>`);
     }
   }
-  const M = i.localName === "grammar" ? T(u(i, null)) : D(i, c);
-  let j = null;
-  return { builder: r, start: M, elementsNamed: (A) => {
-    if (!j) {
-      j = /* @__PURE__ */ new Map();
-      const C = a.getElementsByTagNameNS(Pe, "element");
-      for (let E = 0; E < C.length; E++) {
-        let y;
+  const M = i.localName === "grammar" ? D(d(i, null)) : T(i, l);
+  let z = null;
+  return { builder: o, start: M, elementsNamed: (C) => {
+    if (!z) {
+      z = /* @__PURE__ */ new Map();
+      const A = a.getElementsByTagNameNS(Be, "element");
+      for (let k = 0; k < A.length; k++) {
+        let v;
         try {
-          y = S(C[E], d(C[E]));
+          v = S(A[k], u(A[k]));
         } catch {
           continue;
         }
         const L = [];
-        Lt(y.nc, L);
-        for (const k of L) {
-          const z = j.get(k);
-          z ? z.push(y) : j.set(k, [y]);
+        Mt(v.nc, L);
+        for (const y of L) {
+          const j = z.get(y);
+          j ? j.push(v) : z.set(y, [v]);
         }
       }
     }
-    return j.get(A) ?? [];
+    return z.get(C) ?? [];
   } };
 }
-function Lt(e, t) {
-  e.t === "name" ? t.includes(e.local) || t.push(e.local) : e.t === "choice" && (Lt(e.a, t), Lt(e.b, t));
+function Mt(e, t) {
+  e.t === "name" ? t.includes(e.local) || t.push(e.local) : e.t === "choice" && (Mt(e.a, t), Mt(e.b, t));
 }
-const mn = "http://relaxng.org/ns/compatibility/datatypes/1.0", fn = /* @__PURE__ */ new Set(["ID", "IDREF", "IDREFS"]), Tr = (e) => /^[ \t\n\r]*$/.test(e);
-class Nr {
+const wn = "http://relaxng.org/ns/compatibility/datatypes/1.0", yn = /* @__PURE__ */ new Set(["ID", "IDREF", "IDREFS"]), Fo = (e) => /^[ \t\n\r]*$/.test(e);
+class Go {
   constructor(t) {
     this.b = t;
   }
   // ─── start tag ────────────────────────────────────────────────────────────
   startTagOpen(t, n, a, i = !1) {
-    const r = `{${n}}${a}`, s = i ? t.stoR ??= /* @__PURE__ */ new Map() : t.sto ??= /* @__PURE__ */ new Map();
-    let l = s.get(r);
-    return l || (l = this.computeStartTagOpen(t, n, a, i), s.set(r, l)), l;
+    const o = `{${n}}${a}`, s = i ? t.stoR ??= /* @__PURE__ */ new Map() : t.sto ??= /* @__PURE__ */ new Map();
+    let c = s.get(o);
+    return c || (c = this.computeStartTagOpen(t, n, a, i), s.set(o, c)), c;
   }
   computeStartTagOpen(t, n, a, i) {
-    const r = this.b;
+    const o = this.b;
     switch (t.t) {
       case "choice":
-        return r.choiceOf(t.alts.map((s) => this.startTagOpen(s, n, a, i)));
+        return o.choiceOf(t.alts.map((s) => this.startTagOpen(s, n, a, i)));
       case "element":
-        return fe(t.nc, n, a) ? r.after(t.content(), r.empty) : r.notAllowed;
+        return me(t.nc, n, a) ? o.after(t.content(), o.empty) : o.notAllowed;
       case "interleave": {
-        const { a: s, b: l } = t;
-        return r.choice(
-          this.applyAfter((c) => r.interleave(c, l), this.startTagOpen(s, n, a, i)),
-          this.applyAfter((c) => r.interleave(s, c), this.startTagOpen(l, n, a, i))
+        const { a: s, b: c } = t;
+        return o.choice(
+          this.applyAfter((l) => o.interleave(l, c), this.startTagOpen(s, n, a, i)),
+          this.applyAfter((l) => o.interleave(s, l), this.startTagOpen(c, n, a, i))
         );
       }
       case "oneOrMore": {
-        const s = r.optional(t);
-        return this.applyAfter((l) => r.group(l, s), this.startTagOpen(t.p, n, a, i));
+        const s = o.optional(t);
+        return this.applyAfter((c) => o.group(c, s), this.startTagOpen(t.p, n, a, i));
       }
       case "group": {
-        const { a: s, b: l } = t, c = this.applyAfter(
-          (u) => r.group(u, l),
+        const { a: s, b: c } = t, l = this.applyAfter(
+          (d) => o.group(d, c),
           this.startTagOpen(s, n, a, i)
         );
-        return s.nullable || i ? r.choice(c, this.startTagOpen(l, n, a, i)) : c;
+        return s.nullable || i ? o.choice(l, this.startTagOpen(c, n, a, i)) : l;
       }
       case "after": {
         const s = t.b;
-        return this.applyAfter((l) => r.after(l, s), this.startTagOpen(t.a, n, a, i));
+        return this.applyAfter((c) => o.after(c, s), this.startTagOpen(t.a, n, a, i));
       }
       default:
-        return r.notAllowed;
+        return o.notAllowed;
     }
   }
   applyAfter(t, n) {
@@ -6591,87 +6610,87 @@ class Nr {
    * unknown attribute from a bad value.
    */
   attribute(t, n, a, i) {
-    const r = `{${n}}${a}`, s = this.attributeLeaves(t, n, a);
-    let l = r, c = null;
+    const o = `{${n}}${a}`, s = this.attributeLeaves(t, n, a);
+    let c = o, l = null;
     if (i !== null && s.length > 0) {
-      c = /* @__PURE__ */ new Set();
+      l = /* @__PURE__ */ new Set();
       let p = "";
-      for (const h of s) {
-        const g = this.valueMatches(h.p, i);
-        g && c.add(h), p += g ? "1" : "0";
+      for (const m of s) {
+        const g = this.valueMatches(m.p, i);
+        g && l.add(m), p += g ? "1" : "0";
       }
-      c.size < s.length ? l = `${r}=${p}` : c = null;
+      l.size < s.length ? c = `${o}=${p}` : l = null;
     }
-    const u = t.att?.get(l);
-    if (u) return u;
-    const d = this.computeAttribute(t, n, a, c, /* @__PURE__ */ new Map());
-    return (t.att ??= /* @__PURE__ */ new Map()).set(l, d), d;
+    const d = t.att?.get(c);
+    if (d) return d;
+    const u = this.computeAttribute(t, n, a, l, /* @__PURE__ */ new Map());
+    return (t.att ??= /* @__PURE__ */ new Map()).set(c, u), u;
   }
   /** Attribute declarations under `p` whose name class contains the name. Memoized. */
   attributeLeaves(t, n, a) {
-    const i = `{${n}}${a}`, r = t.attLeaves?.get(i);
-    if (r) return r;
-    const s = /* @__PURE__ */ new Set(), l = /* @__PURE__ */ new Set(), c = (d) => {
-      if (!l.has(d.id))
-        switch (l.add(d.id), d.t) {
+    const i = `{${n}}${a}`, o = t.attLeaves?.get(i);
+    if (o) return o;
+    const s = /* @__PURE__ */ new Set(), c = /* @__PURE__ */ new Set(), l = (u) => {
+      if (!c.has(u.id))
+        switch (c.add(u.id), u.t) {
           case "after":
-            c(d.a);
+            l(u.a);
             break;
           case "choice":
-            for (const p of d.alts) c(p);
+            for (const p of u.alts) l(p);
             break;
           case "group":
           case "interleave":
-            c(d.a), c(d.b);
+            l(u.a), l(u.b);
             break;
           case "oneOrMore":
-            c(d.p);
+            l(u.p);
             break;
           case "attribute":
-            fe(d.nc, n, a) && s.add(d);
+            me(u.nc, n, a) && s.add(u);
             break;
         }
     };
-    c(t);
-    const u = [...s].sort((d, p) => d.id - p.id);
-    return (t.attLeaves ??= /* @__PURE__ */ new Map()).set(i, u), u;
+    l(t);
+    const d = [...s].sort((u, p) => u.id - p.id);
+    return (t.attLeaves ??= /* @__PURE__ */ new Map()).set(i, d), d;
   }
   /**
    * `accepts`: the matching declarations that accept the value; null = all of
    * them (also the name-only probe). `local` memo: per call, so it never
    * outlives the value.
    */
-  computeAttribute(t, n, a, i, r) {
-    const s = r.get(t);
+  computeAttribute(t, n, a, i, o) {
+    const s = o.get(t);
     if (s) return s;
-    const l = this.b, c = (d) => this.computeAttribute(d, n, a, i, r);
-    let u;
+    const c = this.b, l = (u) => this.computeAttribute(u, n, a, i, o);
+    let d;
     switch (t.t) {
       case "after":
-        u = l.after(c(t.a), t.b);
+        d = c.after(l(t.a), t.b);
         break;
       case "choice":
-        u = l.choiceOf(t.alts.map(c));
+        d = c.choiceOf(t.alts.map(l));
         break;
       case "group":
-        u = l.choice(l.group(c(t.a), t.b), l.group(t.a, c(t.b)));
+        d = c.choice(c.group(l(t.a), t.b), c.group(t.a, l(t.b)));
         break;
       case "interleave":
-        u = l.choice(l.interleave(c(t.a), t.b), l.interleave(t.a, c(t.b)));
+        d = c.choice(c.interleave(l(t.a), t.b), c.interleave(t.a, l(t.b)));
         break;
       case "oneOrMore":
-        u = l.group(c(t.p), l.optional(t));
+        d = c.group(l(t.p), c.optional(t));
         break;
       case "attribute":
-        u = fe(t.nc, n, a) && (i === null || i.has(t)) ? l.empty : l.notAllowed;
+        d = me(t.nc, n, a) && (i === null || i.has(t)) ? c.empty : c.notAllowed;
         break;
       default:
-        u = l.notAllowed;
+        d = c.notAllowed;
     }
-    return r.set(t, u), u;
+    return o.set(t, d), d;
   }
   valueMatches(t, n) {
-    return t.nullable && Tr(n) || this.text(t, n).nullable;
+    return t.nullable && Fo(n) || this.text(t, n).nullable;
   }
   startTagClose(t, n = !1) {
     const a = n ? t.stcR : t.stc;
@@ -6748,13 +6767,13 @@ class Nr {
       case "text":
         return t;
       case "value":
-        return xr(t.lib, t.type, t.value, n) ? a.empty : a.notAllowed;
+        return Oo(t.lib, t.type, t.value, n) ? a.empty : a.notAllowed;
       case "data":
-        return gr(t.lib, t.type, t.params, n) && !(t.except && this.text(t.except, n).nullable) ? a.empty : a.notAllowed;
+        return Lo(t.lib, t.type, t.params, n) && !(t.except && this.text(t.except, n).nullable) ? a.empty : a.notAllowed;
       case "list": {
         let i = t.p;
-        for (const r of n.split(/[ \t\n\r]+/))
-          if (r !== "" && (i = this.text(i, r), i.t === "notAllowed"))
+        for (const o of n.split(/[ \t\n\r]+/))
+          if (o !== "" && (i = this.text(i, o), i.t === "notAllowed"))
             break;
         return i.nullable ? a.empty : a.notAllowed;
       }
@@ -6801,18 +6820,18 @@ class Nr {
     const a = n ? t.endR : t.end;
     if (a) return a;
     const i = this.b;
-    let r;
+    let o;
     switch (t.t) {
       case "choice":
-        r = i.choiceOf(t.alts.map((s) => this.endTag(s, n)));
+        o = i.choiceOf(t.alts.map((s) => this.endTag(s, n)));
         break;
       case "after":
-        r = t.a.nullable || n ? t.b : i.notAllowed;
+        o = t.a.nullable || n ? t.b : i.notAllowed;
         break;
       default:
-        r = i.notAllowed;
+        o = i.notAllowed;
     }
-    return n ? t.endR = r : t.end = r, r;
+    return n ? t.endR = o : t.end = o, o;
   }
   // ─── what was expected (for messages) ─────────────────────────────────────
   /** Names of the elements that could start here. */
@@ -6835,7 +6854,7 @@ class Nr {
         this.expectedElements(t.p, n, a);
         break;
       case "element":
-        Je(t.nc, n);
+        it(t.nc, n);
         break;
     }
     return n;
@@ -6859,7 +6878,7 @@ class Nr {
         if (!t.nullable) for (const a of t.alts) this.requiredElements(a, n);
         break;
       case "element":
-        Je(t.nc, n);
+        it(t.nc, n);
         break;
     }
     return n;
@@ -6885,7 +6904,7 @@ class Nr {
         break;
       }
       case "attribute":
-        Je(t.nc, n);
+        it(t.nc, n);
         break;
     }
     return n;
@@ -6895,33 +6914,33 @@ class Nr {
    * declaration that can match it (see IdKind). Memoized.
    */
   attributeIdKind(t, n, a) {
-    const i = `{${n}}${a}`, r = t.idk?.get(i);
-    if (r) return r;
+    const i = `{${n}}${a}`, o = t.idk?.get(i);
+    if (o) return o;
     const s = /* @__PURE__ */ new Set();
     this.collectIdKinds(t, n, a, s, /* @__PURE__ */ new Set());
-    let l = "none";
-    return s.size === 1 && fn.has([...s][0]) ? l = [...s][0] : (s.has("ID") || s.has("maybeID")) && (l = "maybeID"), (t.idk ??= /* @__PURE__ */ new Map()).set(i, l), l;
+    let c = "none";
+    return s.size === 1 && yn.has([...s][0]) ? c = [...s][0] : (s.has("ID") || s.has("maybeID")) && (c = "maybeID"), (t.idk ??= /* @__PURE__ */ new Map()).set(i, c), c;
   }
-  collectIdKinds(t, n, a, i, r) {
-    if (!r.has(t.id))
-      switch (r.add(t.id), t.t) {
+  collectIdKinds(t, n, a, i, o) {
+    if (!o.has(t.id))
+      switch (o.add(t.id), t.t) {
         case "after":
-          this.collectIdKinds(t.a, n, a, i, r);
+          this.collectIdKinds(t.a, n, a, i, o);
           break;
         case "choice":
-          for (const s of t.alts) this.collectIdKinds(s, n, a, i, r);
+          for (const s of t.alts) this.collectIdKinds(s, n, a, i, o);
           break;
         case "group":
         case "interleave":
-          this.collectIdKinds(t.a, n, a, i, r), this.collectIdKinds(t.b, n, a, i, r);
+          this.collectIdKinds(t.a, n, a, i, o), this.collectIdKinds(t.b, n, a, i, o);
           break;
         case "oneOrMore":
-          this.collectIdKinds(t.p, n, a, i, r);
+          this.collectIdKinds(t.p, n, a, i, o);
           break;
         case "attribute": {
-          if (!fe(t.nc, n, a)) break;
-          const s = t.p, l = t.nc.t === "name" && s.t === "data" && (s.lib === Xe || s.lib === mn) && fn.has(s.type) && s.params.length === 0 && s.except === null;
-          i.add(l ? s.type : this.hasIdData(s) ? "maybeID" : "other");
+          if (!me(t.nc, n, a)) break;
+          const s = t.p, c = t.nc.t === "name" && s.t === "data" && (s.lib === Ue || s.lib === wn) && yn.has(s.type) && s.params.length === 0 && s.except === null;
+          i.add(c ? s.type : this.hasIdData(s) ? "maybeID" : "other");
           break;
         }
       }
@@ -6931,37 +6950,37 @@ class Nr {
    * attribute declaration that can match it. Memoized. v0.8.0.
    */
   attributeUriKind(t, n, a) {
-    const i = `{${n}}${a}`, r = t.urk?.get(i);
-    if (r) return r;
+    const i = `{${n}}${a}`, o = t.urk?.get(i);
+    if (o) return o;
     const s = /* @__PURE__ */ new Set();
     this.collectUriKinds(t, n, a, s, /* @__PURE__ */ new Set());
-    const l = s.size === 1 ? [...s][0] : "none";
-    return (t.urk ??= /* @__PURE__ */ new Map()).set(i, l), l;
+    const c = s.size === 1 ? [...s][0] : "none";
+    return (t.urk ??= /* @__PURE__ */ new Map()).set(i, c), c;
   }
-  collectUriKinds(t, n, a, i, r) {
-    if (!r.has(t.id))
-      switch (r.add(t.id), t.t) {
+  collectUriKinds(t, n, a, i, o) {
+    if (!o.has(t.id))
+      switch (o.add(t.id), t.t) {
         case "after":
-          this.collectUriKinds(t.a, n, a, i, r);
+          this.collectUriKinds(t.a, n, a, i, o);
           break;
         case "choice":
-          for (const s of t.alts) this.collectUriKinds(s, n, a, i, r);
+          for (const s of t.alts) this.collectUriKinds(s, n, a, i, o);
           break;
         case "group":
         case "interleave":
-          this.collectUriKinds(t.a, n, a, i, r), this.collectUriKinds(t.b, n, a, i, r);
+          this.collectUriKinds(t.a, n, a, i, o), this.collectUriKinds(t.b, n, a, i, o);
           break;
         case "oneOrMore":
-          this.collectUriKinds(t.p, n, a, i, r);
+          this.collectUriKinds(t.p, n, a, i, o);
           break;
         case "attribute":
-          fe(t.nc, n, a) && i.add(this.uriValueKind(t.p));
+          me(t.nc, n, a) && i.add(this.uriValueKind(t.p));
           break;
       }
   }
   /** 'uri' / 'uris' / 'none' for an attribute VALUE pattern. */
   uriValueKind(t) {
-    const n = (a) => a.t === "data" && a.lib === Xe && a.type === "anyURI";
+    const n = (a) => a.t === "data" && a.lib === Ue && a.type === "anyURI";
     if (n(t)) return "uri";
     if (t.t === "choice") {
       const a = new Set(t.alts.map((i) => this.uriValueKind(i)));
@@ -6969,20 +6988,20 @@ class Nr {
     }
     if (t.t === "list") {
       let a = 0;
-      const i = (r, s) => {
-        if (s.has(r.id)) return !0;
-        switch (s.add(r.id), r.t) {
+      const i = (o, s) => {
+        if (s.has(o.id)) return !0;
+        switch (s.add(o.id), o.t) {
           case "data":
-            return a++, n(r);
+            return a++, n(o);
           case "empty":
             return !0;
           case "choice":
-            return r.alts.every((l) => i(l, s));
+            return o.alts.every((c) => i(c, s));
           case "group":
           case "interleave":
-            return i(r.a, s) && i(r.b, s);
+            return i(o.a, s) && i(o.b, s);
           case "oneOrMore":
-            return i(r.p, s);
+            return i(o.p, s);
           default:
             return !1;
         }
@@ -6996,7 +7015,7 @@ class Nr {
     if (n.has(t.id)) return !1;
     switch (n.add(t.id), t.t) {
       case "data":
-        return (t.lib === Xe || t.lib === mn) && t.type === "ID";
+        return (t.lib === Ue || t.lib === wn) && t.type === "ID";
       case "choice":
         return t.alts.some((a) => this.hasIdData(a, n));
       case "group":
@@ -7010,24 +7029,24 @@ class Nr {
     }
   }
   /** Enumerated values an attribute of this name may take (for messages). */
-  attributeValues(t, n, a, i = [], r = /* @__PURE__ */ new Set()) {
-    if (r.has(t.id)) return i;
-    switch (r.add(t.id), t.t) {
+  attributeValues(t, n, a, i = [], o = /* @__PURE__ */ new Set()) {
+    if (o.has(t.id)) return i;
+    switch (o.add(t.id), t.t) {
       case "after":
-        this.attributeValues(t.a, n, a, i, r);
+        this.attributeValues(t.a, n, a, i, o);
         break;
       case "choice":
-        for (const s of t.alts) this.attributeValues(s, n, a, i, r);
+        for (const s of t.alts) this.attributeValues(s, n, a, i, o);
         break;
       case "group":
       case "interleave":
-        this.attributeValues(t.a, n, a, i, r), this.attributeValues(t.b, n, a, i, r);
+        this.attributeValues(t.a, n, a, i, o), this.attributeValues(t.b, n, a, i, o);
         break;
       case "oneOrMore":
-        this.attributeValues(t.p, n, a, i, r);
+        this.attributeValues(t.p, n, a, i, o);
         break;
       case "attribute":
-        fe(t.nc, n, a) && this.collectValues(t.p, i, /* @__PURE__ */ new Set());
+        me(t.nc, n, a) && this.collectValues(t.p, i, /* @__PURE__ */ new Set());
         break;
     }
     return i;
@@ -7052,8 +7071,8 @@ class Nr {
       }
   }
 }
-const ea = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" };
-function Ar(e) {
+const da = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" };
+function Uo(e) {
   return e.includes("&#") ? e.replace(/&#(x[0-9a-fA-F]+|\d+);/g, (t, n) => {
     const a = n[0] === "x" ? parseInt(n.slice(1), 16) : parseInt(n, 10);
     try {
@@ -7063,27 +7082,27 @@ function Ar(e) {
     }
   }) : e;
 }
-function Cr(e) {
+function Wo(e) {
   const t = /* @__PURE__ */ new Map();
   let n = !1;
   const a = e.replace(/<!--[\s\S]*?-->/g, " ").replace(/<\?[\s\S]*?\?>/g, " "), i = /<!ENTITY\s+(%\s+)?([^\s%;"'<>]+)\s+("([^"]*)"|'([^']*)'|[^>]*?)\s*>/g;
-  let r;
-  for (; (r = i.exec(a)) !== null; ) {
-    if (r[1]) continue;
-    const s = r[2];
+  let o;
+  for (; (o = i.exec(a)) !== null; ) {
+    if (o[1]) continue;
+    const s = o[2];
     if (t.has(s)) continue;
-    const l = r[4] ?? r[5];
-    if (l === void 0) {
+    const c = o[4] ?? o[5];
+    if (c === void 0) {
       t.set(s, null);
       continue;
     }
-    const c = Ar(l.replace(/\r\n?/g, `
+    const l = Uo(c.replace(/\r\n?/g, `
 `));
-    t.set(s, /[<&%]/.test(c) || /%[^\s;]+;/.test(l) ? null : c);
+    t.set(s, /[<&%]/.test(l) || /%[^\s;]+;/.test(c) ? null : l);
   }
   return /%[^\s;"'<>]+;/.test(a.replace(/"[^"]*"|'[^']*'/g, "")) && (n = !0), { entities: t, usesParameterEntities: n };
 }
-function Dr(e) {
+function Vo(e) {
   const t = e.search(/<!DOCTYPE\b/);
   if (t === -1) return null;
   let n = "";
@@ -7094,22 +7113,22 @@ function Dr(e) {
     else if (i === '"' || i === "'")
       n = i;
     else if (i === "[") {
-      const r = Ir(e, a + 1);
-      return e.slice(a + 1, r);
+      const o = Ho(e, a + 1);
+      return e.slice(a + 1, o);
     } else if (i === ">")
       return null;
   }
   return null;
 }
-function Ir(e, t) {
+function Ho(e, t) {
   let n = "";
   for (let a = t; a < e.length; a++) {
     const i = e[a];
     if (n)
       i === n && (n = "");
     else if (e.startsWith("<!--", a)) {
-      const r = e.indexOf("-->", a + 4);
-      a = r === -1 ? e.length : r + 2;
+      const o = e.indexOf("-->", a + 4);
+      a = o === -1 ? e.length : o + 2;
     } else if (i === '"' || i === "'")
       n = i;
     else if (i === "]")
@@ -7117,430 +7136,520 @@ function Ir(e, t) {
   }
   return e.length;
 }
-function jr(e) {
-  const t = e.includes("<!ENTITY") ? Dr(e) : null, { entities: n, usesParameterEntities: a } = t ? Cr(t) : { entities: /* @__PURE__ */ new Map(), usesParameterEntities: !1 }, i = [], r = {
+function Yo(e) {
+  const t = e.includes("<!ENTITY") ? Vo(e) : null, { entities: n, usesParameterEntities: a } = t ? Wo(t) : { entities: /* @__PURE__ */ new Map(), usesParameterEntities: !1 }, i = [], o = {
     unresolved: !1,
-    decode(s, l = !1) {
-      return s.includes("&") ? s.replace(/&(#x[0-9a-fA-F]+|#\d+|[^\s&;#<>"']+);/g, (c, u) => {
-        if (u[0] === "#") {
-          const h = u[1] === "x" ? parseInt(u.slice(2), 16) : parseInt(u.slice(1), 10);
+    decode(s, c = !1) {
+      return s.includes("&") ? s.replace(/&(#x[0-9a-fA-F]+|#\d+|[^\s&;#<>"']+);/g, (l, d) => {
+        if (d[0] === "#") {
+          const m = d[1] === "x" ? parseInt(d.slice(2), 16) : parseInt(d.slice(1), 10);
           try {
-            return String.fromCodePoint(h);
+            return String.fromCodePoint(m);
           } catch {
-            return c;
+            return l;
           }
         }
-        const d = ea[u];
-        if (d !== void 0) return d;
-        const p = a ? void 0 : n.get(u);
-        return typeof p == "string" ? l ? p.replace(/[\t\n\r]/g, " ") : p : (r.unresolved = !0, i.includes(u) || i.push(u), c);
+        const u = da[d];
+        if (u !== void 0) return u;
+        const p = a ? void 0 : n.get(d);
+        return typeof p == "string" ? c ? p.replace(/[\t\n\r]/g, " ") : p : (o.unresolved = !0, i.includes(d) || i.push(d), l);
       }) : s;
     },
     unresolvedNames: i
   };
-  return r;
+  return o;
 }
-function Lr(e) {
+function Ko(e) {
   if (!e.includes("&")) return !1;
   const t = e.replace(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->/g, "");
   for (const n of t.matchAll(/&([^\s&;#<>"']+);/g))
-    if (ea[n[1]] === void 0) return !0;
+    if (da[n[1]] === void 0) return !0;
   return !1;
 }
-function ta(e, t = "cannot be expanded here (declared outside the document, or containing markup)") {
+function ua(e, t = "cannot be expanded here (declared outside the document, or containing markup)") {
   const n = e.slice(0, 5).map((a) => `&${a};`).join(", ");
   return `Limited checking: the entit${e.length === 1 ? "y" : "ies"} ${n}${e.length > 5 ? ", …" : ""} ${t} — the document was checked for well-formedness only, not against the schema`;
 }
-const Rr = "http://www.w3.org/XML/1998/namespace", Oe = 1e3, hn = (e) => /^[ \t\n\r]*$/.test(e);
-function gn(e, t = 8) {
+const Zo = "http://www.w3.org/XML/1998/namespace", _e = 1e3;
+let pa = null;
+function Qo(e) {
+  pa = e;
+}
+const vn = (e) => /^[ \t\n\r]*$/.test(e);
+function kn(e, t = 8) {
   return e.slice(0, t).map((a) => a === "*" ? "any element" : `<${a}>`).join(", ") + (e.length > t ? `, … (${e.length - t} more)` : "");
 }
-function Or(e, t, n = {}) {
-  const a = n.references === !0, i = [], r = [], s = t.builder, l = new Nr(s), c = jr(e), u = [0];
-  for (let x = 0; x < e.length; x++) e.charCodeAt(x) === 10 && u.push(x + 1);
-  const d = (x) => {
-    let w = 0, v = u.length - 1;
-    for (; w < v; ) {
-      const q = w + v + 1 >> 1;
-      u[q] <= x ? w = q : v = q - 1;
+function Jo(e, t, n = {}) {
+  const a = n.references === !0, i = [], o = [], s = t.builder, c = new Go(s), l = pa?.(), d = Yo(e), u = [0];
+  for (let w = 0; w < e.length; w++) e.charCodeAt(w) === 10 && u.push(w + 1);
+  const p = (w) => {
+    let E = 0, $ = u.length - 1;
+    for (; E < $; ) {
+      const I = E + $ + 1 >> 1;
+      u[I] <= w ? E = I : $ = I - 1;
     }
-    return { line: w + 1, column: x - u[w] + 1 };
+    return { line: E + 1, column: w - u[E] + 1 };
   };
-  let p = -1;
-  const h = (x, w, v) => {
-    const { line: q, column: V } = d(x);
+  let m = -1;
+  const g = (w, E, $, I) => {
+    const { line: P, column: K } = p(w);
     i.push({
-      message: v,
-      line: q,
-      column: V,
-      endColumn: V + Math.max(1, w),
-      severity: "error"
-    }), r.push(x);
-  }, g = (x, w, v) => {
-    if (p === -1) {
-      if (i.length >= Oe) {
-        p = x;
+      message: $,
+      line: P,
+      column: K,
+      endColumn: K + Math.max(1, E),
+      severity: "error",
+      ...I()
+    }), o.push(w);
+  }, f = (w, E, $, I) => {
+    if (m === -1) {
+      if (i.length >= _e) {
+        m = w;
         return;
       }
-      h(x, w, v);
+      g(w, E, $, I);
     }
-  }, b = (x, w, v) => {
-    (p === -1 || x < p) && h(x, w, v);
+  }, b = (w, E, $, I) => {
+    (m === -1 || w < m) && g(w, E, $, I);
   };
-  let f = t.start;
-  const $ = [], S = [], T = [], D = /* @__PURE__ */ new Set(), M = [], j = [], G = /* @__PURE__ */ new Set(), A = (x) => x.split(/[ \t\n\r]+/).filter((w) => w !== ""), C = (x) => x.replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, ""), E = () => $[$.length - 1], y = (x) => {
-    if (x === "xml") return Rr;
-    for (let w = $.length - 1; w >= 0; w--) {
-      const v = $[w].ns?.get(x);
-      if (v !== void 0) return v;
+  let x = t.start;
+  const S = [], D = [], T = [], M = /* @__PURE__ */ new Set(), z = [], _ = [], C = /* @__PURE__ */ new Set(), A = (w) => w.split(/[ \t\n\r]+/).filter((E) => E !== ""), k = (w) => w.replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, ""), v = () => S[S.length - 1], L = (w) => {
+    if (w === "xml") return Zo;
+    for (let E = S.length - 1; E >= 0; E--) {
+      const $ = S[E].ns?.get(w);
+      if ($ !== void 0) return $;
     }
     return "";
-  }, L = (x, w) => {
-    const v = x.text;
-    if (x.text = "", x.textSolid = !1, f === null) return;
-    if (v === "") {
-      w && !x.hadChild && l.dataPossible(f) && (f = s.choice(f, l.text(f, "")));
+  }, y = (w) => ({
+    element: w.name,
+    ...w.parent === void 0 ? {} : { parent: w.parent }
+  }), j = (w) => v() === w ? S : [...S, w], F = (w, E) => {
+    const $ = w.text;
+    if (w.text = "", w.textSolid = !1, x === null) return;
+    if ($ === "") {
+      E && !w.hadChild && c.dataPossible(x) && (x = s.choice(x, c.text(x, "")));
       return;
     }
-    const q = hn(v);
-    if (l.dataPossible(f)) {
-      const K = l.text(f, v);
-      if (q)
-        f = s.choice(f, K);
-      else if (K.t === "notAllowed") {
-        const ie = l.mixedText(f);
-        if (ie.t !== "notAllowed")
-          f = ie;
+    const I = vn($);
+    if (c.dataPossible(x)) {
+      const re = c.text(x, $);
+      if (I)
+        x = s.choice(x, re);
+      else if (re.t === "notAllowed") {
+        const de = c.mixedText(x);
+        if (de.t !== "notAllowed")
+          x = de;
         else {
-          x.contentError = !0;
-          const _ = v.trim().replace(/\s+/g, " ");
-          g(
-            x.textOffset,
-            Math.min(_.length, 40),
-            `"${_.length > 40 ? _.slice(0, 40) + "…" : _}" is not a valid value for <${x.name}>`
+          w.contentError = !0;
+          const H = $.trim().replace(/\s+/g, " "), te = x;
+          f(
+            w.textOffset,
+            Math.min(H.length, 40),
+            `"${H.length > 40 ? H.slice(0, 40) + "…" : H}" is not a valid value for <${w.name}>`,
+            () => ({
+              code: "invalid-text",
+              ...y(w),
+              value: H,
+              ...l?.textValues(te)
+            })
           );
         }
       } else
-        f = K;
+        x = re;
       return;
     }
-    if (q) return;
-    const V = l.mixedText(f);
-    V.t === "notAllowed" ? (x.contentError = !0, g(
-      x.textOffset,
-      Math.min(v.trim().length, 40),
-      `Text is not allowed in <${x.name}>`
-    )) : f = V;
-  }, k = (x, w, v) => {
-    if (w.length === 0) return !0;
-    for (const q of w) {
-      if (q === "*") continue;
-      const V = l.startTagOpen(x, v, q);
-      if (V.t === "notAllowed") continue;
-      const K = l.endTag(l.startTagClose(V, !0), !0);
-      if (K.t !== "notAllowed" && l.endTag(K).t !== "notAllowed") return !0;
+    if (I) return;
+    const P = x, K = c.mixedText(P);
+    K.t === "notAllowed" ? (w.contentError = !0, f(
+      w.textOffset,
+      Math.min($.trim().length, 40),
+      `Text is not allowed in <${w.name}>`,
+      () => ({
+        code: "text-not-allowed",
+        ...y(w),
+        value: $.trim().replace(/\s+/g, " "),
+        ...l?.expectedElements(P, j(w))
+      })
+    )) : x = K;
+  }, G = (w, E, $) => {
+    if (E.length === 0) return !0;
+    for (const I of E) {
+      if (I === "*") continue;
+      const P = c.startTagOpen(w, $, I);
+      if (P.t === "notAllowed") continue;
+      const K = c.endTag(c.startTagClose(P, !0), !0);
+      if (K.t !== "notAllowed" && c.endTag(K).t !== "notAllowed") return !0;
     }
     return !1;
-  }, z = () => {
-    const x = $.pop();
-    L(x, !0);
-    let w = null;
-    if (f !== null && (w = l.endTag(f), w.t === "notAllowed")) {
-      const v = l.requiredElements(f);
-      x.contentError && k(f, v, x.elementNs) || g(
-        x.nameOffset,
-        x.name.length,
-        v.length > 0 ? `<${x.name}> is incomplete: missing ${gn(v)}` : `<${x.name}> is incomplete: required content is missing`
-      ), w = l.endTag(f, !0);
+  }, U = () => {
+    const w = S.pop();
+    F(w, !0);
+    let E = null;
+    if (x !== null) {
+      const $ = x;
+      if (E = c.endTag(x), E.t === "notAllowed") {
+        const I = c.requiredElements(x);
+        w.contentError && G(x, I, w.elementNs) || f(
+          w.nameOffset,
+          w.name.length,
+          I.length > 0 ? `<${w.name}> is incomplete: missing ${kn(I)}` : `<${w.name}> is incomplete: required content is missing`,
+          () => ({
+            code: "incomplete-content",
+            ...y(w),
+            ...l?.missingElements($, j(w)),
+            ...l?.expectedElements($, j(w))
+          })
+        ), E = c.endTag(x, !0);
+      }
     }
-    f = x.restore !== void 0 ? x.restore : w;
-  }, O = e.length;
-  let I = 0;
-  for (; I < O; ) {
-    const x = e.indexOf("<", I), w = x === -1 ? O : x;
-    if (w > I) {
-      const N = E();
+    x = w.restore !== void 0 ? w.restore : E;
+  }, B = e.length;
+  let O = 0;
+  for (; O < B; ) {
+    const w = e.indexOf("<", O), E = w === -1 ? B : w;
+    if (E > O) {
+      const N = v();
       if (N) {
-        const P = e.slice(I, w);
+        const q = e.slice(O, E);
         if (!N.textSolid) {
-          const R = P.search(/[^ \t\n\r]/);
-          R !== -1 && (N.textSolid = !0), (R !== -1 || N.text === "") && (N.textOffset = I + (R === -1 ? 0 : R));
+          const R = q.search(/[^ \t\n\r]/);
+          R !== -1 && (N.textSolid = !0), (R !== -1 || N.text === "") && (N.textOffset = O + (R === -1 ? 0 : R));
         }
-        N.text += c.decode(P);
+        N.text += d.decode(q);
       }
     }
-    if (x === -1) break;
-    if (I = x, e.startsWith("<!--", I)) {
-      const N = e.indexOf("-->", I + 4);
-      I = N === -1 ? O : N + 3;
+    if (w === -1) break;
+    if (O = w, e.startsWith("<!--", O)) {
+      const N = e.indexOf("-->", O + 4);
+      O = N === -1 ? B : N + 3;
       continue;
     }
-    if (e.startsWith("<![CDATA[", I)) {
-      const N = e.indexOf("]]>", I + 9), P = E();
-      if (P) {
-        const R = e.slice(I + 9, N === -1 ? O : N);
-        P.textSolid || (P.textOffset = I + 9, hn(R) || (P.textSolid = !0)), P.text += R;
+    if (e.startsWith("<![CDATA[", O)) {
+      const N = e.indexOf("]]>", O + 9), q = v();
+      if (q) {
+        const R = e.slice(O + 9, N === -1 ? B : N);
+        q.textSolid || (q.textOffset = O + 9, vn(R) || (q.textSolid = !0)), q.text += R;
       }
-      I = N === -1 ? O : N + 3;
+      O = N === -1 ? B : N + 3;
       continue;
     }
-    if (e.startsWith("<?", I)) {
-      const N = e.indexOf("?>", I + 2);
-      I = N === -1 ? O : N + 2;
+    if (e.startsWith("<?", O)) {
+      const N = e.indexOf("?>", O + 2);
+      O = N === -1 ? B : N + 2;
       continue;
     }
-    if (e.startsWith("<!", I)) {
-      let N = 0, P = I + 2;
-      for (; P < O; P++) {
-        const R = e[P];
+    if (e.startsWith("<!", O)) {
+      let N = 0, q = O + 2;
+      for (; q < B; q++) {
+        const R = e[q];
         if (R === "[") N++;
         else if (R === "]") N--;
         else if (R === ">" && N <= 0) break;
       }
-      I = P + 1;
+      O = q + 1;
       continue;
     }
-    if (e[I + 1] === "/") {
-      const N = e.indexOf(">", I);
-      $.length > 0 && z(), I = N === -1 ? O : N + 1;
+    if (e[O + 1] === "/") {
+      const N = e.indexOf(">", O);
+      S.length > 0 && U(), O = N === -1 ? B : N + 1;
       continue;
     }
-    let v = I + 1;
-    for (; v < O && !/[\s/>]/.test(e[v]); ) v++;
-    const q = e.slice(I + 1, v), V = I + 1, K = [];
-    let ie = null, _ = !1;
+    let $ = O + 1;
+    for (; $ < B && !/[\s/>]/.test(e[$]); ) $++;
+    const I = e.slice(O + 1, $), P = O + 1, K = [];
+    let re = null, de = !1;
     for (; ; ) {
-      for (; v < O && /\s/.test(e[v]); ) v++;
-      if (v >= O) break;
-      if (e[v] === ">") {
-        v++;
+      for (; $ < B && /\s/.test(e[$]); ) $++;
+      if ($ >= B) break;
+      if (e[$] === ">") {
+        $++;
         break;
       }
-      if (e[v] === "/") {
-        _ = !0, v = e.indexOf(">", v), v = v === -1 ? O : v + 1;
+      if (e[$] === "/") {
+        de = !0, $ = e.indexOf(">", $), $ = $ === -1 ? B : $ + 1;
         break;
       }
-      const N = v;
-      for (; v < O && !/[\s=/>]/.test(e[v]); ) v++;
-      const P = e.slice(N, v);
-      for (; v < O && /\s/.test(e[v]); ) v++;
-      if (e[v] !== "=") continue;
-      for (v++; v < O && /\s/.test(e[v]); ) v++;
-      const R = e[v], ee = e.indexOf(R, v + 1);
-      if (R !== '"' && R !== "'" || ee === -1) {
-        v = O;
+      const N = $;
+      for (; $ < B && !/[\s=/>]/.test(e[$]); ) $++;
+      const q = e.slice(N, $);
+      for (; $ < B && /\s/.test(e[$]); ) $++;
+      if (e[$] !== "=") continue;
+      for ($++; $ < B && /\s/.test(e[$]); ) $++;
+      const R = e[$], oe = e.indexOf(R, $ + 1);
+      if (R !== '"' && R !== "'" || oe === -1) {
+        $ = B;
         break;
       }
-      const ue = c.decode(e.slice(v + 1, ee).replace(/[\t\n\r]/g, " "), !0);
-      v = ee + 1, P === "xmlns" ? (ie ??= /* @__PURE__ */ new Map()).set("", ue) : P.startsWith("xmlns:") ? (ie ??= /* @__PURE__ */ new Map()).set(P.slice(6), ue) : K.push({ qname: P, value: ue, offset: N });
+      const le = d.decode(e.slice($ + 1, oe).replace(/[\t\n\r]/g, " "), !0);
+      $ = oe + 1, q === "xmlns" ? (re ??= /* @__PURE__ */ new Map()).set("", le) : q.startsWith("xmlns:") ? (re ??= /* @__PURE__ */ new Map()).set(q.slice(6), le) : K.push({ qname: q, value: le, offset: N });
     }
-    I = v;
-    const ae = E();
-    ae && (L(ae, !1), ae.hadChild = !0);
-    const be = {
-      name: q,
-      nameOffset: V,
+    O = $;
+    const H = v();
+    H && (F(H, !1), H.hadChild = !0);
+    const te = {
+      name: I,
+      parent: H?.name,
+      nameOffset: P,
       hadChild: !1,
       text: "",
       textSolid: !1,
       textOffset: 0,
-      ns: ie,
+      ns: re,
       elementNs: "",
       contentError: !1,
-      based: (ae?.based ?? !1) || K.some((N) => N.qname === "xml:base")
+      based: (H?.based ?? !1) || K.some((N) => N.qname === "xml:base")
     };
-    $.push(be);
-    const Te = q.indexOf(":"), J = Te === -1 ? q : q.slice(Te + 1), ve = y(Te === -1 ? "" : q.slice(0, Te));
-    be.elementNs = ve;
-    const De = (N) => {
-      const P = t.elementsNamed(J);
-      if (be.restore = N, P.length === 0)
-        return f = null, !1;
-      const R = l.startTagOpen(s.choiceOf(P), ve, J);
-      return f = R.t === "notAllowed" ? null : R, f !== null;
+    S.push(te);
+    const Ee = I.indexOf(":"), Ie = Ee === -1 ? I : I.slice(Ee + 1), st = L(Ee === -1 ? "" : I.slice(0, Ee));
+    te.elementNs = st;
+    const Vt = (N) => {
+      const q = t.elementsNamed(Ie);
+      if (te.restore = N, q.length === 0)
+        return x = null, !1;
+      const R = c.startTagOpen(s.choiceOf(q), st, Ie);
+      return x = R.t === "notAllowed" ? null : R, x !== null;
     };
-    if (f === null)
-      !De(null) && t.elementsNamed(J).length === 0 && g(V, q.length, `Unknown element <${q}>`);
+    if (x === null)
+      !Vt(null) && t.elementsNamed(Ie).length === 0 && f(P, I.length, `Unknown element <${I}>`, () => ({
+        code: "unknown-element",
+        ...y(te)
+      }));
     else {
-      const N = f;
-      let P = l.startTagOpen(N, ve, J);
-      if (P.t === "notAllowed") {
-        ae && (ae.contentError = !0);
-        const R = l.expectedElements(N), ee = R.length > 0 ? `; expected ${gn(R)}` : "";
-        if (P = l.startTagOpen(N, ve, J, !0), P.t !== "notAllowed")
-          g(V, q.length, `<${q}> is not allowed here yet${ee}`), f = P;
-        else if (De(N)) {
-          const ue = ae ? ` in <${ae.name}>` : " as the document element";
-          g(V, q.length, `<${q}> is not allowed here${ue}${ee}`);
-        } else t.elementsNamed(J).length > 0 ? g(V, q.length, `<${q}> is in the wrong namespace for this schema`) : g(V, q.length, `Unknown element <${q}>`);
+      const N = x;
+      let q = c.startTagOpen(N, st, Ie);
+      if (q.t === "notAllowed") {
+        H && (H.contentError = !0);
+        const R = c.expectedElements(N), oe = R.length > 0 ? `; expected ${kn(R)}` : "", le = (we) => () => ({
+          code: we,
+          ...y(te),
+          ...l?.expectedElements(N, S)
+        });
+        if (q = c.startTagOpen(N, st, Ie, !0), q.t !== "notAllowed")
+          f(
+            P,
+            I.length,
+            `<${I}> is not allowed here yet${oe}`,
+            le("element-not-allowed-yet")
+          ), x = q;
+        else if (Vt(N)) {
+          const we = H ? ` in <${H.name}>` : " as the document element";
+          f(
+            P,
+            I.length,
+            `<${I}> is not allowed here${we}${oe}`,
+            le(H ? "element-not-allowed" : "root-not-allowed")
+          );
+        } else t.elementsNamed(Ie).length > 0 ? f(
+          P,
+          I.length,
+          `<${I}> is in the wrong namespace for this schema`,
+          le("wrong-namespace")
+        ) : f(P, I.length, `Unknown element <${I}>`, le("unknown-element"));
       } else
-        f = P;
+        x = q;
     }
-    const Xt = K.map((N) => {
-      if (f === null) return "maybeID";
-      const P = N.qname.indexOf(":");
-      return l.attributeIdKind(
-        f,
-        P === -1 ? "" : y(N.qname.slice(0, P)),
-        P === -1 ? N.qname : N.qname.slice(P + 1)
+    const Aa = K.map((N) => {
+      if (x === null) return "maybeID";
+      const q = N.qname.indexOf(":");
+      return c.attributeIdKind(
+        x,
+        q === -1 ? "" : L(N.qname.slice(0, q)),
+        q === -1 ? N.qname : N.qname.slice(q + 1)
       );
     });
     if (a && K.forEach((N) => {
-      const P = N.qname.indexOf(":"), R = P === -1 ? N.qname : N.qname.slice(P + 1);
-      if (R === "id" && G.add(C(N.value)), f === null) return;
-      const ee = l.attributeUriKind(
-        f,
-        P === -1 ? "" : y(N.qname.slice(0, P)),
+      const q = N.qname.indexOf(":"), R = q === -1 ? N.qname : N.qname.slice(q + 1);
+      if (R === "id" && C.add(k(N.value)), x === null) return;
+      const oe = c.attributeUriKind(
+        x,
+        q === -1 ? "" : L(N.qname.slice(0, q)),
         R
       );
-      ee !== "none" && j.push({
+      oe !== "none" && _.push({
         value: N.value,
-        list: ee === "uris",
+        list: oe === "uris",
         qname: N.qname,
         offset: N.offset,
-        element: q,
-        based: be.based
+        frame: te
       });
-    }), K.forEach((N, P) => {
-      const R = Xt[P];
+    }), K.forEach((N, q) => {
+      const R = Aa[q];
       if (N.qname === "xml:id")
-        S.push({
+        D.push({
           value: N.value,
           offset: N.offset,
           qname: N.qname,
-          certain: R === "ID"
-        }), R === "maybeID" && D.add(C(N.value));
+          certain: R === "ID",
+          frame: te
+        }), R === "maybeID" && M.add(k(N.value));
       else if (R === "ID")
         T.push({
-          value: C(N.value),
+          value: k(N.value),
           offset: N.offset,
           qname: N.qname,
-          xmlIdIndex: S.length
+          xmlIdIndex: D.length,
+          frame: te
         });
       else if (R === "maybeID")
-        D.add(C(N.value)), D.add(N.value);
+        M.add(k(N.value)), M.add(N.value);
       else if (R === "IDREF" || R === "IDREFS")
-        for (const ee of A(N.value))
-          M.push({ token: ee, qname: N.qname, offset: N.offset, element: q });
-    }), f !== null) {
+        for (const oe of A(N.value))
+          z.push({ token: oe, qname: N.qname, offset: N.offset, frame: te });
+    }), x !== null) {
       for (const R of K) {
-        const ee = R.qname.indexOf(":"), ue = ee === -1 ? R.qname : R.qname.slice(ee + 1), tt = ee === -1 ? "" : y(R.qname.slice(0, ee)), nt = f, Bt = l.attribute(nt, tt, ue, R.value);
-        if (Bt.t !== "notAllowed")
-          f = Bt;
-        else if (l.attribute(nt, tt, ue, null).t === "notAllowed")
-          g(
+        const oe = R.qname.indexOf(":"), le = oe === -1 ? R.qname : R.qname.slice(oe + 1), we = oe === -1 ? "" : L(R.qname.slice(0, oe)), Oe = x, Ht = c.attribute(Oe, we, le, R.value);
+        if (Ht.t !== "notAllowed")
+          x = Ht;
+        else if (c.attribute(Oe, we, le, null).t === "notAllowed")
+          f(
             R.offset,
             R.qname.length,
-            `Attribute "${R.qname}" is not allowed on <${q}>`
+            `Attribute "${R.qname}" is not allowed on <${I}>`,
+            () => ({
+              code: "attribute-not-allowed",
+              ...y(te),
+              attribute: R.qname,
+              value: R.value,
+              ...l?.expectedAttributes(
+                Oe,
+                S,
+                K.map((Ye) => Ye.qname)
+              )
+            })
           );
         else {
-          const gt = l.attributeValues(nt, tt, ue).map((Gt) => Gt === "" ? "(empty)" : Gt), fa = gt.length > 0 ? ` Allowed: ${gt.slice(0, 12).join(", ")}${gt.length > 12 ? ", …" : ""}` : "";
-          g(
+          const Ye = c.attributeValues(Oe, we, le).map((Yt) => Yt === "" ? "(empty)" : Yt), Ca = Ye.length > 0 ? ` Allowed: ${Ye.slice(0, 12).join(", ")}${Ye.length > 12 ? ", …" : ""}` : "";
+          f(
             R.offset,
             R.qname.length,
-            `Invalid value "${R.value}" for attribute "${R.qname}" on <${q}>.${fa}`
-          ), f = l.attribute(nt, tt, ue, null);
+            `Invalid value "${R.value}" for attribute "${R.qname}" on <${I}>.${Ca}`,
+            () => ({
+              code: "invalid-attribute-value",
+              ...y(te),
+              attribute: R.qname,
+              value: R.value,
+              ...l?.attributeValues(Oe, we, le)
+            })
+          ), x = c.attribute(Oe, we, le, null);
         }
       }
-      const N = f;
-      let P = l.startTagClose(N);
-      if (P.t === "notAllowed") {
-        const R = l.requiredAttributes(N);
-        g(
-          V,
-          q.length,
-          `<${q}> is missing required attribute${R.length === 1 ? "" : "s"}: ${R.join(", ") || "?"}`
-        ), P = l.startTagClose(N, !0);
+      const N = x;
+      let q = c.startTagClose(N);
+      if (q.t === "notAllowed") {
+        const R = c.requiredAttributes(N);
+        f(
+          P,
+          I.length,
+          `<${I}> is missing required attribute${R.length === 1 ? "" : "s"}: ${R.join(", ") || "?"}`,
+          () => ({
+            code: "missing-attribute",
+            ...y(te),
+            ...l?.missingAttributes(N, S)
+          })
+        ), q = c.startTagClose(N, !0);
       }
-      f = P.t === "notAllowed" ? null : P;
+      x = q.t === "notAllowed" ? null : q;
     }
-    _ && z();
+    de && U();
   }
-  if (c.unresolved)
+  if (d.unresolved)
     return [
       {
-        message: ta(c.unresolvedNames),
+        message: ua(d.unresolvedNames),
         line: 1,
         column: 1,
         severity: "warning",
-        notice: "limited"
+        notice: "limited",
+        code: "entities-not-expanded"
       }
     ];
-  const B = i.length, F = /* @__PURE__ */ new Set(), W = [], se = [], oe = S.map((x) => F.has(x.value) ? !1 : (F.add(x.value), !0)), ne = (x, w, v) => b(
-    x,
-    w.length,
-    `Duplicate ${w === "xml:id" ? "xml:id" : "ID"} "${v}" — an ID must be unique in the document`
+  const he = i.length, J = /* @__PURE__ */ new Set(), ie = [], Z = [], $e = D.map((w) => J.has(w.value) ? !1 : (J.add(w.value), !0)), V = ({ offset: w, qname: E, frame: $ }, I) => b(
+    w,
+    E.length,
+    `Duplicate ${E === "xml:id" ? "xml:id" : "ID"} "${I}" — an ID must be unique in the document`,
+    () => ({ code: "duplicate-id", ...y($), attribute: E, value: I })
   );
-  let H = 0;
-  const ge = (x) => {
-    for (; H < T.length && T[H].xmlIdIndex <= x; H++) {
-      const w = T[H];
-      F.has(w.value) ? ne(w.offset, w.qname, w.value) : F.add(w.value);
+  let W = 0;
+  const Y = (w) => {
+    for (; W < T.length && T[W].xmlIdIndex <= w; W++) {
+      const E = T[W];
+      J.has(E.value) ? V(E, E.value) : J.add(E.value);
     }
   };
-  S.forEach((x, w) => {
-    if (ge(w), !x.certain || oe[w]) return;
-    const v = C(x.value);
-    F.has(v) ? ne(x.offset, x.qname, v) : F.add(v);
-  }), ge(1 / 0);
-  for (const x of M)
-    F.has(x.token) || D.has(x.token) || b(
-      x.offset,
-      x.qname.length,
-      `"${x.token}" in attribute "${x.qname}" on <${x.element}> does not refer to any ID in the document`
+  D.forEach((w, E) => {
+    if (Y(E), !w.certain || $e[E]) return;
+    const $ = k(w.value);
+    J.has($) ? V(w, $) : J.add($);
+  }), Y(1 / 0);
+  for (const w of z)
+    J.has(w.token) || M.has(w.token) || b(
+      w.offset,
+      w.qname.length,
+      `"${w.token}" in attribute "${w.qname}" on <${w.frame.name}> does not refer to any ID in the document`,
+      () => ({
+        code: "dangling-idref",
+        ...y(w.frame),
+        attribute: w.qname,
+        value: w.token
+      })
     );
   if (a) {
-    const x = (w) => F.has(w) || D.has(w) || G.has(w);
-    for (const w of j) {
-      const v = C(w.value);
-      if (!(!w.list && /[ \t\n\r]/.test(v)))
-        for (const q of w.list ? A(w.value) : v === "" ? [] : [v]) {
-          const V = Pr(q, w.based, x);
-          if (V === null || p !== -1 && w.offset >= p) continue;
-          const { line: K, column: ie } = d(w.offset), _ = `in attribute "${w.qname}" on <${w.element}>`;
-          W.push({
-            message: V === "percent" ? `"${q}" ${_} has a "%" that is not followed by two hexadecimal digits` : V === "hash" ? `"${q}" ${_} has more than one "#"` : `"${q}" ${_} points to no xml:id in this document`,
+    const w = (E) => J.has(E) || M.has(E) || C.has(E);
+    for (const E of _) {
+      const $ = k(E.value);
+      if (!(!E.list && /[ \t\n\r]/.test($)))
+        for (const I of E.list ? A(E.value) : $ === "" ? [] : [$]) {
+          const P = es(I, E.frame.based, w);
+          if (P === null || m !== -1 && E.offset >= m) continue;
+          const { line: K, column: re } = p(E.offset), de = `in attribute "${E.qname}" on <${E.frame.name}>`;
+          ie.push({
+            message: P === "percent" ? `"${I}" ${de} has a "%" that is not followed by two hexadecimal digits` : P === "hash" ? `"${I}" ${de} has more than one "#"` : `"${I}" ${de} points to no xml:id in this document`,
             line: K,
-            column: ie,
-            endColumn: ie + Math.max(1, w.qname.length),
+            column: re,
+            endColumn: re + Math.max(1, E.qname.length),
             severity: "warning",
-            advisory: "reference"
-          }), se.push(w.offset);
+            advisory: "reference",
+            code: P === "percent" ? "malformed-uri-escape" : P === "hash" ? "multiple-fragments" : "dangling-pointer",
+            ...y(E.frame),
+            attribute: E.qname,
+            value: I
+          }), Z.push(E.offset);
         }
     }
   }
-  let X = i;
-  if (i.length > B && (X = i.map((w, v) => v).sort((w, v) => r[w] - r[v] || w - v).map((w) => i[w])), X.length > Oe && (p = [...r].sort((x, w) => x - w)[Oe], X = X.slice(0, Oe)), p !== -1) {
-    const { line: x, column: w } = d(p);
-    X.push({
-      message: `Only the first ${Oe} problems are listed — the document has more from here on. Fix these and the rest will show.`,
-      line: x,
-      column: w,
+  let Q = i;
+  if (i.length > he && (Q = i.map((E, $) => $).sort((E, $) => o[E] - o[$] || E - $).map((E) => i[E])), Q.length > _e && (m = [...o].sort((w, E) => w - E)[_e], Q = Q.slice(0, _e)), m !== -1) {
+    const { line: w, column: E } = p(m);
+    Q.push({
+      message: `Only the first ${_e} problems are listed — the document has more from here on. Fix these and the rest will show.`,
+      line: w,
+      column: E,
       severity: "warning",
-      notice: "truncated"
+      notice: "truncated",
+      code: "too-many-problems"
     });
   }
-  if (W.length === 0) return X;
-  const U = W.map((x, w) => w).sort((x, w) => se[x] - se[w] || x - w);
-  return X.concat(U.slice(0, Oe).map((x) => W[x]));
+  if (ie.length === 0) return Q;
+  const De = ie.map((w, E) => E).sort((w, E) => Z[w] - Z[E] || w - E);
+  return Q.concat(De.slice(0, _e).map((w) => ie[w]));
 }
-function Pr(e, t, n) {
+function es(e, t, n) {
   if (/%(?![0-9A-Fa-f]{2})/.test(e)) return "percent";
   const a = e.indexOf("#");
   if (a !== -1 && e.indexOf("#", a + 1) !== -1) return "hash";
   if (a !== 0 || t) return null;
   const i = e.slice(1);
   if (i === "" || i.includes("(") || n(i)) return null;
-  let r;
+  let o;
   try {
-    r = decodeURIComponent(i);
+    o = decodeURIComponent(i);
   } catch {
     return null;
   }
-  return n(r) ? null : "target";
+  return n(o) ? null : "target";
 }
-const zr = 4e5;
-class bn {
+const ts = 4e5;
+class $n {
   compiled;
   /** Single-document source (multi-file schemas are flattened once, here). */
   source;
@@ -7549,138 +7658,138 @@ class bn {
    *   IncludeError when a multi-file schema cannot be assembled.
    */
   constructor(t, n = {}) {
-    this.source = n.resolve && Fe(t) ? _t(t, n.path ?? "schema.rng", n.resolve) : t, this.compiled = pn(this.source);
+    this.source = n.resolve && He(t) ? Wt(t, n.path ?? "schema.rng", n.resolve) : t, this.compiled = xn(this.source);
   }
   /**
    * @param options.references opt-in reference checks (v0.8.0): advisory
    *   warnings only, never part of the xmllint gate. Default off.
    */
   validate(t, n = {}) {
-    return this.compiled.builder.size > zr && (this.compiled = pn(this.source)), Or(t, this.compiled, n);
+    return this.compiled.builder.size > ts && (this.compiled = xn(this.source)), Jo(t, this.compiled, n);
   }
 }
-const qr = "http://relaxng.org/ns/structure/1.0", Mr = "http://relaxng.org/ns/structure/0.9", _r = "http://www.w3.org/2001/XMLSchema", Xr = [
+const ns = "http://relaxng.org/ns/structure/1.0", as = "http://relaxng.org/ns/structure/0.9", is = "http://www.w3.org/2001/XMLSchema", os = [
   "http://purl.oclc.org/dsdl/schematron",
   "http://www.ascc.net/xml/schematron"
-], Br = "http://www.tei-c.org/ns/1.0";
-class re extends Error {
+], ss = "http://www.tei-c.org/ns/1.0";
+class ce extends Error {
   code;
   constructor(t, n) {
     super(n), this.name = "SchemaLoadError", this.code = t;
   }
 }
-function Gr(e) {
+function rs(e) {
   let t = e.charCodeAt(0) === 65279 ? 1 : 0;
   const n = e.length;
   for (; ; ) {
     for (; t < n && /\s/.test(e[t]); ) t++;
     if (t >= n || e[t] !== "<") return null;
     if (e.startsWith("<?", t)) {
-      const b = e.indexOf("?>", t + 2);
-      if (b === -1) return null;
-      t = b + 2;
+      const f = e.indexOf("?>", t + 2);
+      if (f === -1) return null;
+      t = f + 2;
     } else if (e.startsWith("<!--", t)) {
-      const b = e.indexOf("-->", t + 4);
-      if (b === -1) return null;
-      t = b + 3;
+      const f = e.indexOf("-->", t + 4);
+      if (f === -1) return null;
+      t = f + 3;
     } else if (e.startsWith("<!", t)) {
-      let b = 0, f = t + 2;
-      for (; f < n; f++) {
-        const $ = e[f];
-        if ($ === "[") b++;
-        else if ($ === "]") b--;
-        else if ($ === ">" && b <= 0) break;
+      let f = 0, b = t + 2;
+      for (; b < n; b++) {
+        const x = e[b];
+        if (x === "[") f++;
+        else if (x === "]") f--;
+        else if (x === ">" && f <= 0) break;
       }
-      if (f >= n) return null;
-      t = f + 1;
+      if (b >= n) return null;
+      t = b + 1;
     } else
       break;
   }
   let a = t + 1, i = "";
-  const r = Math.min(n, t + 1e5);
-  for (; a < r; a++) {
-    const b = e[a];
+  const o = Math.min(n, t + 1e5);
+  for (; a < o; a++) {
+    const f = e[a];
     if (i)
-      b === i && (i = "");
-    else if (b === '"' || b === "'")
-      i = b;
-    else if (b === ">")
+      f === i && (i = "");
+    else if (f === '"' || f === "'")
+      i = f;
+    else if (f === ">")
       break;
   }
-  const s = e.slice(t + 1, a), l = /^([^\s/>]+)/.exec(s);
-  if (!l) return null;
-  const c = l[1], u = c.indexOf(":"), d = u === -1 ? "" : c.slice(0, u), p = u === -1 ? c : c.slice(u + 1);
+  const s = e.slice(t + 1, a), c = /^([^\s/>]+)/.exec(s);
+  if (!c) return null;
+  const l = c[1], d = l.indexOf(":"), u = d === -1 ? "" : l.slice(0, d), p = d === -1 ? l : l.slice(d + 1);
   if (!/^[A-Za-z_][\w.-]*$/.test(p)) return null;
-  const h = d ? `xmlns:${d}` : "xmlns", g = new RegExp(`(?:^|\\s)${h}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`).exec(s);
+  const m = u ? `xmlns:${u}` : "xmlns", g = new RegExp(`(?:^|\\s)${m}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`).exec(s);
   return { local: p, ns: g ? g[1] ?? g[2] ?? "" : "" };
 }
-function Fr(e, t = "") {
+function ls(e, t = "") {
   const n = t.toLowerCase(), a = (e.charCodeAt(0) === 65279 ? e.slice(1, 4001) : e.slice(0, 4e3)).trimStart();
   if (n.endsWith(".dtd") || /^<!(ELEMENT|ATTLIST|ENTITY)\b/.test(a)) return "dtd";
   if (!a.startsWith("<"))
     return n.endsWith(".rnc") || /^\s*(default\s+namespace|namespace|datatypes)\s+[\w.-]*\s*=|^\s*start\s*=|^\s*element\s+[\w:.-]+\s*\{/m.test(
       a
     ) ? "rnc" : "not-xml";
-  const i = Gr(e);
-  return i ? i.ns === qr ? "rng" : i.ns === Mr ? "rng-old" : i.ns === _r && i.local === "schema" ? "xsd" : Xr.includes(i.ns) && i.local === "schema" ? "schematron" : i.local === "TEI" || i.local === "teiCorpus" || i.ns === Br ? /<(?:[\w.-]+:)?schemaSpec\b/.test(e) ? "odd" : "tei-document" : "other-xml" : n.endsWith(".rnc") ? "rnc" : "not-xml";
+  const i = rs(e);
+  return i ? i.ns === ns ? "rng" : i.ns === as ? "rng-old" : i.ns === is && i.local === "schema" ? "xsd" : os.includes(i.ns) && i.local === "schema" ? "schematron" : i.local === "TEI" || i.local === "teiCorpus" || i.ns === ss ? /<(?:[\w.-]+:)?schemaSpec\b/.test(e) ? "odd" : "tei-document" : "other-xml" : n.endsWith(".rnc") ? "rnc" : "not-xml";
 }
-function Ur(e, t) {
-  const n = t || Y("schema.selectedFile");
+function cs(e, t) {
+  const n = t || ee("schema.selectedFile");
   switch (e) {
     case "rng":
     case "schematron":
       return null;
     case "rng-old":
-      return new re(e, Y("schema.rngOld", n));
+      return new ce(e, ee("schema.rngOld", n));
     case "rnc":
-      return new re(e, Y("schema.rnc", n));
+      return new ce(e, ee("schema.rnc", n));
     case "dtd":
-      return new re(e, Y("schema.dtd", n));
+      return new ce(e, ee("schema.dtd", n));
     case "xsd":
-      return new re(e, Y("schema.xsd", n));
+      return new ce(e, ee("schema.xsd", n));
     case "odd":
-      return new re(e, Y("schema.odd", n));
+      return new ce(e, ee("schema.odd", n));
     case "tei-document":
-      return new re(e, Y("schema.teiDocument", n));
+      return new ce(e, ee("schema.teiDocument", n));
     case "other-xml":
-      return new re(e, Y("schema.otherXml", n));
+      return new ce(e, ee("schema.otherXml", n));
     case "not-xml":
-      return new re(e, Y("schema.notXml", n));
+      return new ce(e, ee("schema.notXml", n));
   }
 }
-function Wr(e) {
-  return new re(
+function ds(e) {
+  return new ce(
     "no-elements",
-    Y("schema.noElements", e || Y("schema.selectedFile"))
+    ee("schema.noElements", e || ee("schema.selectedFile"))
   );
 }
-function Hr(e) {
+function us(e) {
   const t = e.split(/[?#]/)[0].replace(/[\\/]+$/, "").split(/[\\/]/).pop() || e;
   return t === e ? t : `${t}  (${e})`;
 }
-function Vr(e, t) {
-  const n = e || Y("schema.selectedFile"), a = t.slice(0, 12).map((r) => `• ${Hr(r)}`).join(`
+function ps(e, t) {
+  const n = e || ee("schema.selectedFile"), a = t.slice(0, 12).map((o) => `• ${us(o)}`).join(`
 `), i = t.length > 12 ? `
-• ${Y("schema.moreFiles", t.length - 12)}` : "";
-  return new re(
+• ${ee("schema.moreFiles", t.length - 12)}` : "";
+  return new ce(
     "needs-includes",
-    Y("schema.needsIncludes", n, t.length, `${a}${i}`)
+    ee("schema.needsIncludes", n, t.length, `${a}${i}`)
   );
 }
-function Yr(e, t) {
-  return new re(
+function ms(e, t) {
+  return new ce(
     "include-error",
-    Y("schema.includeError", e || Y("schema.selectedFile"), t)
+    ee("schema.includeError", e || ee("schema.selectedFile"), t)
   );
 }
-function Nt(e, t) {
+function It(e, t) {
   const n = t.replace(/\s+/g, " ").trim().slice(0, 240);
-  return new re(
+  return new ce(
     "not-well-formed",
-    Y("schema.notWellFormed", e || Y("schema.selectedFile"), n)
+    ee("schema.notWellFormed", e || ee("schema.selectedFile"), n)
   );
 }
-class Kr {
+class fs {
   customCache = /* @__PURE__ */ new Map();
   /** Compiled official grammars + their embedded rules, by built-in id. */
   builtinGrammars = /* @__PURE__ */ new Map();
@@ -7703,13 +7812,13 @@ class Kr {
       i.attempt = (async () => {
         try {
           await null;
-          const r = await this.importOfficialGrammar(t);
+          const o = await this.importOfficialGrammar(t);
           return {
-            grammar: new bn(r),
-            embeddedRules: Kt(r, n)
+            grammar: new $n(o),
+            embeddedRules: nn(o, n)
           };
-        } catch (r) {
-          return this.builtinGrammars.get(t) === i.attempt && this.builtinGrammars.delete(t), { grammarLoadError: r instanceof Error ? r.message : String(r) };
+        } catch (o) {
+          return this.builtinGrammars.get(t) === i.attempt && this.builtinGrammars.delete(t), { grammarLoadError: o instanceof Error ? o.message : String(o) };
         }
       })(), a = i.attempt, this.builtinGrammars.set(t, a);
     }
@@ -7728,10 +7837,10 @@ class Kr {
     let n, a;
     switch (t) {
       case "tei_lite":
-        n = Fa(), a = "TEI Lite";
+        n = oi(), a = "TEI Lite";
         break;
       case "tei_all":
-        n = await Ua(), a = "TEI All";
+        n = await si(), a = "TEI All";
         break;
       default:
         throw new Error(`Unknown builtin schema: ${t}`);
@@ -7752,53 +7861,53 @@ class Kr {
    *   (the message names every missing file).
    */
   async loadCustomRng(t, n, a = `${n}.rng`, i = {}) {
-    const r = `custom_${n}`, s = i.companions ?? [], l = `${r}#${Zr(
+    const o = `custom_${n}`, s = i.companions ?? [], c = `${o}#${hs(
       [
         i.exactPaths ? `${i.mainPath ?? ""}` : "",
         t,
-        ...s.map((b) => `\0${b.path}\0${b.text}`)
+        ...s.map((f) => `\0${f.path}\0${f.text}`)
       ].join("")
-    )}`, c = this.customCache.get(l);
-    if (c) return c;
-    const u = Fr(t, a), d = Ur(u, a);
-    if (d) throw d;
-    if (u === "schematron")
-      throw new re(u, Y("schema.schematronNotSchema", a));
+    )}`, l = this.customCache.get(c);
+    if (l) return l;
+    const d = ls(t, a), u = cs(d, a);
+    if (u) throw u;
+    if (d === "schematron")
+      throw new ce(d, ee("schema.schematronNotSchema", a));
     let p = t;
-    if (Fe(t))
+    if (He(t))
       try {
-        p = _t(
+        p = Wt(
           t,
           i.mainPath ?? a,
-          i.exactPaths ? kr(s) : vr(s)
+          i.exactPaths ? Mo(s) : zo(s)
         );
-      } catch (b) {
-        throw b instanceof le ? b.code === "missing" ? Vr(a, b.files) : b.code === "not-well-formed" ? Nt(b.files[0] ?? a, b.message) : Yr(a, b.message) : Nt(a, b instanceof Error ? b.message : "");
+      } catch (f) {
+        throw f instanceof ue ? f.code === "missing" ? ps(a, f.files) : f.code === "not-well-formed" ? It(f.files[0] ?? a, f.message) : ms(a, f.message) : It(a, f instanceof Error ? f.message : "");
       }
-    let h;
+    let m;
     try {
-      h = Ja(p);
-    } catch (b) {
-      throw Nt(
+      m = fi(p);
+    } catch (f) {
+      throw It(
         a,
-        b instanceof Error ? b.message.replace(/^RNG parse error:\s*/, "") : ""
+        f instanceof Error ? f.message.replace(/^RNG parse error:\s*/, "") : ""
       );
     }
-    if (h.length === 0)
-      throw Wr(a);
-    const g = this.buildSchemaInfo(r, n, h);
-    g.sourceFileName = a, g.sourceFingerprint = ga(t, s), i.exactPaths && i.mainPath && (g.workspacePath = i.mainPath), s.length > 0 && (g.sourceFileCount = 1 + s.length), g.embeddedRules = Kt(p, n);
+    if (m.length === 0)
+      throw ds(a);
+    const g = this.buildSchemaInfo(o, n, m);
+    g.sourceFileName = a, g.sourceFingerprint = Ia(t, s), i.exactPaths && i.mainPath && (g.workspacePath = i.mainPath), s.length > 0 && (g.sourceFileCount = 1 + s.length), g.embeddedRules = nn(p, n);
     try {
-      g.grammar = new bn(p);
+      g.grammar = new $n(p);
     } catch {
     }
-    return this.customCache.size >= 8 && this.customCache.clear(), this.customCache.set(l, g), g;
+    return this.customCache.size >= 8 && this.customCache.clear(), this.customCache.set(c, g), g;
   }
   /** Build SchemaInfo from element specs */
   buildSchemaInfo(t, n, a) {
     const i = /* @__PURE__ */ new Map();
-    for (const r of a)
-      i.set(r.name, r);
+    for (const o of a)
+      i.set(o.name, o);
     return {
       id: t,
       name: n,
@@ -7808,21 +7917,181 @@ class Kr {
     };
   }
 }
-function Zr(e) {
+function hs(e) {
   let t = 5381;
   for (let n = 0; n < e.length; n++)
     t = (t << 5) + t + e.charCodeAt(n) | 0;
   return (t >>> 0).toString(36);
 }
-const Qr = "custom_";
-function Jr(e) {
-  return !!e && e.startsWith(Qr);
+const gs = "http://www.w3.org/XML/1998/namespace";
+function xt(e, t = []) {
+  switch (e.t) {
+    case "name":
+      t.push(e);
+      break;
+    case "choice":
+      xt(e.a, t), xt(e.b, t);
+      break;
+    case "ns":
+      t.push({ ns: e.ns, local: "*" });
+      break;
+    default:
+      t.push({ ns: null, local: "*" });
+  }
+  return t;
 }
-const es = { tei_lite: "TEI Lite", tei_all: "TEI All" };
-function ts(e) {
-  return es[e] ?? e;
+const ma = (e) => `${e.ns === null ? "" : `{${e.ns}}`}${e.local}`;
+function Rt(e) {
+  const t = /* @__PURE__ */ new Set();
+  return e.filter((n) => {
+    const a = ma(n);
+    return !t.has(a) && t.add(a);
+  });
 }
-function ns(e) {
+function En(e) {
+  const t = /* @__PURE__ */ new Map();
+  for (const { ns: i } of e) i?.forEach((o, s) => t.set(s, o));
+  const n = /* @__PURE__ */ new Map([
+    [gs, "xml"],
+    ["", ""]
+  ]);
+  t.forEach((i, o) => {
+    o !== "" && !n.has(i) && n.set(i, o);
+  });
+  const a = new Map(n);
+  return a.delete(""), a.set(t.get("") ?? "", ""), { key: JSON.stringify([...t]), element: a, attribute: n };
+}
+function Sn(e, t) {
+  if (e.ns === null) return e.local;
+  const n = t.get(e.ns);
+  return n === void 0 || e.local === "*" ? `{${e.ns}}${e.local}` : n === "" ? e.local : `${n}:${e.local}`;
+}
+function bs() {
+  const e = (l, d) => {
+    const u = [], p = /* @__PURE__ */ new Set(), m = (g) => {
+      if (!p.has(g.id))
+        switch (p.add(g.id), g.t) {
+          case "after":
+            m(g.a);
+            break;
+          case "choice":
+            g.alts.forEach(m);
+            break;
+          case "group":
+            m(g.a), (d === "attribute" || g.a.nullable) && m(g.b);
+            break;
+          case "interleave":
+            m(g.a), m(g.b);
+            break;
+          case "oneOrMore":
+            m(g.p);
+            break;
+          case "element":
+          case "attribute":
+            g.t === d && xt(g.nc, u);
+            break;
+        }
+    };
+    return m(l), Rt(u);
+  }, t = (l, d) => {
+    const u = /* @__PURE__ */ new Map(), p = (f) => {
+      let b = u.get(f.id);
+      return b || u.set(f.id, b = m(f)), b;
+    }, m = (f) => {
+      switch (f.t) {
+        case "after":
+          return p(f.a);
+        case "group": {
+          const b = p(f.a);
+          return d === "element" && b.length > 0 ? b : [...b, ...p(f.b)];
+        }
+        case "interleave":
+          return [...p(f.a), ...p(f.b)];
+        case "oneOrMore":
+          return p(f.p);
+        case "choice": {
+          const b = f.alts.map(p);
+          return b.some((x) => x.length === 0) ? [] : [Rt(b.flat(2))];
+        }
+        case "element":
+        case "attribute":
+          return f.t === d ? [Rt(xt(f.nc))] : [];
+        default:
+          return [];
+      }
+    }, g = /* @__PURE__ */ new Set();
+    return p(l).filter((f) => {
+      const b = f.map(ma).join(" ");
+      return !g.has(b) && g.add(b);
+    });
+  }, n = (l) => {
+    const d = /* @__PURE__ */ new Set();
+    let u = !1;
+    const p = /* @__PURE__ */ new Set(), m = (g) => {
+      if (!p.has(g.id))
+        switch (p.add(g.id), g.t) {
+          case "value":
+            d.add(g.value);
+            break;
+          case "data":
+          case "text":
+            u = !0;
+            break;
+          case "after":
+            m(g.a);
+            break;
+          case "choice":
+            g.alts.forEach(m);
+            break;
+          case "group":
+          case "interleave":
+            m(g.a), m(g.b);
+            break;
+          case "oneOrMore":
+          case "list":
+            m(g.p);
+            break;
+        }
+    };
+    return l.forEach(m), d.size === 0 ? {} : { allowedValues: [...d], ...u ? { allowedValuesOpen: !0 } : {} };
+  }, a = (l, d, u) => {
+    const p = [], m = /* @__PURE__ */ new Set(), g = (f) => {
+      m.has(f.id) || (m.add(f.id), f.t === "attribute" ? me(f.nc, d, u) && p.push(f.p) : f.t === "choice" ? f.alts.forEach(g) : f.t === "group" || f.t === "interleave" ? (g(f.a), g(f.b)) : f.t === "after" ? g(f.a) : f.t === "oneOrMore" && g(f.p));
+    };
+    return g(l), p;
+  }, i = /* @__PURE__ */ new Map(), o = (l, d) => (i.has(l) || i.set(l, d()), i.get(l)), s = (l, d, u) => {
+    const p = En(d);
+    return o(
+      `${u} ${l.id} ${p.key}`,
+      () => e(l, u).map((m) => Sn(m, p[u]))
+    );
+  }, c = (l, d, u) => {
+    const p = En(d);
+    return o(
+      `+${u} ${l.id} ${p.key}`,
+      () => t(l, u).map((m) => m.map((g) => Sn(g, p[u])))
+    );
+  };
+  return {
+    expectedElements: (l, d) => ({ expectedElements: s(l, d, "element") }),
+    missingElements: (l, d) => ({ missingElements: c(l, d, "element") }),
+    expectedAttributes: (l, d, u) => ({
+      expectedAttributes: s(l, d, "attribute").filter((p) => !u.includes(p))
+    }),
+    missingAttributes: (l, d) => ({ missingAttributes: c(l, d, "attribute") }),
+    attributeValues: (l, d, u) => o(`= ${l.id} {${d}}${u}`, () => n(a(l, d, u))),
+    textValues: (l) => o(`text ${l.id}`, () => n([l]))
+  };
+}
+const xs = "custom_";
+function ws(e) {
+  return !!e && e.startsWith(xs);
+}
+const ys = { tei_lite: "TEI Lite", tei_all: "TEI All" };
+function vs(e) {
+  return ys[e] ?? e;
+}
+function ks(e) {
   let t = e.split(/[?#]/)[0].split(/[\\/]/).pop() ?? "";
   try {
     t = decodeURIComponent(t);
@@ -7830,108 +8099,111 @@ function ns(e) {
   }
   return t.replace(/\.(rng|xml)$/i, "");
 }
-function as(e, t, n = {}) {
-  const a = [], i = rs(e, n.parsed);
-  return i.length > 0 ? i : (t && a.push(...is(e, t, n.references === !0)), a);
+function $s(e, t, n = {}) {
+  const a = [], i = Ss(e, n.parsed);
+  return i.length > 0 ? i : (t && a.push(...Es(e, t, n.references === !0)), a);
 }
-function is(e, t, n) {
+function Es(e, t, n) {
   if (t.grammar)
     try {
       return t.grammar.validate(e, n ? { references: !0 } : void 0);
     } catch {
     }
-  if (Lr(e)) {
+  if (Ko(e)) {
     const a = [...new Set([...e.matchAll(/&([^\s&;#<>"']+);/g)].map((i) => i[1]))].filter(
       (i) => !["lt", "gt", "amp", "quot", "apos"].includes(i)
     );
     return [
       {
-        message: ta(
+        message: ua(
           a,
           "are not expanded by the basic checks of this schema"
         ),
         line: 1,
         column: 1,
         severity: "warning",
-        notice: "limited"
+        notice: "limited",
+        code: "entities-not-expanded"
       }
     ];
   }
-  return ls(e, t);
+  return As(e, t);
 }
-function rs(e, t) {
-  const n = [], a = t ?? he(e), i = we(a);
+function Ss(e, t) {
+  const n = [], a = t ?? xe(e), i = ke(a);
   if (i) {
-    const r = i.textContent ?? "XML is not well-formed", s = r.match(/line\s*(?:number\s*)?(\d+)/i), l = r.match(/column\s*(\d+)/i);
-    let c = s ? parseInt(s[1], 10) : 1, u = l ? parseInt(l[1], 10) : 1, d = r.replace(/\s*Below is a rendering[\s\S]*$/i, "").replace(/^[\s\S]*(?:at\s+column\s+\d+|Column\s+\d+)[:\s]+/i, "").trim();
-    if (!d || /^[:\s]*$/.test(d) || d.length < 3) {
-      const g = [
+    const o = i.textContent ?? "XML is not well-formed", s = o.match(/line\s*(?:number\s*)?(\d+)/i), c = o.match(/column\s*(\d+)/i);
+    let l = s ? parseInt(s[1], 10) : 1, d = c ? parseInt(c[1], 10) : 1, u = { code: "xml-syntax" }, p = o.replace(/\s*Below is a rendering[\s\S]*$/i, "").replace(/^[\s\S]*(?:at\s+column\s+\d+|Column\s+\d+)[:\s]+/i, "").trim();
+    if (!p || /^[:\s]*$/.test(p) || p.length < 3) {
+      const f = [
         /StartTag:\s*(.+)/i,
         /EndTag:\s*(.+)/i,
         /Opening and ending tag mismatch[:\s]*(.+)/i,
         /expected\s+(.+)/i,
         /not\s+well-?formed/i
       ];
-      for (const b of g) {
-        const f = r.match(b);
-        if (f) {
-          d = f[0].trim();
+      for (const b of f) {
+        const x = o.match(b);
+        if (x) {
+          p = x[0].trim();
           break;
         }
       }
     }
-    d || (d = "XML is not well-formed");
-    const p = os(e);
-    if (p)
-      c = p.line, u = p.column;
+    p || (p = "XML is not well-formed");
+    const m = Ns(e);
+    if (m)
+      l = m.line, d = m.column, u = { code: "malformed-tag" };
     else {
-      const g = ia(e, -1);
-      if (g.length > 0) {
-        const b = g[0];
-        c = b.line, u = b.column, d = b.message;
+      const f = ga(e, -1);
+      if (f.length > 0) {
+        const b = f[0];
+        l = b.line, d = b.column, p = b.message, u = { code: b.code, element: b.element };
       }
     }
     n.push({
-      message: d,
-      line: c,
-      column: u,
-      severity: "error"
+      message: p,
+      line: l,
+      column: d,
+      severity: "error",
+      ...u
     });
-    const h = ss(e, c);
-    n.push(...h);
+    const g = Ts(e, l);
+    n.push(...g);
   }
   return n;
 }
-function ss(e, t) {
+function Ts(e, t) {
   const n = [], a = e.split(`
 `), i = /<(?![?!/a-zA-Z_])/g;
   for (let s = 0; s < a.length; s++) {
-    const l = s + 1, c = a[s];
-    if (l === t) continue;
-    let u;
-    for (i.lastIndex = 0; (u = i.exec(c)) !== null; ) {
-      const d = c.substring(0, u.index);
-      d.includes("<!--") && !d.includes("-->") || n.push({
+    const c = s + 1, l = a[s];
+    if (c === t) continue;
+    let d;
+    for (i.lastIndex = 0; (d = i.exec(l)) !== null; ) {
+      const u = l.substring(0, d.index);
+      u.includes("<!--") && !u.includes("-->") || n.push({
         message: 'Invalid character after "<"',
-        line: l,
-        column: u.index + 1,
-        severity: "error"
+        line: c,
+        column: d.index + 1,
+        severity: "error",
+        code: "malformed-tag"
       });
     }
   }
-  const r = ia(e, t);
-  return n.push(...r), n.slice(0, 5);
+  const o = ga(e, t);
+  return n.push(...o), n.slice(0, 5);
 }
-function os(e) {
+function Ns(e) {
   const t = e.split(`
 `), n = /<(?![?!/a-zA-Z_\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD])/g;
   for (let a = 0; a < t.length; a++) {
-    const i = a + 1, r = t[a];
+    const i = a + 1, o = t[a];
     n.lastIndex = 0;
     let s;
-    for (; (s = n.exec(r)) !== null; ) {
-      const l = r.substring(0, s.index);
-      if (!(l.includes("<!--") && !l.includes("-->")) && !(l.includes("<![CDATA[") && !l.includes("]]>")))
+    for (; (s = n.exec(o)) !== null; ) {
+      const c = o.substring(0, s.index);
+      if (!(c.includes("<!--") && !c.includes("-->")) && !(c.includes("<![CDATA[") && !c.includes("]]>")))
         return {
           line: i,
           column: s.index + 1
@@ -7940,14 +8212,14 @@ function os(e) {
   }
   return null;
 }
-function na(e) {
+function fa(e) {
   const t = [0];
   for (let n = 0; n < e.length; n++)
     e[n] === `
 ` && t.push(n + 1);
   return t;
 }
-function ut(e, t) {
+function ht(e, t) {
   let n = 0, a = e.length - 1;
   for (; n < a; ) {
     const i = n + a + 1 >> 1;
@@ -7955,156 +8227,187 @@ function ut(e, t) {
   }
   return { line: n + 1, column: t - e[n] + 1 };
 }
-function aa(e) {
+function ha(e) {
   return e.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?]]>/g, (t) => " ".repeat(t.length));
 }
-function ia(e, t) {
-  const n = [], a = na(e), i = aa(e), r = /* @__PURE__ */ new Map(), s = [], l = /<(\/?[^\s/>][^\s/>]*)(?:\s[\s\S]*?)?\s*\/?>/g;
-  let c;
-  for (; (c = l.exec(i)) !== null; ) {
-    const d = c[0], p = c[1];
-    if (d.endsWith("/>") || d.startsWith("<?") || d.startsWith("<!")) continue;
-    const h = p.startsWith("/"), g = h ? p.slice(1) : p, b = ut(a, c.index);
+function ga(e, t) {
+  const n = [], a = fa(e), i = ha(e), o = /* @__PURE__ */ new Map(), s = [], c = /<(\/?[^\s/>][^\s/>]*)(?:\s[\s\S]*?)?\s*\/?>/g;
+  let l;
+  for (; (l = c.exec(i)) !== null; ) {
+    const u = l[0], p = l[1];
+    if (u.endsWith("/>") || u.startsWith("<?") || u.startsWith("<!")) continue;
+    const m = p.startsWith("/"), g = m ? p.slice(1) : p, f = ht(a, l.index);
     if (s.push({
       name: g,
-      type: h ? "closing" : "opening",
-      line: b.line,
-      column: b.column
-    }), h) {
-      const f = r.get(g);
-      f && f.length > 0 && f.pop();
+      type: m ? "closing" : "opening",
+      line: f.line,
+      column: f.column
+    }), m) {
+      const b = o.get(g);
+      b && b.length > 0 && b.pop();
     } else {
-      const f = r.get(g) || [];
-      f.push({ line: b.line, column: b.column }), r.set(g, f);
+      const b = o.get(g) || [];
+      b.push({ line: f.line, column: f.column }), o.set(g, b);
     }
   }
-  const u = /* @__PURE__ */ new Map();
-  for (const d of s) {
-    const p = u.get(d.name) || 0;
-    d.type === "opening" ? u.set(d.name, p + 1) : p <= 0 ? d.line !== t && n.push({
-      message: `Orphan closing tag </${d.name}> without matching opening tag`,
-      line: d.line,
-      column: d.column,
-      severity: "error"
-    }) : u.set(d.name, p - 1);
+  const d = /* @__PURE__ */ new Map();
+  for (const u of s) {
+    const p = d.get(u.name) || 0;
+    u.type === "opening" ? d.set(u.name, p + 1) : p <= 0 ? u.line !== t && n.push({
+      message: `Orphan closing tag </${u.name}> without matching opening tag`,
+      line: u.line,
+      column: u.column,
+      severity: "error",
+      code: "orphan-closing-tag",
+      element: u.name
+    }) : d.set(u.name, p - 1);
   }
-  for (const [d, p] of r.entries())
+  for (const [u, p] of o.entries())
     if (p.length > 0) {
-      const h = p[0];
-      h.line !== t && (n.some((b) => b.message.includes(`</${d}>`)) || n.push({
-        message: `Unclosed tag <${d}>`,
-        line: h.line,
-        column: h.column,
-        severity: "error"
+      const m = p[0];
+      m.line !== t && (n.some((f) => f.message.includes(`</${u}>`)) || n.push({
+        message: `Unclosed tag <${u}>`,
+        line: m.line,
+        column: m.column,
+        severity: "error",
+        code: "unclosed-tag",
+        element: u
       }));
     }
   return n;
 }
-function xe(e, t, n) {
+function ye(e, t, n) {
   const a = n ?? 1;
   return n === void 0 ? { line: t, column: a } : { line: t, column: a, endColumn: a + 1 + e.length };
 }
-function ls(e, t) {
-  const n = [], a = na(e), i = aa(e), r = [], s = /<(\/?[^\s/>][^\s/>]*)(\s(?:[^>"'/]|"[^"]*"|'[^']*')*)?\s*\/?>/g;
-  let l;
-  for (; (l = s.exec(i)) !== null; ) {
-    const c = l[0], u = l[1], d = l[2] ?? "", p = ut(a, l.index), h = p.column, g = p.line;
-    if (c.startsWith("<?") || c.startsWith("<!")) continue;
-    const b = u.startsWith("/"), f = b ? u.slice(1) : u;
-    if (b) {
-      if (r.length > 0 && r[r.length - 1].name === f) {
-        const S = r.pop(), T = t.elementMap.get(f);
-        if (T?.contentModel && n.push(...ds(T, S.children)), T?.contentModel) {
-          const D = Rt(T.contentModel), M = new Set(S.children.map((j) => j.name));
-          for (const j of D)
-            M.has(j) || n.push({
-              message: `<${f}> requires <${j}> child element`,
-              ...xe(f, S.line, S.column),
-              severity: "warning"
+function Tn(e) {
+  return e.length > 0 ? { parent: e[e.length - 1].name } : {};
+}
+function As(e, t) {
+  const n = [], a = fa(e), i = ha(e), o = [], s = /<(\/?[^\s/>][^\s/>]*)(\s(?:[^>"'/]|"[^"]*"|'[^']*')*)?\s*\/?>/g;
+  let c;
+  for (; (c = s.exec(i)) !== null; ) {
+    const l = c[0], d = c[1], u = c[2] ?? "", p = ht(a, c.index), m = p.column, g = p.line;
+    if (l.startsWith("<?") || l.startsWith("<!")) continue;
+    const f = d.startsWith("/"), b = f ? d.slice(1) : d;
+    if (f) {
+      if (o.length > 0 && o[o.length - 1].name === b) {
+        const D = o.pop(), T = t.elementMap.get(b);
+        if (T?.contentModel && n.push(...Ds(T, D.children)), T?.contentModel) {
+          const M = _t(T.contentModel), z = new Set(D.children.map((_) => _.name));
+          for (const _ of M)
+            z.has(_) || n.push({
+              message: `<${b}> requires <${_}> child element`,
+              ...ye(b, D.line, D.column),
+              severity: "warning",
               // Warning to avoid blocking valid partial edits
+              code: "incomplete-content",
+              element: b,
+              ...Tn(o),
+              missingElements: [[_]]
             });
         }
       }
       continue;
     }
-    const $ = t.elementMap.get(f);
-    if (!$ && f !== "xml" && n.push({
-      message: `Unknown element <${f}>`,
-      ...xe(f, g, h),
-      severity: "warning"
-    }), r.length > 0 && $) {
-      const S = r[r.length - 1], T = t.elementMap.get(S.name), D = !!T?.children && !T.openContent && T.contentModel?.type !== "empty" && (T.children.length > 0 || T.childrenComplete === !0);
-      T && D && (T.children.includes(f) || n.push({
-        message: `<${f}> is not allowed inside <${S.name}>`,
-        ...xe(f, g, h),
-        severity: "error"
+    const x = t.elementMap.get(b), S = { element: b, ...Tn(o) };
+    if (!x && b !== "xml" && n.push({
+      message: `Unknown element <${b}>`,
+      ...ye(b, g, m),
+      severity: "warning",
+      code: "unknown-element",
+      ...S
+    }), o.length > 0 && x) {
+      const D = o[o.length - 1], T = t.elementMap.get(D.name), M = !!T?.children && !T.openContent && T.contentModel?.type !== "empty" && (T.children.length > 0 || T.childrenComplete === !0);
+      T && M && (T.children.includes(b) || n.push({
+        message: `<${b}> is not allowed inside <${D.name}>`,
+        ...ye(b, g, m),
+        severity: "error",
+        code: "element-not-allowed",
+        ...S,
+        expectedElements: T.children
       }));
     }
-    if ($) {
-      const S = /* @__PURE__ */ new Set();
-      if (d) {
-        const T = l.index + l[0].indexOf(d);
-        for (const { name: D, index: M } of An(d)) {
-          if (S.add(D), D === "xmlns" || D.startsWith("xmlns:")) continue;
-          const j = $.attributes?.find((G) => G.name === D);
-          if (j) {
-            if (j.values && j.values.length > 0 && !j.valuesOpen) {
-              const G = ms(d, D), C = (G === null ? [] : j.valuesTokenized ? G.split(/\s+/).filter(Boolean) : G ? [G] : []).find((E) => !j.values.includes(E));
-              if (C !== void 0) {
-                const E = j.values.slice(0, 5).join(", "), y = j.values.length > 5 ? "..." : "", L = ut(a, T + M);
+    if (x) {
+      const D = /* @__PURE__ */ new Set();
+      if (u) {
+        const T = c.index + c[0].indexOf(u), M = Pn(u), z = M.map((_) => _.name);
+        for (const { name: _, index: C } of M) {
+          if (D.add(_), _ === "xmlns" || _.startsWith("xmlns:")) continue;
+          const A = x.attributes?.find((k) => k.name === _);
+          if (A) {
+            if (A.values && A.values.length > 0 && !A.valuesOpen) {
+              const k = Ls(u, _), L = (k === null ? [] : A.valuesTokenized ? k.split(/\s+/).filter(Boolean) : k ? [k] : []).find((y) => !A.values.includes(y));
+              if (L !== void 0) {
+                const y = A.values.slice(0, 5).join(", "), j = A.values.length > 5 ? "..." : "", F = ht(a, T + C);
                 n.push({
-                  message: `Invalid value "${C}" for @${D}. Allowed: ${E}${y}`,
-                  line: L.line,
-                  column: L.column,
-                  endColumn: L.column + D.length,
-                  severity: "warning"
+                  message: `Invalid value "${L}" for @${_}. Allowed: ${y}${j}`,
+                  line: F.line,
+                  column: F.column,
+                  endColumn: F.column + _.length,
+                  severity: "warning",
+                  code: "invalid-attribute-value",
+                  ...S,
+                  attribute: _,
+                  value: L,
+                  allowedValues: A.values
                 });
               }
             }
           } else {
-            const G = ut(a, T + M);
+            const k = ht(a, T + C);
             n.push({
-              message: `Unknown attribute "${D}" on <${f}>`,
-              line: G.line,
-              column: G.column,
-              endColumn: G.column + D.length,
-              severity: "warning"
+              message: `Unknown attribute "${_}" on <${b}>`,
+              line: k.line,
+              column: k.column,
+              endColumn: k.column + _.length,
+              severity: "warning",
+              code: "attribute-not-allowed",
+              ...S,
+              attribute: _,
+              expectedAttributes: x.attributes?.map((v) => v.name).filter((v) => !z.includes(v))
             });
           }
         }
       }
-      if ($.attributes)
-        for (const T of $.attributes)
-          T.required && !S.has(T.name) && n.push({
-            message: `Missing required attribute "${T.name}" on <${f}>`,
-            ...xe(f, g, h),
-            severity: "error"
+      if (x.attributes)
+        for (const T of x.attributes)
+          T.required && !D.has(T.name) && n.push({
+            message: `Missing required attribute "${T.name}" on <${b}>`,
+            ...ye(b, g, m),
+            severity: "error",
+            code: "missing-attribute",
+            ...S,
+            missingAttributes: [[T.name]]
           });
     }
-    if (r.length > 0 && r[r.length - 1].children.push({ name: f, line: g, column: h }), !c.endsWith("/>"))
-      r.push({ name: f, line: g, column: h, children: [] });
-    else if ($?.contentModel && $.contentModel.type !== "empty") {
-      const S = Rt($.contentModel);
-      S.length > 0 && n.push({
-        message: `<${f}/> is self-closing but requires children: ${S.slice(0, 3).join(", ")}${S.length > 3 ? "..." : ""}`,
-        ...xe(f, g, h),
-        severity: "warning"
+    if (o.length > 0 && o[o.length - 1].children.push({ name: b, line: g, column: m }), !l.endsWith("/>"))
+      o.push({ name: b, line: g, column: m, children: [] });
+    else if (x?.contentModel && x.contentModel.type !== "empty") {
+      const D = _t(x.contentModel);
+      D.length > 0 && n.push({
+        message: `<${b}/> is self-closing but requires children: ${D.slice(0, 3).join(", ")}${D.length > 3 ? "..." : ""}`,
+        ...ye(b, g, m),
+        severity: "warning",
+        code: "incomplete-content",
+        ...S,
+        missingElements: D.map((T) => [T])
       });
     }
   }
   return n;
 }
-const xn = /* @__PURE__ */ new WeakMap();
-function cs(e) {
-  const t = xn.get(e);
+const Nn = /* @__PURE__ */ new WeakMap();
+function Cs(e) {
+  const t = Nn.get(e);
   if (t) return t;
   const n = /* @__PURE__ */ new Map(), a = (i) => {
-    for (const r of i.items ?? [])
-      r.kind === "element" && r.name ? n.set(r.name, (n.get(r.name) ?? 0) + 1) : r.kind === "group" && r.content && a(r.content);
+    for (const o of i.items ?? [])
+      o.kind === "element" && o.name ? n.set(o.name, (n.get(o.name) ?? 0) + 1) : o.kind === "group" && o.content && a(o.content);
   };
-  return a(e), xn.set(e, n), n;
+  return a(e), Nn.set(e, n), n;
 }
-function ds(e, t) {
+function Ds(e, t) {
   const n = e.contentModel;
   if (!n) return [];
   if (n.type === "empty") {
@@ -8113,63 +8416,71 @@ function ds(e, t) {
       return [
         {
           message: `<${e.name}> should be empty but contains children`,
-          ...xe(a.name, a.line, a.column),
-          severity: "error"
+          ...ye(a.name, a.line, a.column),
+          severity: "error",
+          code: "element-not-allowed",
+          element: a.name,
+          parent: e.name,
+          expectedElements: []
         }
       ];
     }
     return [];
   }
-  return ra(e.name, n, t, cs(n), {
+  return ba(e.name, n, t, Cs(n), {
     optional: !1,
     repeatable: !1
   });
 }
-function ra(e, t, n, a, i) {
-  const r = {
+function ba(e, t, n, a, i) {
+  const o = {
     optional: i.optional || t.minOccurs === 0,
     repeatable: i.repeatable || t.maxOccurs > 1
   };
   switch (t.type) {
     case "choice":
-      return r.repeatable ? [] : us(e, t, n, a);
+      return o.repeatable ? [] : Is(e, t, n, a);
     case "sequence":
     case "interleave":
     case "group":
-      return ps(e, t, n, a, r);
+      return Rs(e, t, n, a, o);
     default:
       return [];
   }
 }
-function us(e, t, n, a) {
+function Is(e, t, n, a) {
   const i = [];
   if (!t.items) return i;
-  const r = [];
-  for (const c of t.items) {
-    const u = /* @__PURE__ */ new Set();
-    sa(c, u), u.size > 0 && r.push(u);
+  const o = [];
+  for (const l of t.items) {
+    const d = /* @__PURE__ */ new Set();
+    xa(l, d), d.size > 0 && o.push(d);
   }
-  const s = (c) => {
-    if ((a.get(c) ?? 0) !== 1) return -1;
-    let u = -1;
-    for (let d = 0; d < r.length; d++)
-      if (r[d].has(c)) {
-        if (u !== -1) return -1;
-        u = d;
+  const s = (l) => {
+    if ((a.get(l) ?? 0) !== 1) return -1;
+    let d = -1;
+    for (let u = 0; u < o.length; u++)
+      if (o[u].has(l)) {
+        if (d !== -1) return -1;
+        d = u;
       }
-    return u;
+    return d;
   };
-  let l = null;
-  for (const c of n) {
-    const u = s(c.name);
-    if (u !== -1) {
-      if (!l)
-        l = { group: u, child: c };
-      else if (u !== l.group) {
+  let c = null;
+  for (const l of n) {
+    const d = s(l.name);
+    if (d !== -1) {
+      if (!c)
+        c = { group: d, child: l };
+      else if (d !== c.group) {
         i.push({
-          message: `<${c.name}> cannot be used together with <${l.child.name}> inside <${e}> (choice violation)`,
-          ...xe(c.name, c.line, c.column),
-          severity: "error"
+          message: `<${l.name}> cannot be used together with <${c.child.name}> inside <${e}> (choice violation)`,
+          ...ye(l.name, l.line, l.column),
+          severity: "error",
+          code: "element-conflict",
+          element: l.name,
+          parent: e,
+          otherElement: c.child.name
         });
         break;
       }
@@ -8177,97 +8488,104 @@ function us(e, t, n, a) {
   }
   return i;
 }
-function ps(e, t, n, a, i) {
-  const r = [];
-  if (!t.items) return r;
+function Rs(e, t, n, a, i) {
+  const o = [];
+  if (!t.items) return o;
   const s = /* @__PURE__ */ new Map();
-  for (const l of n)
-    s.set(l.name, (s.get(l.name) ?? 0) + 1);
-  for (const l of t.items)
-    if (l.kind === "element" && l.name) {
-      if ((a.get(l.name) ?? 0) !== 1) continue;
-      const c = s.get(l.name) ?? 0;
-      if (!i.optional && c < l.minOccurs) {
-        const u = n[0];
-        r.push({
-          message: `<${l.name}> must appear at least ${l.minOccurs} time(s) in <${e}>`,
-          ...u ? xe(u.name, u.line, u.column) : { line: 1, column: 1 },
-          severity: "warning"
+  for (const c of n)
+    s.set(c.name, (s.get(c.name) ?? 0) + 1);
+  for (const c of t.items)
+    if (c.kind === "element" && c.name) {
+      if ((a.get(c.name) ?? 0) !== 1) continue;
+      const l = s.get(c.name) ?? 0;
+      if (!i.optional && l < c.minOccurs) {
+        const d = n[0];
+        o.push({
+          message: `<${c.name}> must appear at least ${c.minOccurs} time(s) in <${e}>`,
+          ...d ? ye(d.name, d.line, d.column) : { line: 1, column: 1 },
+          severity: "warning",
           // Warning since we may not have complete content yet
+          code: "too-few-elements",
+          element: c.name,
+          parent: e
         });
       }
-      if (!i.repeatable && l.maxOccurs !== 1 / 0 && c > l.maxOccurs) {
-        let u = 0;
-        for (const d of n)
-          if (d.name === l.name && (u++, u > l.maxOccurs)) {
-            r.push({
-              message: `<${l.name}> can appear at most ${l.maxOccurs} time(s) in <${e}>`,
-              ...xe(d.name, d.line, d.column),
-              severity: "error"
+      if (!i.repeatable && c.maxOccurs !== 1 / 0 && l > c.maxOccurs) {
+        let d = 0;
+        for (const u of n)
+          if (u.name === c.name && (d++, d > c.maxOccurs)) {
+            o.push({
+              message: `<${c.name}> can appear at most ${c.maxOccurs} time(s) in <${e}>`,
+              ...ye(u.name, u.line, u.column),
+              severity: "error",
+              code: "too-many-elements",
+              element: u.name,
+              parent: e
             });
             break;
           }
       }
-    } else l.kind === "group" && l.content && r.push(
-      ...ra(e, l.content, n, a, {
-        optional: i.optional || l.minOccurs === 0,
-        repeatable: i.repeatable || l.maxOccurs > 1
+    } else c.kind === "group" && c.content && o.push(
+      ...ba(e, c.content, n, a, {
+        optional: i.optional || c.minOccurs === 0,
+        repeatable: i.repeatable || c.maxOccurs > 1
       })
     );
-  return r;
+  return o;
 }
-function sa(e, t) {
+function xa(e, t) {
   if (e.kind === "element" && e.name)
     t.add(e.name);
   else if (e.kind === "group" && e.content?.items)
     for (const n of e.content.items)
-      sa(n, t);
+      xa(n, t);
 }
-function Rt(e) {
+function _t(e) {
   const t = [];
   if (!e.items || e.minOccurs === 0 || e.type === "choice")
     return t;
   for (const n of e.items)
-    n.kind === "element" && n.name && n.minOccurs > 0 ? t.push(n.name) : n.kind === "group" && n.content && n.minOccurs > 0 && t.push(...Rt(n.content));
+    n.kind === "element" && n.name && n.minOccurs > 0 ? t.push(n.name) : n.kind === "group" && n.content && n.minOccurs > 0 && t.push(..._t(n.content));
   return t;
 }
-function ms(e, t) {
+function Ls(e, t) {
   const n = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), a = new RegExp(`(?:^|[^-\\w.:])${n}\\s*=\\s*["']([^"']*)["']`), i = e.match(a);
   return i ? i[1] : null;
 }
-function fs(e) {
+function js(e) {
   return !e || e.embeddedRulesDisabled ? null : e.embeddedRules ?? null;
 }
-function hs(e, t = {}) {
+function Os(e, t = {}) {
   return e ? e.grammarLoadError !== void 0 || t.entitiesNotExpanded ? "limited" : e.grammar ? "full" : "basic" : "none";
 }
-function gs(e, t) {
-  return hs(e, {
+function qs(e, t) {
+  return Os(e, {
     entitiesNotExpanded: t.some((n) => n.notice === "limited")
   });
 }
-async function bs(e, t, n, a, i = {}) {
-  const r = he(e), s = !we(r), l = as(e, n, {
-    parsed: r,
+async function Ps(e, t, n, a, i = {}) {
+  const o = xe(e), s = !ke(o), c = $s(e, n, {
+    parsed: o,
     references: i.references === !0
-  }), c = l.map(
+  }), l = c.map(
     (p) => s ? p.advisory === "reference" ? "reference" : "relaxng" : "well-formedness"
-  ), u = gs(n, l);
-  n || (l.push({
-    message: Jr(t) ? `Schema "${t.replace(/^custom_/, "")}.rng" is not loaded — only well-formedness was checked` : `Schema "${ts(t)}" could not be loaded — only well-formedness was checked`,
+  ), d = qs(n, c);
+  n || (c.push({
+    message: ws(t) ? `Schema "${t.replace(/^custom_/, "")}.rng" is not loaded — only well-formedness was checked` : `Schema "${vs(t)}" could not be loaded — only well-formedness was checked`,
     line: 1,
     column: 1,
-    severity: "warning"
-  }), c.push("checker"));
-  const d = i.embeddedRules === !1 ? null : fs(n);
-  for (const p of d ? [d, ...a] : a) {
-    await ht(p);
-    for (const h of Hi(e, p, r))
-      l.push(h), c.push("schematron");
+    severity: "warning",
+    code: "schema-not-loaded"
+  }), l.push("checker"));
+  const u = i.embeddedRules === !1 ? null : js(n);
+  for (const p of u ? [u, ...a] : a) {
+    await yt(p);
+    for (const m of lo(e, p, o))
+      c.push(m), l.push("schematron");
   }
-  return { errors: l, sources: c, checkingLevel: u, wellFormed: s };
+  return { errors: c, sources: l, checkingLevel: d, wellFormed: s };
 }
-function xs(e) {
+function zs(e) {
   return {
     errorCount: e.filter((t) => t.severity === "error" && t.notice !== "skipped").length,
     warningCount: e.filter(
@@ -8277,129 +8595,150 @@ function xs(e) {
     skippedChecks: e.filter((t) => t.notice === "skipped").reduce((t, n) => t + (n.checks ?? 1), 0)
   };
 }
-function ys(e, t) {
-  return e.map((n, a) => {
-    const i = {
-      severity: n.severity,
-      source: t[a] ?? "checker",
-      message: n.message,
-      line: n.line,
-      column: n.column
+const Ms = ["code", "element", "parent", "otherElement", "attribute", "value"], _s = [
+  "expectedElements",
+  "missingElements",
+  "expectedAttributes",
+  "missingAttributes",
+  "allowedValues"
+];
+function Bs(e, t, n) {
+  const a = t;
+  for (const i of Ms) e[i] !== void 0 && (a[i] = e[i]);
+  for (const i of _s) {
+    const o = e[i];
+    o && (n.has(o) || n.set(
+      o,
+      Object.freeze(o.map((s) => typeof s == "string" ? s : Object.freeze([...s])))
+    ), a[i] = n.get(o));
+  }
+  e.allowedValuesOpen && (t.allowedValuesOpen = !0);
+}
+function Xs(e, t) {
+  const n = /* @__PURE__ */ new Map();
+  return e.map((a, i) => {
+    const o = {
+      severity: a.severity,
+      source: t[i] ?? "checker",
+      message: a.message,
+      line: a.line,
+      column: a.column
     };
-    return n.endLine !== void 0 && (i.endLine = n.endLine), n.endColumn !== void 0 && (i.endColumn = n.endColumn), n.notice ? i.notice = n.notice : i.source === "checker" && i.severity === "warning" && (i.notice = "not-checked"), n.checks !== void 0 && (i.checks = n.checks), i;
+    return a.endLine !== void 0 && (o.endLine = a.endLine), a.endColumn !== void 0 && (o.endColumn = a.endColumn), a.notice ? o.notice = a.notice : o.source === "checker" && o.severity === "warning" && (o.notice = "not-checked"), a.checks !== void 0 && (o.checks = a.checks), Bs(a, o, n), o;
   });
 }
-function ws(e, t, n, a) {
-  const i = xs(e), r = e.filter(
-    (s, l) => t[l] === "checker" && s.severity === "warning" && !s.notice
+function Fs(e, t, n, a) {
+  const i = zs(e), o = e.filter(
+    (s, c) => t[c] === "checker" && s.severity === "warning" && !s.notice
   ).length;
   return {
-    valid: i.errorCount === 0 && i.warningCount - r === 0 && n === "full" && a,
+    valid: i.errorCount === 0 && i.warningCount - o === 0 && n === "full" && a,
     wellFormed: a,
     checkingLevel: n,
     errorCount: i.errorCount,
-    warningCount: i.warningCount - r,
+    warningCount: i.warningCount - o,
     referenceWarningCount: i.referenceWarningCount ?? 0,
     skippedChecks: i.skippedChecks ?? 0,
-    diagnostics: ys(e, t)
+    diagnostics: Xs(e, t)
   };
 }
-const vs = ["tei_all", "tei_lite"], oa = /* @__PURE__ */ new WeakMap(), la = new Kr();
-function ca(e, t) {
+Qo(bs);
+const Gs = ["tei_all", "tei_lite"], wa = /* @__PURE__ */ new WeakMap(), ya = new fs();
+function va(e, t) {
   const n = Object.freeze({
     id: e.id,
     name: e.name,
     kind: t,
     checkingLevel: e.grammarLoadError !== void 0 ? "limited" : e.grammar ? "full" : "basic",
-    embeddedRuleCount: e.embeddedRules ? Fn(e.embeddedRules).active : 0,
+    embeddedRuleCount: e.embeddedRules ? Jn(e.embeddedRules).active : 0,
     ...e.grammarLoadError !== void 0 ? { grammarLoadError: e.grammarLoadError } : {}
   });
-  return oa.set(n, e), n;
+  return wa.set(n, e), n;
 }
-function ks(e) {
+function Us(e) {
   if (!e) return null;
-  const t = oa.get(e);
+  const t = wa.get(e);
   if (!t) throw new TypeError("Not a schema returned by loadBuiltinSchema / loadRelaxNgSchema");
   return t;
 }
-async function $s(e) {
-  if (!vs.includes(e)) throw new TypeError(`Unknown built-in schema: ${e}`);
-  const t = await la.loadBuiltin(e);
-  return await ht(t.embeddedRules), ca(t, "builtin");
+async function Ws(e) {
+  if (!Gs.includes(e)) throw new TypeError(`Unknown built-in schema: ${e}`);
+  const t = await ya.loadBuiltin(e);
+  return await yt(t.embeddedRules), va(t, "builtin");
 }
-async function Es(e, t = {}) {
-  const n = t.path ?? "schema.rng", a = n.split("/").pop() || n, i = t.resolve ? await Ss(n, e, t.resolve) : [], r = await la.loadCustomRng(
+async function Vs(e, t = {}) {
+  const n = t.path ?? "schema.rng", a = n.split("/").pop() || n, i = t.resolve ? await Hs(n, e, t.resolve) : [], o = await ya.loadCustomRng(
     e,
-    t.name ?? ns(a),
+    t.name ?? ks(a),
     a,
     { companions: i, mainPath: n, exactPaths: !0 }
   );
-  return await ht(r.embeddedRules), ca(r, "relaxng");
+  return await yt(o.embeddedRules), va(o, "relaxng");
 }
-async function Ss(e, t, n) {
-  if (!Fe(t)) return [];
+async function Hs(e, t, n) {
+  if (!He(t)) return [];
   const a = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Set();
   for (; ; ) {
-    const { missing: r } = Jn(e, t, (l) => a.get(l) ?? null), s = r.filter((l) => !i.has(l));
+    const { missing: o } = ca(e, t, (c) => a.get(c) ?? null), s = o.filter((c) => !i.has(c));
     if (s.length === 0) break;
-    for (const l of s) {
-      i.add(l);
+    for (const c of s) {
+      i.add(c);
       try {
-        const c = await n(l);
-        c !== null && a.set(l, c);
+        const l = await n(c);
+        l !== null && a.set(c, l);
       } catch {
       }
     }
   }
-  return [...a.entries()].map(([r, s]) => ({ path: r, text: s }));
+  return [...a.entries()].map(([o, s]) => ({ path: o, text: s }));
 }
-const da = /* @__PURE__ */ new WeakMap();
-async function Ts(e, t = {}) {
-  const n = t.path ?? "rules.sch", a = n.split("/").pop() || n, i = t.resolve ? await As(n, e, t.resolve) : {}, r = qi(e, t.name ?? a.replace(/\.[^.]*$/, ""), {
+const ka = /* @__PURE__ */ new WeakMap();
+async function Ys(e, t = {}) {
+  const n = t.path ?? "rules.sch", a = n.split("/").pop() || n, i = t.resolve ? await Zs(n, e, t.resolve) : {}, o = Ji(e, t.name ?? a.replace(/\.[^.]*$/, ""), {
     files: i
   });
-  await ht(r);
-  const s = Fn(r), l = Object.freeze({
-    name: r.name,
-    queryBinding: r.queryBinding,
+  await yt(o);
+  const s = Jn(o), c = Object.freeze({
+    name: o.name,
+    queryBinding: o.queryBinding,
     active: s.active,
     skipped: s.skipped,
-    skips: s.skips.map(({ where: c, reason: u, count: d }) => ({ where: c, reason: u, count: d }))
+    skips: s.skips.map(({ where: l, reason: d, count: u }) => ({ where: l, reason: d, count: u }))
   });
-  return da.set(l, r), l;
+  return ka.set(c, o), c;
 }
-const Ns = /* @__PURE__ */ new Set([
+const Ks = /* @__PURE__ */ new Set([
   "http://purl.oclc.org/dsdl/schematron",
   "http://www.ascc.net/xml/schematron"
 ]);
-async function As(e, t, n) {
+async function Zs(e, t, n) {
   const a = {}, i = [
     { path: e, text: t, depth: 0 }
-  ], r = /* @__PURE__ */ new Set([e]);
+  ], o = /* @__PURE__ */ new Set([e]);
   for (; i.length > 0; ) {
-    const { path: s, text: l, depth: c } = i.shift();
-    if (c > 20) continue;
-    const u = he(l);
-    if (!we(u))
-      for (const d of Array.from(u.getElementsByTagName("*"))) {
-        if (d.localName !== "include" || d.namespaceURI !== null && !Ns.has(d.namespaceURI)) continue;
-        const p = (d.getAttribute("href") ?? "").split("#")[0];
+    const { path: s, text: c, depth: l } = i.shift();
+    if (l > 20) continue;
+    const d = xe(c);
+    if (!ke(d))
+      for (const u of Array.from(d.getElementsByTagName("*"))) {
+        if (u.localName !== "include" || u.namespaceURI !== null && !Ks.has(u.namespaceURI)) continue;
+        const p = (u.getAttribute("href") ?? "").split("#")[0];
         if (!p || p in a) continue;
-        const h = Cs(s, p);
-        if (h === null || r.has(h)) continue;
-        r.add(h);
+        const m = Qs(s, p);
+        if (m === null || o.has(m)) continue;
+        o.add(m);
         let g;
         try {
-          g = await n(h);
+          g = await n(m);
         } catch {
           g = null;
         }
-        g !== null && (a[p] = g, i.push({ path: h, text: g, depth: c + 1 }));
+        g !== null && (a[p] = g, i.push({ path: m, text: g, depth: l + 1 }));
       }
   }
   return a;
 }
-function Cs(e, t) {
+function Qs(e, t) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(t)) return null;
   const n = t.startsWith("/") ? [] : e.split("/").slice(0, -1);
   for (const a of t.split(/[\\/]/)) {
@@ -8412,85 +8751,318 @@ function Cs(e, t) {
   }
   return (t.startsWith("/") ? "/" : "") + n.join("/");
 }
-function Ds(e) {
-  const t = da.get(e);
+function Js(e) {
+  const t = ka.get(e);
   if (!t) throw new TypeError("Not a rule set returned by loadSchematron");
   return t;
 }
-const Is = (e) => e ? (Array.isArray(e) ? e : [e]).map((t) => Ds(t)) : [];
-async function js(e, t = {}) {
-  const n = ks(t.schema), { errors: a, sources: i, checkingLevel: r, wellFormed: s } = await bs(
+const er = (e) => e ? (Array.isArray(e) ? e : [e]).map((t) => Js(t)) : [];
+async function tr(e, t = {}) {
+  const n = Us(t.schema), { errors: a, sources: i, checkingLevel: o, wellFormed: s } = await Ps(
     e,
     n?.id ?? "none",
     n,
-    Is(t.schematron),
+    er(t.schematron),
     { references: t.references !== !1, embeddedRules: t.embeddedRules }
   );
   if (!n) {
-    const l = i.indexOf("checker");
-    l !== -1 && (a.splice(l, 1), i.splice(l, 1));
+    const c = i.indexOf("checker");
+    c !== -1 && (a.splice(c, 1), i.splice(c, 1));
   }
-  return ws(a, i, r, s);
+  return Fs(a, i, o, s);
 }
-const qs = "0.11.1", Ls = 4;
-class ua {
+const nr = {
+  "diag.anyElement": "임의의 요소",
+  "diag.more": (e) => `… (외 ${e}개)`,
+  "diag.badTextValue": (e, t) => `"${e}"은(는) <${t}>의 값으로 유효하지 않습니다`,
+  "diag.textNotAllowed": (e) => `<${e}> 안에는 텍스트를 쓸 수 없습니다`,
+  "diag.incompleteMissing": (e, t) => `<${e}>이(가) 완전하지 않습니다: ${t}이(가) 빠졌습니다`,
+  "diag.incomplete": (e) => `<${e}>이(가) 완전하지 않습니다: 필수 내용이 빠졌습니다`,
+  "diag.unknownElement": (e) => `알 수 없는 요소 <${e}>`,
+  "diag.notAllowedYet": (e) => `<${e}>은(는) 아직 이 위치에 올 수 없습니다`,
+  "diag.notAllowedIn": (e, t) => `<${e}>은(는) <${t}> 안의 이 위치에 올 수 없습니다`,
+  "diag.notAllowedAsRoot": (e) => `<${e}>은(는) 문서 요소(루트)로 쓸 수 없습니다`,
+  "diag.expected": (e) => `; 올 수 있는 것: ${e}`,
+  "diag.wrongNamespace": (e) => `<${e}>의 네임스페이스가 이 스키마와 맞지 않습니다`,
+  "diag.attributeNotAllowed": (e, t) => `<${t}>에는 "${e}" 속성을 쓸 수 없습니다`,
+  "diag.badAttributeValue": (e, t, n) => `<${n}>의 "${t}" 속성 값 "${e}"이(가) 유효하지 않습니다.`,
+  "diag.allowedValues": (e) => ` 허용 값: ${e}`,
+  "diag.missingAttributes": (e, t, n) => `<${e}>에 필수 속성이 없습니다: ${n}`,
+  "diag.duplicateId": (e, t) => `${e} "${t}"이(가) 중복됩니다 — ID는 문서 안에서 유일해야 합니다`,
+  "diag.danglingIdref": (e, t, n) => `<${n}>의 "${t}" 속성에 있는 "${e}"이(가) 문서의 어떤 ID도 가리키지 않습니다`,
+  "diag.badPercent": (e, t, n) => `<${n}>의 "${t}" 속성에 있는 "${e}"에서 "%" 뒤에 16진수 두 자리가 없습니다`,
+  "diag.twoHashes": (e, t, n) => `<${n}>의 "${t}" 속성에 있는 "${e}"에 "#"이 두 개 이상 있습니다`,
+  "diag.danglingPointer": (e, t, n) => `<${n}>의 "${t}" 속성에 있는 "${e}"이(가) 이 문서의 어떤 xml:id도 가리키지 않습니다`,
+  "diag.truncated": (e) => `처음 ${e}개의 문제만 표시합니다 — 이 위치부터 문제가 더 있습니다. 이 문제들을 고치면 나머지가 표시됩니다.`,
+  "diag.badTagStart": '"<" 뒤에 올 수 없는 문자가 있습니다',
+  "diag.orphanClosingTag": (e) => `여는 태그가 없는 닫는 태그 </${e}>`,
+  "diag.unclosedTag": (e) => `닫히지 않은 태그 <${e}>`,
+  "diag.closingTagMismatch": (e, t) => `</${e}>이(가) 와야 하는데 </${t}>이(가) 있습니다`,
+  "diag.notWellFormed": "XML이 정형(well-formed)이 아닙니다",
+  "diag.requiresChild": (e, t) => `<${e}>에는 자식 요소 <${t}>이(가) 있어야 합니다`,
+  "diag.notAllowedInside": (e, t) => `<${e}>은(는) <${t}> 안에 올 수 없습니다`,
+  "diag.unknownAttribute": (e, t) => `<${t}>의 알 수 없는 속성 "${e}"`,
+  "diag.badAttributeValueBasic": (e, t, n) => `@${t}의 값 "${e}"이(가) 유효하지 않습니다. 허용 값: ${n}`,
+  "diag.missingAttribute": (e, t) => `<${t}>에 필수 속성 "${e}"이(가) 없습니다`,
+  "diag.selfClosingNeedsChildren": (e, t) => `<${e}/>은(는) 빈 태그로 닫혀 있지만 자식 요소가 필요합니다: ${t}`,
+  "diag.shouldBeEmpty": (e) => `<${e}>은(는) 비어 있어야 하는데 자식 요소가 있습니다`,
+  "diag.choiceViolation": (e, t, n) => `<${n}> 안에서 <${e}>은(는) <${t}>와(과) 함께 쓸 수 없습니다 (선택 위반)`,
+  "diag.minOccurs": (e, t, n) => `<${n}> 안에 <${e}>이(가) ${t}번 이상 있어야 합니다`,
+  "diag.maxOccurs": (e, t, n) => `<${n}> 안에 <${e}>은(는) ${t}번까지만 올 수 있습니다`,
+  "diag.entitiesNotExpandedHere": (e) => `제한된 검사: 엔티티 ${e}을(를) 여기서 펼칠 수 없습니다(문서 밖에서 선언되었거나 마크업을 포함) — 문서는 스키마가 아니라 정형성만 검사했습니다`,
+  "diag.entityNotExpandedHere": (e) => `제한된 검사: 엔티티 ${e}을(를) 여기서 펼칠 수 없습니다(문서 밖에서 선언되었거나 마크업을 포함) — 문서는 스키마가 아니라 정형성만 검사했습니다`,
+  "diag.entitiesNotExpandedBasic": (e) => `제한된 검사: 이 스키마의 기본 검사는 엔티티 ${e}을(를) 펼치지 않습니다 — 문서는 스키마가 아니라 정형성만 검사했습니다`,
+  "diag.entityNotExpandedBasic": (e) => `제한된 검사: 이 스키마의 기본 검사는 엔티티 ${e}을(를) 펼치지 않습니다 — 문서는 스키마가 아니라 정형성만 검사했습니다`,
+  "diag.customSchemaNotLoaded": (e) => `스키마 "${e}.rng"을(를) 불러오지 않았습니다 — 정형성만 검사했습니다`,
+  "diag.builtinSchemaNotLoaded": (e) => `스키마 "${e}"을(를) 불러올 수 없었습니다 — 정형성만 검사했습니다`,
+  "diag.fileUnreadable": (e) => `파일을 읽을 수 없습니다: ${e}`,
+  "diag.schematronSkipped": (e, t, n) => `[Schematron] “${t}”의 검사 ${e}개를 이 문서에서 평가할 수 없었습니다: ${n}`
+};
+function $a(e, t) {
+  const n = /^(.*), … \((\d+) more\)$/.exec(t), a = (n ? n[1] : t).split(", ").map((i) => i === "any element" ? e("diag.anyElement") : i).join(", ");
+  return n ? `${a}, ${e("diag.more", Number(n[2]))}` : a;
+}
+function Lt(e, t) {
+  return t === void 0 ? "" : e("diag.expected", $a(e, t));
+}
+const X = "([^<>]+)", ar = [
+  // RELAX NG engine
+  [
+    new RegExp(`^"(.*)" is not a valid value for <${X}>$`, "s"),
+    (e, t) => e("diag.badTextValue", t[1], t[2])
+  ],
+  [new RegExp(`^Text is not allowed in <${X}>$`), (e, t) => e("diag.textNotAllowed", t[1])],
+  [
+    new RegExp(`^<${X}> is incomplete: required content is missing$`),
+    (e, t) => e("diag.incomplete", t[1])
+  ],
+  [
+    new RegExp(`^<${X}> is incomplete: missing (.+)$`),
+    (e, t) => e("diag.incompleteMissing", t[1], $a(e, t[2]))
+  ],
+  [new RegExp(`^Unknown element <${X}>$`), (e, t) => e("diag.unknownElement", t[1])],
+  [
+    new RegExp(`^<${X}> is not allowed here yet(?:; expected (.+))?$`),
+    (e, t) => e("diag.notAllowedYet", t[1]) + Lt(e, t[2])
+  ],
+  [
+    new RegExp(`^<${X}> is not allowed here in <${X}>(?:; expected (.+))?$`),
+    (e, t) => e("diag.notAllowedIn", t[1], t[2]) + Lt(e, t[3])
+  ],
+  [
+    new RegExp(`^<${X}> is not allowed here as the document element(?:; expected (.+))?$`),
+    (e, t) => e("diag.notAllowedAsRoot", t[1]) + Lt(e, t[2])
+  ],
+  [
+    new RegExp(`^<${X}> is in the wrong namespace for this schema$`),
+    (e, t) => e("diag.wrongNamespace", t[1])
+  ],
+  [
+    new RegExp(`^Attribute "([^"]+)" is not allowed on <${X}>$`),
+    (e, t) => e("diag.attributeNotAllowed", t[1], t[2])
+  ],
+  [
+    new RegExp(
+      `^Invalid value "(.*)" for attribute "([^"]+)" on <${X}>\\.(?: Allowed: (.+))?$`,
+      "s"
+    ),
+    (e, t) => e("diag.badAttributeValue", t[1], t[2], t[3]) + (t[4] === void 0 ? "" : e("diag.allowedValues", t[4]))
+  ],
+  [
+    new RegExp(`^<${X}> is missing required attributes?: (.+)$`),
+    (e, t) => e("diag.missingAttributes", t[1], /attributes:/.test(t[0]) ? 2 : 1, t[2])
+  ],
+  [
+    /^Duplicate (xml:id|ID) "(.*)" — an ID must be unique in the document$/s,
+    (e, t) => e("diag.duplicateId", t[1], t[2])
+  ],
+  [
+    new RegExp(
+      `^"(.*)" in attribute "([^"]+)" on <${X}> does not refer to any ID in the document$`,
+      "s"
+    ),
+    (e, t) => e("diag.danglingIdref", t[1], t[2], t[3])
+  ],
+  [
+    new RegExp(
+      `^"(.*)" in attribute "([^"]+)" on <${X}> has a "%" that is not followed by two hexadecimal digits$`,
+      "s"
+    ),
+    (e, t) => e("diag.badPercent", t[1], t[2], t[3])
+  ],
+  [
+    new RegExp(`^"(.*)" in attribute "([^"]+)" on <${X}> has more than one "#"$`, "s"),
+    (e, t) => e("diag.twoHashes", t[1], t[2], t[3])
+  ],
+  [
+    new RegExp(
+      `^"(.*)" in attribute "([^"]+)" on <${X}> points to no xml:id in this document$`,
+      "s"
+    ),
+    (e, t) => e("diag.danglingPointer", t[1], t[2], t[3])
+  ],
+  [
+    /^Only the first (\d+) problems are listed — the document has more from here on\. Fix these and the rest will show\.$/,
+    (e, t) => e("diag.truncated", Number(t[1]))
+  ],
+  // well-formedness and basic checks
+  [/^Invalid character after "<"$/, (e) => e("diag.badTagStart")],
+  [
+    new RegExp(`^Orphan closing tag </${X}> without matching opening tag$`),
+    (e, t) => e("diag.orphanClosingTag", t[1])
+  ],
+  [new RegExp(`^Unclosed tag <${X}>$`), (e, t) => e("diag.unclosedTag", t[1])],
+  [
+    new RegExp(`^Expected </${X}>, found </${X}>$`),
+    (e, t) => e("diag.closingTagMismatch", t[1], t[2])
+  ],
+  [/^XML is not well-formed$/, (e) => e("diag.notWellFormed")],
+  [
+    new RegExp(`^<${X}> requires <${X}> child element$`),
+    (e, t) => e("diag.requiresChild", t[1], t[2])
+  ],
+  [
+    new RegExp(`^<${X}> is not allowed inside <${X}>$`),
+    (e, t) => e("diag.notAllowedInside", t[1], t[2])
+  ],
+  [
+    new RegExp(`^Unknown attribute "([^"]+)" on <${X}>$`),
+    (e, t) => e("diag.unknownAttribute", t[1], t[2])
+  ],
+  [
+    /^Invalid value "(.*)" for @([^\s.]+)\. Allowed: (.*)$/s,
+    (e, t) => e("diag.badAttributeValueBasic", t[1], t[2], t[3])
+  ],
+  [
+    new RegExp(`^Missing required attribute "([^"]+)" on <${X}>$`),
+    (e, t) => e("diag.missingAttribute", t[1], t[2])
+  ],
+  [
+    /^<([^<>/]+)\/> is self-closing but requires children: (.+)$/,
+    (e, t) => e("diag.selfClosingNeedsChildren", t[1], t[2])
+  ],
+  [
+    new RegExp(`^<${X}> should be empty but contains children$`),
+    (e, t) => e("diag.shouldBeEmpty", t[1])
+  ],
+  [
+    new RegExp(`^<${X}> cannot be used together with <${X}> inside <${X}> \\(choice violation\\)$`),
+    (e, t) => e("diag.choiceViolation", t[1], t[2], t[3])
+  ],
+  [
+    new RegExp(`^<${X}> must appear at least (\\d+) time\\(s\\) in <${X}>$`),
+    (e, t) => e("diag.minOccurs", t[1], t[2], t[3])
+  ],
+  [
+    new RegExp(`^<${X}> can appear at most (\\d+) time\\(s\\) in <${X}>$`),
+    (e, t) => e("diag.maxOccurs", t[1], t[2], t[3])
+  ],
+  [
+    /^Limited checking: the entities (.+) cannot be expanded here \(declared outside the document, or containing markup\) — the document was checked for well-formedness only, not against the schema$/,
+    (e, t) => e("diag.entitiesNotExpandedHere", t[1])
+  ],
+  [
+    /^Limited checking: the entity (.+) cannot be expanded here \(declared outside the document, or containing markup\) — the document was checked for well-formedness only, not against the schema$/,
+    (e, t) => e("diag.entityNotExpandedHere", t[1])
+  ],
+  [
+    /^Limited checking: the entities (.+) are not expanded by the basic checks of this schema — the document was checked for well-formedness only, not against the schema$/,
+    (e, t) => e("diag.entitiesNotExpandedBasic", t[1])
+  ],
+  [
+    /^Limited checking: the entity (.+) are not expanded by the basic checks of this schema — the document was checked for well-formedness only, not against the schema$/,
+    (e, t) => e("diag.entityNotExpandedBasic", t[1])
+  ],
+  // corpus validation
+  [
+    /^Schema "(.+)\.rng" is not loaded — only well-formedness was checked$/,
+    (e, t) => e("diag.customSchemaNotLoaded", t[1])
+  ],
+  [
+    /^Schema "(.+)" could not be loaded — only well-formedness was checked$/,
+    (e, t) => e("diag.builtinSchemaNotLoaded", t[1])
+  ],
+  [/^Could not read file: (.*)$/s, (e, t) => e("diag.fileUnreadable", t[1])],
+  // Schematron (the rule's own text is the rule author's and is not translated)
+  [
+    /^\[Schematron\] (\d+) checks? of “(.+)” could not be evaluated on this document: (.+)$/s,
+    (e, t) => e("diag.schematronSkipped", Number(t[1]), t[2], t[3])
+  ]
+];
+function ir(e, t, n) {
+  for (const [a, i] of ar) {
+    const o = a.exec(n);
+    if (o && i(e, o) === n) return i(t, o);
+  }
+  return n;
+}
+const Ea = (e) => (t, ...n) => {
+  const a = e[t];
+  return typeof a == "function" ? a(...n) : a;
+}, or = Ea(ea), sr = Ea(nr);
+function pr(e, t) {
+  const { message: n } = e;
+  return t === "ko" ? ir(or, sr, n) : n;
+}
+const mr = "0.12.0", rr = 4;
+class Sa {
   entries = /* @__PURE__ */ new Map();
   get(t, n, a = () => !0) {
-    const i = this.entries.get(t), r = i ?? n();
-    if (this.entries.delete(t), this.entries.set(t, r), !i) {
+    const i = this.entries.get(t), o = i ?? n();
+    if (this.entries.delete(t), this.entries.set(t, o), !i) {
       const s = () => {
-        this.entries.get(t) === r && this.entries.delete(t);
+        this.entries.get(t) === o && this.entries.delete(t);
       };
-      r.then((l) => a(l) || s(), s), this.entries.size > Ls && this.entries.delete(this.entries.keys().next().value);
+      o.then((c) => a(c) || s(), s), this.entries.size > rr && this.entries.delete(this.entries.keys().next().value);
     }
-    return r;
+    return o;
   }
   clear() {
     this.entries.clear();
   }
 }
-const Ot = new ua(), pa = new ua();
-function Rs() {
-  Ot.clear(), pa.clear();
+const Bt = new Sa(), Ta = new Sa();
+function lr() {
+  Bt.clear(), Ta.clear();
 }
-const Os = (e) => e === "tei_all" || e === "tei_lite";
-function ma(e, t) {
+const cr = (e) => e === "tei_all" || e === "tei_lite";
+function Na(e, t) {
   const {
     text: n,
     fileName: a = t,
     files: i = {}
   } = typeof e == "string" ? { text: e } : e;
   if (typeof n != "string") throw new TypeError("The schema or rule text must be a string");
-  const r = Object.keys(i).sort();
+  const o = Object.keys(i).sort();
   return {
     text: n,
     fileName: a,
-    key: JSON.stringify([a, n, ...r.flatMap((s) => [s, i[s]])]),
+    key: JSON.stringify([a, n, ...o.flatMap((s) => [s, i[s]])]),
     resolve: (s) => Object.hasOwn(i, s) ? i[s] : null
   };
 }
-function Ps(e) {
-  if (typeof e == "string" && Os(e))
-    return Ot.get(
+function dr(e) {
+  if (typeof e == "string" && cr(e))
+    return Bt.get(
       e,
-      () => $s(e),
-      (r) => r.checkingLevel !== "limited"
+      () => Ws(e),
+      (o) => o.checkingLevel !== "limited"
     );
-  const { text: t, fileName: n, key: a, resolve: i } = ma(e, "schema.rng");
-  return Ot.get(a, () => Es(t, { path: n, resolve: i }));
+  const { text: t, fileName: n, key: a, resolve: i } = Na(e, "schema.rng");
+  return Bt.get(a, () => Vs(t, { path: n, resolve: i }));
 }
-function zs(e) {
-  const { text: t, fileName: n, key: a, resolve: i } = ma(e, "rules.sch");
-  return pa.get(a, () => Ts(t, { path: n, resolve: i }));
+function ur(e) {
+  const { text: t, fileName: n, key: a, resolve: i } = Na(e, "rules.sch");
+  return Ta.get(a, () => Ys(t, { path: n, resolve: i }));
 }
-async function Ms(e, t = {}) {
+async function fr(e, t = {}) {
   if (typeof e != "string") throw new TypeError("The document must be a string");
-  Pn().status === "failed" && await zn({ retry: !0 }) && Rs();
+  Un().status === "failed" && await Wn({ retry: !0 }) && lr();
   const [n, a] = await Promise.all([
-    t.schema ? Ps(t.schema) : null,
-    t.schematron ? zs(t.schematron) : null
+    t.schema ? dr(t.schema) : null,
+    t.schematron ? ur(t.schematron) : null
   ]);
-  return js(e, {
+  return tr(e, {
     schema: n,
     ...a ? { schematron: a } : {},
     references: t.references,
@@ -8498,9 +9070,10 @@ async function Ms(e, t = {}) {
   });
 }
 export {
-  Ls as CACHE_SIZE,
-  re as SchemaLoadError,
-  qs as VERSION,
-  Rs as clearCache,
-  Ms as validate
+  rr as CACHE_SIZE,
+  ce as SchemaLoadError,
+  mr as VERSION,
+  lr as clearCache,
+  pr as diagnosticText,
+  fr as validate
 };

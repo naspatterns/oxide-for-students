@@ -2,7 +2,7 @@
 // Part of oXide TEI Editor, GPL-3.0-only (see LICENSE).
 /**
  * The oXide embedding protocol, version 1 (v0.10.0; extended additively in
- * v0.11.0 — see COMPATIBILITY in docs/embedding-protocol.md: a host finds out
+ * v0.11.0 and v0.12.0 — see COMPATIBILITY in docs/embedding-protocol.md: a host finds out
  * what a build can do from `methods` / `events` in `ready`).
  *
  * A host page embeds the editor in an iframe (`…/?embed=1`) and talks to it
@@ -244,6 +244,21 @@ export interface EmbedDiagnostic {
     endColumn?: number;
     notice?: 'skipped' | 'limited' | 'truncated' | 'not-checked';
     checks?: number;
+    code?: string;
+    element?: string;
+    parent?: string;
+    otherElement?: string;
+    attribute?: string;
+    value?: string;
+    /** Complete lists; names as written in the document, `*` = any name. */
+    expectedElements?: readonly string[];
+    /** One entry per requirement: one of its names must come. */
+    missingElements?: readonly (readonly string[])[];
+    expectedAttributes?: readonly string[];
+    missingAttributes?: readonly (readonly string[])[];
+    allowedValues?: readonly string[];
+    /** Values that are not listed can be allowed too. */
+    allowedValuesOpen?: boolean;
 }
 export type CheckingLevel = 'full' | 'limited' | 'basic' | 'none';
 export interface ValidationData {

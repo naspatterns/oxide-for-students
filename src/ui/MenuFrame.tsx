@@ -9,10 +9,12 @@ interface Props {
   readonly onClose: () => void;
   /** 같은 구간으로 다른 메뉴를 연다. */
   readonly other: { readonly label: string; readonly onClick: () => void } | undefined;
+  /** 가리킬 단위를 고르는 동안 물러나 있는다. 적던 것은 남는다. */
+  readonly hidden?: boolean;
   readonly children: ReactNode;
 }
 
-export function MenuFrame({ label, at, words, onClose, other, children }: Props) {
+export function MenuFrame({ label, at, words, onClose, other, hidden, children }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState({ left: 0, top: 0 });
 
@@ -45,6 +47,7 @@ export function MenuFrame({ label, at, words, onClose, other, children }: Props)
       role="dialog"
       aria-label={label}
       data-keep-pick=""
+      hidden={hidden}
       style={place}
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose();

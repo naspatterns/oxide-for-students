@@ -2,19 +2,24 @@
 import type { Diagnostic, DocumentResult } from '../../../vendor/oxide/validator/browser.js';
 
 export type { Diagnostic };
+/** 진단과, 같은 뜻의 한국어 한 문장(oXide의 말). */
+export interface Finding extends Diagnostic {
+  readonly korean: string;
+}
 export interface Verdict {
   readonly valid: boolean;
-  readonly errors: readonly Diagnostic[];
-  readonly warnings: readonly Diagnostic[];
+  readonly errors: readonly Finding[];
+  readonly warnings: readonly Finding[];
 }
 
 export async function validateTei(xml: string): Promise<Verdict> {
-  const { validate } = await import('../../../vendor/oxide/validator/browser.js');
+  const { diagnosticText, validate } = await import('../../../vendor/oxide/validator/browser.js');
   const result: DocumentResult = await validate(xml, { schema: 'tei_all' });
+  const findings = result.diagnostics.map((d) => ({ ...d, korean: diagnosticText(d, 'ko') }));
   return {
     // 온전히 검사했고 문제가 없을 때만 유효하다고 말한다.
     valid: result.valid,
-    errors: result.diagnostics.filter((d) => d.severity === 'error'),
-    warnings: result.diagnostics.filter((d) => d.severity === 'warning'),
+    errors: findings.filter((d) => d.severity === 'error'),
+    warnings: findings.filter((d) => d.severity === 'warning'),
   };
 }

@@ -684,11 +684,20 @@ export function changeUnit(doc: XmlDocument, key: number, kind: UnitKind): Struc
   }
   const inside = unitsOf(doc).filter((u) => findElement(el, u.el.key) && !isFootnote(u.el));
   const loose = dissolve(doc, key);
-  return makeUnit(loose, {
+  const made = makeUnit(loose, {
     kind,
     ranges: inside.flatMap((u) => {
       const line = findElement(loose.root, u.el.key);
       return line ? [{ unitKey: line.key, start: 0, end: unitText(line).length }] : [];
     }),
   });
+  if (!made.ok) return made;
+  // 단위에 붙인 범주(ana), 가리킨 단위, 확신의 정도는 새 단위로 따라간다.
+  const root = updateElement(made.doc.root, made.key, (unit) =>
+    ['ana', 'corresp', 'cert'].reduce((u, name) => {
+      const value = getAttr(el, name);
+      return value === undefined ? u : withAttr(u, name, value);
+    }, unit),
+  );
+  return { ...made, doc: withRoot(made.doc, root) };
 }

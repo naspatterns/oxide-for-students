@@ -13,6 +13,11 @@ interface Props {
   readonly onPracticeImport: (kind: 'basic' | 'crossing') => void;
   readonly onPracticeError: () => void;
   readonly onPracticeStructure: (sample: StructureSample) => void;
+  readonly onSchema: () => void;
+  readonly onPracticeSchema: () => void;
+  /** 하다가 만 동료 검토. */
+  readonly reviewing: string | undefined;
+  readonly onResumeReview: () => void;
   readonly onResume: (draft: Draft) => void;
   readonly onForget: (draft: Draft) => void;
 }
@@ -56,7 +61,12 @@ export function Start(props: Props) {
           <b>새 문서 만들기</b>
           <span>기준 텍스트와 형광펜 주석을 불러옵니다</span>
         </button>
-        <FileButton className="big" accept=".xml,.tei" label="TEI 파일 열기" onFile={props.onOpen}>
+        <FileButton
+          className="big"
+          accept=".xml,.tei,.json"
+          label="TEI 파일 열기"
+          onFile={props.onOpen}
+        >
           <b>TEI 파일 열기</b>
           <span>저장해 둔 파일을 이어서 고칩니다</span>
         </FileButton>
@@ -67,6 +77,38 @@ export function Start(props: Props) {
           </button>
         )}
       </section>
+
+      <details className="more-start">
+        <summary>스키마 표와 동료 검토</summary>
+        <ul>
+          <li>
+            <button type="button" onClick={props.onSchema}>
+              스키마 표 적기
+            </button>
+            <span>나의 범주를 정하면 그것이 태깅 메뉴가 됩니다</span>
+          </li>
+          <li>
+            <FileButton accept=".json" label="짝이 보낸 파일 열기" onFile={props.onOpen}>
+              짝이 보낸 파일 열기
+            </FileButton>
+            <span>검토 꾸러미나 검토 결과. 이 화면에 끌어다 놓아도 됩니다</span>
+          </li>
+          {props.reviewing !== undefined && (
+            <li>
+              <button type="button" onClick={props.onResumeReview}>
+                하던 검토 이어서 하기
+              </button>
+              <span>{props.reviewing}</span>
+            </li>
+          )}
+          <li>
+            <button type="button" onClick={props.onPracticeSchema}>
+              견본 대화로 연습하기
+            </button>
+            <span>다섯 발언과 세 범주로 스키마 표, 태깅 메뉴, 동료 검토를 해 봅니다</span>
+          </li>
+        </ul>
+      </details>
 
       <section className="practice" aria-label="연습 자료">
         <h2>공용 지문 「기억과 기록」으로 연습하기</h2>

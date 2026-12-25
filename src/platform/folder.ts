@@ -5,6 +5,7 @@ export const FOLDERS = {
   base: '01_기준텍스트',
   annotations: '02_주석',
   encoding: '03_인코딩',
+  rules: '04_규칙서',
 } as const;
 
 export interface FolderFile {
@@ -39,7 +40,7 @@ export async function pickFolder(): Promise<ProjectFolder | null> {
   }
 }
 
-/** 이 앱이 읽는 세 폴더만 한 겹 들여다본다. */
+/** 이 앱이 읽는 폴더만 한 겹 들여다본다. */
 export async function scanFolder(handle: FileSystemDirectoryHandle): Promise<ProjectFolder> {
   const files: FolderFile[] = [];
   for await (const entry of (handle as Entries).values()) {
@@ -65,21 +66,22 @@ export const readFolderFile = async (file: FolderFile): Promise<OpenedFile> => (
   handle: file.handle,
 });
 
-/** 03_인코딩 폴더에 새 파일을 만든다. 같은 이름이 있으면 null(덮어쓰지 않는다). */
+/** 프로젝트 안의 폴더에 새 파일을 만든다. 폴더가 없으면 함께 만든다. 같은 이름이 있으면 null(덮어쓰지 않는다). */
 export async function createInFolder(
   folder: ProjectFolder,
+  where: (typeof FOLDERS)[keyof typeof FOLDERS],
   name: string,
   content: string,
 ): Promise<FileSystemFileHandle | null> {
   const now = await scanFolder(folder.handle);
-  if (now.files.some((f) => f.folder === FOLDERS.encoding && f.name === name)) return null;
+  if (now.files.some((f) => f.folder === where && f.name === name)) return null;
   let directory: FileSystemDirectoryHandle | undefined;
   for await (const entry of (folder.handle as Entries).values()) {
-    if (entry.kind === 'directory' && entry.name.normalize('NFC') === FOLDERS.encoding) {
+    if (entry.kind === 'directory' && entry.name.normalize('NFC') === where) {
       directory = entry as FileSystemDirectoryHandle;
     }
   }
-  directory ??= await folder.handle.getDirectoryHandle(FOLDERS.encoding, { create: true });
+  directory ??= await folder.handle.getDirectoryHandle(where, { create: true });
   const handle = await directory.getFileHandle(name, { create: true });
   await writeHandle(handle, content);
   return handle;

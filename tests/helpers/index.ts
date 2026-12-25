@@ -2,7 +2,12 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { parseBaseText } from '../../src/core/base/baseText.ts';
 import { decodeText } from '../../src/core/base/decode.ts';
+import { makeUnit } from '../../src/core/structure/structure.ts';
+import { EMPTY_HEADER } from '../../src/core/tei/header.ts';
+import { createSkeleton } from '../../src/core/tei/skeleton.ts';
+import { unitsOf } from '../../src/core/tei/units.ts';
 import { parseXml } from '../../src/core/xml/parse.ts';
 import type { XmlDocument } from '../../src/core/xml/tree.ts';
 
@@ -77,4 +82,23 @@ export class XmllintQueue {
       found[i] === x.errors ? [] : [`${x.name}: 오류 ${found[i]}건(기대 ${x.errors}건)\n${x.xml}`],
     );
   }
+}
+
+/** 견본 가를 다섯 발언으로 묶은 문서. */
+export function dialogue(): XmlDocument {
+  let doc = createSkeleton(parseBaseText(sample('구조견본_가.txt')), {
+    ...EMPTY_HEADER,
+    title: '견본 가',
+  });
+  for (let i = 0; i < 5; i++) {
+    const u = unitsOf(doc).find((x) => /^(스승|제자): ./.test(x.text));
+    if (!u) throw new Error('줄이 모자람');
+    const r = makeUnit(doc, {
+      kind: 'speech',
+      ranges: [{ unitKey: u.el.key, start: 0, end: u.text.length }],
+    });
+    if (!r.ok) throw new Error('묶지 못함');
+    doc = r.doc;
+  }
+  return doc;
 }

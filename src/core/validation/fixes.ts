@@ -70,7 +70,7 @@ export function fixesFor(doc: XmlDocument, e: Explained): Fix[] {
     case 'value': {
       const joined = cleanValue(p.value);
       const fixes: Fix[] = [];
-      if (joined !== p.value && joined !== '' && !p.allowed) {
+      if (joined !== p.value && joined !== '' && p.allowed.length === 0) {
         fixes.push({
           id: 'join-value',
           label: `“${joined}”으로 붙여 적기`,
@@ -78,7 +78,7 @@ export function fixesFor(doc: XmlDocument, e: Explained): Fix[] {
           apply: (d) => editAttr(d, el.key, p.attribute, joined),
         });
       }
-      for (const value of p.allowed?.split(', ').filter((v) => !v.includes('…')) ?? []) {
+      for (const value of p.allowed.slice(0, 8)) {
         fixes.push({
           id: `value-${value}`,
           label: `“${value}”로 바꾸기`,

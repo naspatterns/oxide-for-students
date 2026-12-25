@@ -47,8 +47,16 @@ export async function save(page: Page): Promise<{ name: string; text: string }> 
 export const isValid = (page: Page) =>
   expect(page.locator('.status-line')).toContainText('유효함(Valid)', { timeout: 15_000 });
 
-export async function screenshot(page: Page, name: string): Promise<void> {
-  if (process.env.SCREENS) await page.screenshot({ path: `docs/screens/${name}.png` });
+/** 갈무리. height를 주면 창을 그만큼 늘려 맨 위부터 담는다. */
+export async function screenshot(page: Page, name: string, height?: number): Promise<void> {
+  if (!process.env.SCREENS) return;
+  const size = page.viewportSize();
+  if (height && size) {
+    await page.setViewportSize({ ...size, height });
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
+  await page.screenshot({ path: `docs/screens/${name}.png` });
+  if (height && size) await page.setViewportSize(size);
 }
 
 /** 본문에서 글을 마우스로 끌어 고른다. */

@@ -1,4 +1,4 @@
-import{N as o}from"./index-BIpDNoX8.js";import"./react-CfO-1QOm.js";import"./tei-auto-7UgVHEVw.js";import"./codemirror-Cvf_81M3.js";const n=[{keywords:["persname","persName","person","인물","사람","이름"],en:`## The persName tag
+import{P as o}from"./index-zMe64zSA.js";import"./react-CfO-1QOm.js";import"./tei-auto-7UgVHEVw.js";import"./codemirror-Cvf_81M3.js";const n=[{keywords:["persname","persName","person","인물","사람","이름"],en:`## The persName tag
 
 The \`<persName>\` element marks up the name of a person.
 

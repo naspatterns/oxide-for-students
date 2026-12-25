@@ -1,4 +1,4 @@
-import{s as u,j as y,f as k,g as I,h as s,i as $}from"./index-BIpDNoX8.js";import"./react-CfO-1QOm.js";import"./tei-auto-7UgVHEVw.js";import"./codemirror-Cvf_81M3.js";const m="oxide-user-snippets",h=200,v=80,P=1e5,D=[{id:"builtin:div",name:"Division with heading",body:`<div type="\${cursor}">
+import{s as u,j as y,f as k,g as I,h as s,i as $}from"./index-zMe64zSA.js";import"./react-CfO-1QOm.js";import"./tei-auto-7UgVHEVw.js";import"./codemirror-Cvf_81M3.js";const m="oxide-user-snippets",h=200,v=80,P=1e5,D=[{id:"builtin:div",name:"Division with heading",body:`<div type="\${cursor}">
   <head></head>
   <p>\${selection}</p>
 </div>`,builtIn:!0},{id:"builtin:lg",name:"Verse stanza (lg / l)",body:`<lg type="stanza">

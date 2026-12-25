@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { dropUnusedCategories } from '../core/schema-table/ana.ts';
+import { straysOf, unitList } from '../core/schema-table/marks.ts';
+import { usableRows } from '../core/schema-table/table.ts';
 import { genreInUse, type Genre } from '../core/structure/kinds.ts';
 import { outlineOf } from '../core/structure/outline.ts';
 import { structuralUnit } from '../core/structure/unit.ts';
@@ -10,17 +13,24 @@ import { parseXml } from '../core/xml/parse.ts';
 import { nodeAt } from '../core/xml/serialize.ts';
 import { isElement, pathTo, type XmlDocument } from '../core/xml/tree.ts';
 import type { Settings } from '../platform/storage.ts';
+import { AimBar } from './AimBar.tsx';
 import { CardLink } from './CardLink.tsx';
 import { CodeView } from './CodeView.tsx';
 import { Dialog } from './Dialog.tsx';
 import { HeaderForm } from './HeaderForm.tsx';
 import { Outline } from './Outline.tsx';
-import { Reader, type Picked } from './Reader.tsx';
+import { Reader } from './Reader.tsx';
+import { RulebookPanel, type RulebookActions } from './Rulebook.tsx';
+import { SchemaMenu } from './SchemaMenu.tsx';
+import { SchemaPanel } from './SchemaPanel.tsx';
+import type { SchemaState } from './schemaState.ts';
+import { StrayList } from './StrayList.tsx';
 import { StatusBar } from './StatusBar.tsx';
 import { StructureMenu } from './StructureMenu.tsx';
 import { StructurePanel } from './StructurePanel.tsx';
 import { TagMenu } from './TagMenu.tsx';
 import { TagPanel } from './TagPanel.tsx';
+import { useAim, type Picking } from './useAim.ts';
 import { useValidation } from './useValidation.ts';
 
 interface Props {
@@ -34,6 +44,12 @@ interface Props {
   /** 구조를 나누는 연습으로 연 문서. */
   readonly startWithStructure: boolean;
   readonly settings: Settings;
+  /** 스키마 표를 켰을 때만 있다. */
+  readonly schema: SchemaState | undefined;
+  readonly onKeep: (kept: readonly string[]) => void;
+  readonly onSchemaPage: () => void;
+  readonly onReview: () => void;
+  readonly rulebookActions: RulebookActions;
   readonly onSettings: (s: Settings) => void;
   readonly onEdit: (doc: XmlDocument) => void;
   readonly onUndo: () => void;
@@ -45,24 +61,27 @@ interface Props {
   readonly onCard: (n: number) => void;
   readonly onSay: (words: string) => void;
 }
-type Panel = 'tags' | 'structure' | 'header' | 'code';
+type Panel = 'tags' | 'structure' | 'rules' | 'header' | 'code';
 type Menu = 'tags' | 'structure';
-interface Picking {
-  readonly ranges: readonly Picked[];
-  readonly at: DOMRect;
-  readonly menu: Menu;
-}
 
 export function Editor(props: Props) {
-  const { doc, onEdit, settings } = props;
+  const { doc, settings, schema } = props;
+  /** 아무도 쓰지 않게 된 범주의 이름은 헤더에서도 뺀다. */
+  const onEdit = (next: XmlDocument) => props.onEdit(dropUnusedCategories(next));
   const { serialized, checked } = useValidation(doc);
   const [panel, setPanel] = useState<Panel>(props.startWithStructure ? 'structure' : 'tags');
   const [codeOpened, setCodeOpened] = useState(false);
   const [selected, setSelected] = useState<number>();
-  const [picked, setPicked] = useState<Picking>();
+  const [picked, setPicked] = useState<Picking & { readonly menu: Menu }>();
   const [genre, setGenre] = useState<Genre | undefined>(() => genreInUse(doc));
   const [onlyOutline, setOnlyOutline] = useState(false);
   const [more, setMore] = useState(false);
+  const { aiming, aim, hit, cancel } = useAim(doc);
+  // 표가 비어 있으면 처음의 일곱 요소를 그대로 쓴다.
+  const table = schema && usableRows(schema.table).length > 0 ? schema.table : undefined;
+  const strays = table
+    ? straysOf(doc, table).filter((s) => !schema?.kept.includes(s.id)).length
+    : 0;
   const [welcome, setWelcome] = useState(props.converted !== undefined);
 
   // 고칠 곳이 있다가 모두 사라진 순간을 기뻐한다.
@@ -82,8 +101,16 @@ export function Editor(props: Props) {
     setPicked(undefined);
     setSelected(key);
     if (key === undefined) return;
-    const unit = settings.structure && structuralUnit(inside, key) !== undefined;
-    setPanel((p) => (p === 'code' ? p : unit ? 'structure' : 'tags'));
+    const el = structuralUnit(inside, key);
+    // 이 단위에 붙이는 범주가 있으면, 구조를 나누던 중이 아닌 한 범주를 먼저 보인다.
+    const mine = el !== undefined && table?.rows.some((r) => r.element === el.name);
+    setPanel((p) =>
+      p === 'code'
+        ? p
+        : el && settings.structure && (!mine || p === 'structure')
+          ? 'structure'
+          : 'tags',
+    );
   };
   const finish = (next: XmlDocument, key: number) => {
     window.getSelection()?.removeAllRanges();
@@ -92,6 +119,7 @@ export function Editor(props: Props) {
   };
   const closeMenu = () => {
     setPicked(undefined);
+    cancel();
     window.getSelection()?.removeAllRanges();
   };
 
@@ -134,6 +162,16 @@ export function Editor(props: Props) {
         <button type="button" disabled={!props.canRedo} onClick={props.onRedo}>
           다시 하기
         </button>
+        {schema && (
+          <button type="button" onClick={props.onSchemaPage}>
+            스키마 표
+          </button>
+        )}
+        {settings.review && (
+          <button type="button" onClick={props.onReview}>
+            동료 검토
+          </button>
+        )}
         <button type="button" onClick={() => setMore(true)}>
           더 보기
         </button>
@@ -143,6 +181,7 @@ export function Editor(props: Props) {
       </header>
 
       <main className="page">
+        {aiming && <AimBar units={unitList(doc)} onPick={hit} onCancel={cancel} />}
         {checked.state === 'valid' && (welcome || mended) && (
           <aside className="celebrate" role="status">
             <p>
@@ -191,6 +230,7 @@ export function Editor(props: Props) {
             picked={picked?.ranges ?? []}
             problems={new Set(errorKeys)}
             labels={settings.tagLabels}
+            onAim={aiming ? hit : undefined}
             onSelect={select}
             onPick={(ranges, at) => {
               setSelected(undefined);
@@ -207,6 +247,7 @@ export function Editor(props: Props) {
             [
               ['tags', '태그'],
               ...(settings.structure ? ([['structure', '구조']] as const) : []),
+              ...(schema ? ([['rules', '규칙서']] as const) : []),
               ['header', '헤더 보기'],
               ['code', '코드 보기'],
             ] as const
@@ -222,8 +263,46 @@ export function Editor(props: Props) {
             </button>
           ))}
         </nav>
-        {panel === 'tags' && (
-          <TagPanel doc={doc} selected={selected} onSelect={setSelected} onEdit={change} />
+        {panel === 'tags' && table && schema && (
+          <div className="schema-panel">
+            <SchemaPanel
+              doc={doc}
+              table={table}
+              selected={selected}
+              onSelect={setSelected}
+              onEdit={change}
+              onSay={props.onSay}
+              onAim={aim}
+              decisions
+            />
+            {selected === undefined && (
+              <StrayList
+                doc={doc}
+                table={table}
+                past={schema.past}
+                kept={schema.kept}
+                onKeep={props.onKeep}
+                onEdit={change}
+                onSelect={setSelected}
+              />
+            )}
+          </div>
+        )}
+        {panel === 'tags' && !table && (
+          <>
+            {schema && (
+              <p className="ask">
+                스키마 표에 범주를 적으면 태깅 메뉴가 나의 범주로 바뀝니다.{' '}
+                <button type="button" onClick={props.onSchemaPage}>
+                  스키마 표 적기
+                </button>
+              </p>
+            )}
+            <TagPanel doc={doc} selected={selected} onSelect={setSelected} onEdit={change} />
+          </>
+        )}
+        {panel === 'rules' && schema && (
+          <RulebookPanel file={schema.rulebook} {...props.rulebookActions} />
         )}
         {panel === 'structure' && (
           <StructurePanel
@@ -254,7 +333,7 @@ export function Editor(props: Props) {
               onClick={selectAt}
               onEdited={(text) => {
                 const next = parseXml(text);
-                if (next) onEdit(next);
+                if (next) props.onEdit(next);
                 return next !== null;
               }}
             />
@@ -265,6 +344,11 @@ export function Editor(props: Props) {
       <StatusBar
         checked={checked}
         source={serialized.text}
+        strays={strays}
+        onStrays={() => {
+          setSelected(undefined);
+          setPanel('tags');
+        }}
         fixesFor={(e) => fixesFor(doc, e)}
         onGo={(e) => {
           if (e.nodeKey !== undefined) setSelected(e.nodeKey);
@@ -276,7 +360,24 @@ export function Editor(props: Props) {
         }}
       />
 
-      {picked?.menu === 'tags' && (
+      {picked?.menu === 'tags' && table && (
+        <SchemaMenu
+          key={picked.ranges.map((r) => `${r.unitKey}/${r.start}/${r.end}`).join()}
+          doc={doc}
+          table={table}
+          picked={picked.ranges}
+          at={picked.at}
+          hidden={aiming}
+          onAim={aim}
+          onPick={(ranges) => setPicked({ ...picked, ranges })}
+          onClose={closeMenu}
+          onDone={finish}
+          onStructure={
+            settings.structure ? () => setPicked({ ...picked, menu: 'structure' }) : undefined
+          }
+        />
+      )}
+      {picked?.menu === 'tags' && !table && (
         <TagMenu
           doc={doc}
           picked={picked.ranges}
@@ -343,6 +444,25 @@ export function Editor(props: Props) {
                 }}
               />
               구조 메뉴와 개요 보기 (글을 발언, 절, 조목 같은 단위로 묶습니다)
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={settings.schema}
+                onChange={(e) => {
+                  props.onSettings({ ...settings, schema: e.target.checked });
+                  setPanel('tags');
+                }}
+              />
+              스키마 표와 규칙서 (내가 정한 범주가 태깅 메뉴가 됩니다)
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={settings.review}
+                onChange={(e) => props.onSettings({ ...settings, review: e.target.checked })}
+              />
+              동료 검토 (짝과 파일을 주고받아 두 사람의 표시를 견줍니다)
             </label>
             <label className="check">
               <input

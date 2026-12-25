@@ -101,13 +101,39 @@ describe('다른 오류들', () => {
     for (const f of fixed) expect((await validateTei(f)).errors).toEqual([]);
   });
 
-  it('모르는 메시지는 지어내지 않고 원문을 가리킨다', () => {
+  it('기대하는 것은 진단의 온전한 목록에서 적는다', async () => {
+    const [wrong] = (await check(tei('<div><p><seg cert="높음">가</seg></p></div>'))).errors;
+    expect(wrong!.expected).toContain('high, medium, low, unknown');
+    // 원문에서는 줄여 적은 목록도 자료에는 모두 있다
+    const [nested] = (await check(tei('<div><p>가<div><p>나</p></div></p></div>'))).errors;
+    expect(nested!.diagnostic.message).toMatch(/more\)/);
+    expect(nested!.expected).toMatch(/<title>\(저작의 제목\).*그 밖에 \d+가지$/);
+    const [empty] = (await check(tei('<div><table><head>가</head></table></div>'))).errors;
+    expect(empty!.expected).toMatch(/안에 다음이 더 있어야 합니다: <row>/);
+    const [sp] = (await check(tei('<div><sp type="질문"><p>가</p></sp></div>'))).errors;
+    expect(sp!.expected).toContain('ana');
+  });
+
+  it('메시지의 말이 달라져도 풀이는 자료를 따른다', async () => {
+    const xml = serialize(tei('<div>가<p>나</p></div>')).text;
+    const [d] = (await validateTei(xml)).errors;
+    expect(explain({ ...d!, message: 'Reworded' }, xml).problem.kind).toBe('stray-text');
+  });
+
+  it('모르는 종류는 지어내지 않고 oXide의 한국어 문장을 보인다', () => {
     const e = explain(
-      { severity: 'error', source: 'relaxng', message: 'Something new', line: 3, column: 1 },
+      {
+        severity: 'error',
+        source: 'relaxng',
+        message: 'Something new',
+        korean: '새로운 것',
+        line: 3,
+        column: 1,
+      },
       'a\nb\nc',
     );
     expect(e.where).toBe('3째 줄');
-    expect(e.what).toContain('원문 메시지');
+    expect(e.what).toBe('새로운 것');
   });
 
   it('문법 오류는 메시지 안의 줄 번호를 쓴다', () => {
@@ -115,7 +141,9 @@ describe('다른 오류들', () => {
       {
         severity: 'error',
         source: 'well-formedness',
+        code: 'xml-syntax',
         message: '6:27: unexpected close tag.',
+        korean: '',
         line: 1,
         column: 1,
       },
